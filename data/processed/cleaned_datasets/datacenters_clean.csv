@@ -1,0 +1,300 @@
+GEOID,state_abbr,county_name,city_name,latitude,longitude,power_capacity_mw,datacenter_space_sqft,total_facility_space_sqft,site_acreage,stage,provider_name,building_name,campus_name
+48029,TX,Bexar County,San Antonio,29.4206,-98.780914,31.44,109600.0,109600.0,,Announcement,Amazon AWS,Amazon AWS - ALE62,
+19049,IA,Dallas County,Waukee,41.61696,-93.92482,29.87,290000.0,290000.0,,Active,Apple Inc.,Waukee IA Data Center Building 1,"Waukee, Apple IA Campus"
+51041,VA,Chesterfield County,Chester,37.304497,-77.457504,32.65,182000.0,182000.0,740.0,Announcement,Tract,Chesterfield County Data Center 4,Chesterfield County Campus
+48201,TX,Harris County,Houston,29.945246,-95.42423,60.0,350000.0,105900.0,,Active,Switch Data Centers,Houston 2 Data Center (Ex Data Foundry),
+06085,CA,Santa Clara County,Santa Clara,37.37505,-121.969864,34.0,240000.0,240000.0,,Active,CoreSite,SV9 Santa Clara Data Center,CoreSite Santa Clara Campus
+48065,TX,Carson County,Panhandle,35.317142,-101.605225,250.0,400000.0,,5769.0,Announcement,Company Not Disclosed,Hypergrid AI Data Center 28,HyperGrid Data Center Campus 
+51061,VA,Fauquier County,Remington,38.53742,-77.79341,100.0,300000.0,300000.0,234.0,Construction,PointOne ,Remington Technology Park Building 2,"Remington, PointOne Campus"
+51179,VA,Stafford County,Fredericksburg,38.269547,-77.387665,61.8,355000.0,355000.0,844.0,Announcement,Company Not Disclosed,Forest Lane Data Center 2,Forest Lane Data Center Campus
+41067,OR,Washington County,Hillsboro,45.54845,-122.890915,5.0,85388.0,85388.0,,Active,Flexential,Portland - Hillsboro 1 Data Center,"Hillsboro, Flexential Campus"
+18011,IN,Boone County,Lebanon,40.05928,-86.53532,119.0,361119.0,361119.0,1500.0,Announcement,Facebook,R3-DATACENTER BUILDING 2,Project Domino
+32031,NV,Washoe County,Sparks,39.566376,-119.54829,54.56,450000.0,450000.0,172.0,Active,Apple Inc.,Reno Data Center Building 1,"Reno, Apple Campus"
+48439,TX,Tarrant County,Fort Worth,32.9874,-97.25865,42.0,471875.0,471875.0,54.0,Construction,QTS Data Centers,Fort Worth - Dallas Data Center Building 2,"Fort Worth, QTS Campus"
+51630,VA,Fredericksburg City,Fredericksburg,38.320873,-77.51488,47.95,250000.0,250000.0,250.0,Announcement,STACK Infrastructure,TOD Data Center 7,Technology Overlay District
+42091,PA,Montgomery County,Collegeville,40.15192,-75.476906,7.0,203703.0,203703.0,,Active,Flexential,Philadelphia - Collegeville Data Center,
+51107,VA,Loudoun County,Sterling,38.959927,-77.484406,83.98,766000.0,,433.0,Announcement,Digital Realty,Data Center 7,Digital Dulles
+51107,VA,Loudoun County,Leesburg,39.076954,-77.514626,62.73,355000.0,355000.0,17.52,Announcement,STACK Infrastructure,COCHRAN TECH,
+22083,LA,Richland Parish,Rayville,32.494,-91.642,222.0,445000.0,445000.0,2250.0,Announcement,Facebook,AI Data Center (Rayville) Building 9,"Hyperion, Meta Campus"
+51109,VA,Louisa County,Louisa,37.97957,-77.94712,70.0,382000.0,382000.0,374.0,Announcement,Amazon AWS, AWS NCTC Building 1,AWS Northeast Creek Tech Campus
+51107,VA,Loudoun County,Leesburg,39.056286,-77.53304,63.59,325000.0,325000.0,130.0,Announcement,Luck Stone,Luck Stone Leesburg Data Center 5,Luck Stone Leesburg Plant
+42069,PA,Lackawanna County,Gouldsboro,41.24239,-75.53684,43.0,268571.0,,1000.0,Announcement,Company Not Disclosed,Gouldsboro Data Center 19,Gouldsboro Data Center Campus
+32003,NV,Clark County,Las Vegas,36.060085,-115.21139,50.0,407000.0,324400.0,,Active,Switch Data Centers, LV1 CORE Campus SuperNAP 7,"The Core, Switch Campus"
+04013,AZ,Maricopa County,Phoenix,33.457256,-111.9725,36.0,230000.0,230000.0,39.0,Construction,Iron Mountain Data Centers,AZP - 3 - Phoenix Data Center,"Phoenix, Iron Mountain Campus"
+06085,CA,Santa Clara County,San Jose,37.241238,-121.78483,14.0,175930.0,109520.0,,Active,Equinix,SV10 San Jose Data Center,"San Jose, Equinix Campus"
+51179,VA,Stafford County,Stafford,38.418736,-77.44836,61.99,412737.0,,1042.0,Announcement,Company Not Disclosed,GWV Data Center 4,GWV Data Center Campus
+51179,VA,Stafford County,Stafford,38.386288,-77.4293,58.0,305200.0,305200.0,500.0,Announcement,STACK Infrastructure,STC Building 11,Stafford Technology Campus
+17031,IL,Cook County,Melrose Park,41.934162,-87.916374,36.0,250000.0,250000.0,,Construction,T5 Data Centers,T5 @ Chicago III,"Northlake, T5 Campus"
+04013,AZ,Maricopa County,Phoenix,33.461926,-111.99811,56.0,143000.0,143000.0,85.0,Active,QTS Data Centers,Phoenix Data Center Building 3,"Phoenix, QTS Campus"
+06037,CA,Los Angeles County,Torrance,33.849506,-118.30483,6.0,74983.0,108180.0,,Active,Equinix,LA7 Torrance Data Center,
+13121,GA,Fulton County,Atlanta,33.72246,-84.412575,5.94,36172.0,36172.0,,Active,Cogent Communications,Atlanta 2 Data Center,
+17037,IL,Dekalb County,Dekalb,41.894753,-88.72397,49.36,250000.0,250000.0,132.0,Announcement,Company Not Disclosed,Karis Acquisitions DeKalb Project Building 1,
+08031,CO,Denver County,Denver,39.787563,-104.96175,21.0,112000.0,112000.0,,Construction,CoreSite,DE3 Denver Data Center Building 3,"Denver DE3, Coresite Campus"
+37183,NC,Wake County,Raleigh,35.85438,-78.59701,10.0,65000.0,65000.0,,Active,TierPoint,Raleigh Data Center,
+32003,NV,Clark County,Las Vegas,36.27203,-115.048744,100.0,246328.0,246328.0,20.0,Active,Novva Data Centers,Las Vegas Data Center,
+51107,VA,Loudoun County,Ashburn,39.019653,-77.45047,60.0,265850.0,265850.0,10.0,Active,Power House Data Centers,PowerHouse ABX-1,
+48113,TX,Dallas County,Dallas,32.827972,-96.88441,1.37,10000.0,10000.0,,Active,Lumen,Dallas 3 Data Center,
+39089,OH,Licking County,Johnstown,40.100773,-82.72356,60.64,414725.0,414725.0,,Announcement,Company Not Disclosed,Beech Building 1,New Albany Tech Park 
+26125,MI,Oakland County,Southfield,42.467033,-83.235,1.0,8000.0,21000.0,,Active,123NET,Southfield Data Center NW (DC2),"Southfield, 123NET Campus"
+13121,GA,Fulton County,Atlanta,33.761505,-84.39141,1.0,30000.0,,,Active,Digital Realty,Atlanta ATL14 Data Center,
+35001,NM,Bernalillo County,Albuquerque,35.088554,-106.65228,20.0,225000.0,225000.0,,Active,H5 Data Centers,Albuquerque Data Center,
+18003,IN,Allen County,Fort Wayne,41.037075,-85.05331,100.0,285000.0,285000.0,772.0,Announcement,Google,Project Zodiac Fort Wayne Data Center Building 5,"Fort Wayne, Google Campus"
+04013,AZ,Maricopa County,Phoenix,33.460953,-111.9972,56.0,156000.0,156000.0,85.0,Active,QTS Data Centers,Phoenix Data Center Building 1,"Phoenix, QTS Campus"
+34023,NJ,Middlesex County,Edison,40.521084,-74.34738,30.0,830000.0,830000.0,43.0,Active,Iron Mountain Data Centers,NJE - 1 - New Jersey Data Center,
+17031,IL,Cook County,Chicago,41.876213,-87.631454,1.0,10000.0,10000.0,,Active,365 Data Centers,CH6 Chicago Data Center,
+19155,IA,Pottawattamie County,Council Bluffs,41.22159,-95.863846,47.29,230150.0,230150.0,,Active,Google,Council Bluffs Data Center N Lake Manawa,
+48113,TX,Dallas County,Lancaster,32.590485,-96.70902,36.0,226628.0,226628.0,116.9,Announcement,Company Not Disclosed,Project Orange Building 1,Project Orange
+17031,IL,Cook County,Melrose Park,41.923206,-87.91842,78.0,705000.0,705000.0,15.0,Active,Microsoft,Microsft Illinois Azure North Central US,
+37119,NC,Mecklenburg County,Charlotte,35.173088,-80.92781,2.0,60000.0,60000.0,,Active,TierPoint,Charlotte - Center Park Data Center,
+51179,VA,Stafford County,Stafford,38.385975,-77.41858,58.0,305200.0,305200.0,500.0,Announcement,STACK Infrastructure,STC Building 18,Stafford Technology Campus
+18059,IN,Hancock County,McCordsville,39.857494,-85.8682,,,,,Not Approved/Withdrawn,Company Not Disclosed,Hancock Cty MegaSite Data Center 2,Hancock County MegaSite
+24021,MD,Frederick County,Frederick,39.3337,-77.47333,72.0,435000.0,435000.0,75.0,Construction,Aligned Data Centers,IAD04- Building 1,Aligned Frederick Campus
+32029,NV,Storey County,Sparks,39.527897,-119.50214,62.0,,,686.0,Construction,Tract,Peru Shelf Technology Park Building 1,Peru Shelf Technology Park
+51041,VA,Chesterfield County,Chester,37.304497,-77.457504,32.65,182000.0,182000.0,740.0,Announcement,Tract,Chesterfield County Data Center 6,Chesterfield County Campus
+25017,MA,Middlesex County,Marlborough,42.352486,-71.5861,3.0,23000.0,62000.0,,Active,Sungard Availability Services,Marlborough 250 Facility,
+51107,VA,Loudoun County,Sterling,38.95867,-77.50522,135.0,700000.0,700000.0,,Active,CyrusOne,NVA9 Northern Virginia Data Center,
+51061,VA,Fauquier County,Remington,38.534527,-77.77735,85.0,314285.0,314285.0,202.0,Not Approved/Withdrawn,Gigaland,Remington - Building 1,"Remington, Gigaland Campus"
+48371,TX,Pecos County,Fort Stockton,31.177286,-102.89315,200.0,,,1500.0,Announcement,Company Not Disclosed,GW Ranch Data Center 8,GW Ranch Project
+35061,NM,Valencia County,Los Lunas,34.830395,-106.780975,40.0,615000.0,415000.0,750.0,Active,Facebook,Los Lunas Data Center Building 3,"Los Lunas, Meta Campus"
+51177,VA,Spotsylvania County,Fredericksburg,38.198505,-77.44594,39.2,300000.0,300000.0,231.0,Announcement,Amazon AWS,AWS Summit Crossing Building 1,AWS Summit Crossing Tech Campus
+04013,AZ,Maricopa County,Mesa,33.340084,-111.638916,60.0,255000.0,255000.0,160.0,Announcement,Novva Data Centers,Arizona Data Center Building 3,"Arizona, Novva Campus"
+13067,GA,Cobb County,Austell,33.746468,-84.57969,28.0,313000.0,313000.0,,Active,Digital Realty,Atlanta ATL11 Data Center,
+13097,GA,Douglas County,Winston,33.73756,-84.81233,27.0,149300.0,149300.0,246.0,Announcement,Stream Data Centers,Atlanta II,"Winston, Streamdatacenters Campus"
+51153,VA,Prince William County,Gainesville,38.802563,-77.58256,72.0,470000.0,470000.0,130.0,Active,Corscale,Gainesville Crossing Building 1,"Gainesville, Corescale Campus"
+27019,MN,Carver County,Chaska,44.810677,-93.63304,180.0,1100000.0,1100000.0,,Announcement,CloudHQ,MSP-1 Minneapolis,MSP (Chaska) Cloud HQ Campus
+37119,NC,Mecklenburg County,Charlotte,35.221878,-80.83557,2.0,29200.0,29200.0,,Active,Digital Realty,Charlotte CLT10 Data Center,
+01101,AL,Montgomery County,Montgomery,,,5.0,,,,Announcement,DC BLOX,"Montgomery, Alabama Data Center ",
+42069,PA,Lackawanna County,Gouldsboro,41.24239,-75.53684,43.0,268571.0,,1000.0,Announcement,Company Not Disclosed,Gouldsboro Data Center 31,Gouldsboro Data Center Campus
+51179,VA,Stafford County,Stafford,38.37449,-77.43672,64.77,325000.0,,99.0,Announcement,Company Not Disclosed,Potomac Creek Data Center 2,Potomac Creek Campus
+48371,TX,Pecos County,Fort Stockton,31.177286,-102.89315,200.0,,,1500.0,Announcement,Company Not Disclosed,GW Ranch Data Center 21,GW Ranch Project
+42069,PA,Lackawanna County,Gouldsboro,41.24239,-75.53684,43.0,268571.0,,1000.0,Announcement,Company Not Disclosed,Gouldsboro Data Center 8,Gouldsboro Data Center Campus
+36087,NY,Rockland County,Orangeburg,41.03341,-73.9708,24.0,232000.0,232000.0,,Active,1547 Critical Systems Realty,ORNY1 Orangeburg Data Center,
+42019,PA,Butler County,Boyers,41.092094,-79.912186,15.0,330000.0,330000.0,200.0,Active,Iron Mountain Data Centers,WPA - 1 - W. Pennsylvania Data Center,
+25017,MA,Middlesex County,Watertown,42.366096,-71.15936,15.0,201590.0,201590.0,,Active,Centersquare,BOS4 Waltham Data Center Campus,
+48201,TX,Harris County,Katy,29.802216,-95.75635,26.0,73184.0,118248.0,10.0,Active,Element Critical,Skybox Houston One Data Center,
+17043,IL,Dupage County,Aurora,41.804157,-88.242035,72.0,410000.0,410000.0,65.0,Announcement,Edged Energy,ORD01-2 Chicago Campus,"Aurora, Edged Campus"
+48139,TX,Ellis County,Red Oak,32.544346,-96.80234,47.87,400000.0,244000.0,600.0,Active,Compass Datacenters,Red Oak IV  Dallas/Fort Worth,"Red Oak, Compass Campus"
+13121,GA,Fulton County,Atlanta,33.761505,-84.39141,15.0,36000.0,36000.0,,Active,Evocative,Atlanta Data Center (ATL1),
+48029,TX,Bexar County,San Antonio,29.45,-98.714,40.0,300000.0,150000.0,135.0,Active,Stream Data Centers,San Antonio III,"San Antonio, Stream Data Centers Campus"
+21111,KY,Jefferson County,Louisville,38.245857,-85.75805,1.29,10495.0,10495.0,,Active,Lumen,Louisville 3 Data Center,
+04013,AZ,Maricopa County,Goodyear,33.419655,-112.36001,40.0,418200.0,418200.0,157.0,Announcement,Stream Data Centers,Phoenix VII Phoenix Data Center,"Phoenix, Streamdatacenters Campus"
+13077,GA,Coweta County,Newnan,33.493965,-84.66559,75.0,250000.0,250000.0,200.0,Announcement,T5 Data Centers,T5 @ Atlanta IV Building 4,"Palmetto, T5 Campus"
+04013,AZ,Maricopa County,Phoenix,33.455544,-111.99934,48.0,351220.0,351220.0,51.0,Construction,STACK Infrastructure,PHX02 - Phoenix Data Center Building 1,"PHX02 Phoenix, Stack Campus"
+17031,IL,Cook County,Chicago,41.841896,-87.66792,125.0,465000.0,465000.0,,Announcement,QTS Data Centers,Chicago Data Center 2,"Chicago, QTS Campus"
+04013,AZ,Maricopa County,Chandler,33.270977,-111.881775,8.24,101470.0,101470.0,85.0,Active,CyrusOne,PHX1- Phoenix Data Center,"Chandler, CyrusOne Campus"
+51630,VA,Fredericksburg City,Fredericksburg,38.320873,-77.51488,47.95,250000.0,250000.0,250.0,Announcement,STACK Infrastructure,TOD Data Center 8,Technology Overlay District
+04013,AZ,Maricopa County,Goodyear,33.49049,-112.43893,53.65,245000.0,245000.0,147.0,Construction,Microsoft,Microsoft Goodyear (PHX70) Building 3,"Goodyear, Microsoft Campus"
+04013,AZ,Maricopa County,Mesa,33.343895,-111.62449,72.0,606388.0,606388.0,40.0,Construction,Edgecore,PH03 Phoenix Edgecore Datacenter,"Phoenix, Edgecore Campus"
+25017,MA,Middlesex County,Bedford,42.512444,-71.23675,10.0,106000.0,106000.0,,Active,Digital Realty,Boston BOS13 Data Center,
+17031,IL,Cook County,Chicago,41.794888,-87.62457,24.0,230000.0,230000.0,,Active,1547 Critical Systems Realty,CHIL1 MTC Data Center,
+39089,OH,Licking County,Johnstown,40.131,-82.71438,80.0,200000.0,200000.0,154.0,Announcement,Cologix,AI Data Center Building 9,"Johnstown, Cologix Campus"
+19049,IA,Dallas County,Waukee,41.62028,-93.92701,45.93,200000.0,200000.0,,Announcement,Apple Inc.,Waukee IA Data Center Building 2,"Waukee, Apple IA Campus"
+51143,VA,Pittsylvania County,Chatham,36.84591,-79.33594,61.61,396000.0,396000.0,747.0,Not Approved/Withdrawn,Company Not Disclosed,Balico LLC Data Center 1,Balico LLC Data Center Campus
+37035,NC,Catawba County,Maiden,35.591,-81.231,48.0,250000.0,250000.0,292.0,Construction,Microsoft,Microsoft Project Yoga Data Center 5,"Maiden, Microsoft Campus"
+48065,TX,Carson County,Panhandle,35.317142,-101.605225,250.0,400000.0,,5769.0,Announcement,Company Not Disclosed,Hypergrid AI Data Center 5,HyperGrid Data Center Campus 
+17093,IL,Kendall County,Yorkville,41.713676,-88.45592,144.0,172727.0,,1037.0,Announcement,Company Not Disclosed,Project Cardinal Data Center 2,Project Cardinal Data Center Campus 
+48113,TX,Dallas County,Desoto,32.62468,-96.86052,7.1,30000.0,30000.0,9.0,Announcement,Amazon AWS,AWS Ezell Drive Data Center ,
+51107,VA,Loudoun County,Ashburn,39.01535,-77.478264,7.0,140340.0,140340.0,38.0,Active,Sabey Data Centers,SDC Ashburn Data Center Building C,"Ashburn, Sabey Campus"
+35061,NM,Valencia County,Los Lunas,34.82605,-106.78182,9.75,455000.0,280000.0,750.0,Active,Facebook,Los Lunas Data Center Building 8,"Los Lunas, Meta Campus"
+56021,WY,Laramie County,Cheyenne,41.097935,-105.03383,45.56,357500.0,357500.0,,Announcement,Facebook,AI Data Center (Cheyenne) -  Building 1,"Cheyenne, Meta Campus"
+06085,CA,Santa Clara County,Santa Clara,37.389786,-121.9677,48.33,210160.0,210160.0,,Announcement,Amazon AWS,Amazon AWS SFO - 2305 Mission Building 2,
+35061,NM,Valencia County,Los Lunas,34.826088,-106.779945,9.75,455000.0,280000.0,750.0,Active,Facebook,Los Lunas Data Center Building 7,"Los Lunas, Meta Campus"
+04013,AZ,Maricopa County,Phoenix,33.464703,-111.997574,56.0,166400.0,166400.0,85.0,Active,QTS Data Centers,Phoenix Data Center Building 5,"Phoenix, QTS Campus"
+42069,PA,Lackawanna County,Gouldsboro,41.24239,-75.53684,43.0,268571.0,,1000.0,Announcement,Company Not Disclosed,Gouldsboro Data Center 26,Gouldsboro Data Center Campus
+13139,GA,Hall County,Gainesville,34.22433,-83.78057,44.48,225000.0,225000.0,,Announcement,Company Not Disclosed,Project Turbo - DC2,Project Turbo
+51117,VA,Mecklenburg County,Boydton,36.697235,-78.3568,43.27,241740.0,241740.0,329.0,Construction,Microsoft,Microsoft Data Center Boydton Building 6,"Boydton 2, Microsoft Campus"
+13121,GA,Fulton County,Atlanta,33.606075,-84.53092,75.05,696980.0,696980.0,,Announcement,Vantage Data Centers,AT2 Atlanta Data Center ( Stacks project) ,"Atlanta 2, Vantage Campus"
+39049,OH,Franklin County,New Albany,40.05798,-82.76466,71.77,288000.0,288000.0,447.0,Active,Google,Google New Albany Data Center Building 1,"New Albany, Google Campus"
+51153,VA,Prince William County,Manassas,38.776455,-77.51033,67.0,250000.0,250000.0,,Not Approved/Withdrawn,Amazon AWS,Amazon AWS - 8158 Sudley Rd Building 4,"Sudley Rd, AWS Campus"
+51107,VA,Loudoun County,Sterling,38.95792,-77.49797,45.0,180000.0,180000.0,,Active,Amazon AWS,Amazon AWS IAD - 23825 Erins Building 1,"Erins, AWS Campus"
+34031,NJ,Passaic County,Clifton,40.82995,-74.126656,11.0,183000.0,183000.0,,Active,Digital Realty,New York EWR20 Data Center,"Clifton, Digital Realty Campus"
+48221,TX,Hood County,Tolar,32.335987,-97.860886,100.0,450000.0,450000.0,2600.0,Announcement,Company Not Disclosed,Sailfish Digital Ventures Campus E Data Center 2,Comanche Circle
+32003,NV,Clark County,Las Vegas,36.065224,-115.13083,0.0,30250.0,30250.0,,Active,EdgeConnex,LAS01 Las Vegas Data Center,
+18011,IN,Boone County,Lebanon,40.05928,-86.53532,112.0,336409.0,336409.0,1500.0,Announcement,Facebook,AI-NETWORK BUILDING,Project Domino
+48453,TX,Travis County,Pflugerville,30.482676,-97.62301,30.0,129000.0,129000.0,25.0,Active,Skybox Datacenters,Austin 1 Data Center,"Austin, Skybox Campus"
+41049,OR,Morrow County,Boardman,45.85374,-119.62999,60.0,240000.0,240000.0,,Active,Amazon AWS,Amazon AWS PDX - 73575 Lewis 3,"Lewis, AWS Campus"
+17043,IL,Dupage County,Aurora,41.806717,-88.2409,24.0,210000.0,210000.0,65.0,Active,Edged Energy,ORD01-1 Chicago Campus,"Aurora, Edged Campus"
+17031,IL,Cook County,Elk Grove Village,41.99915,-87.95829,32.0,226000.0,226000.0,,Active,Stream Data Centers,Chicago II Chicago Data Center,
+48371,TX,Pecos County,Fort Stockton,31.177286,-102.89315,200.0,,,1500.0,Announcement,Company Not Disclosed,GW Ranch Data Center 1,GW Ranch Project
+51179,VA,Stafford County,Stafford,38.418736,-77.44836,61.99,412737.0,,1042.0,Announcement,Company Not Disclosed,GWV Data Center 12,GWV Data Center Campus
+51085,VA,Hanover County,Ashland,37.79527,-77.45357,150.0,,,1211.0,Announcement,Tract,HTP Building 12,Hanover Technology Park
+06085,CA,Santa Clara County,Santa Clara,37.376286,-121.94846,9.0,90800.0,46000.0,,Active,Digital Realty,Silicon Valley SJC11 Data Center,
+51041,VA,Chesterfield County,Chester,37.36149,-77.33957,100.0,250000.0,250000.0,,Announcement,Chirisa Technology Parks,CTP-04  Richmond,"CTP Campus, Richmond"
+17031,IL,Cook County,Elk Grove Village,42.0011,-87.954865,10.0,196151.0,138000.0,,Active,Equinix,CH3 Elk Grove Data Center,
+48085,TX,Collin County,Plano,33.06904,-96.83592,20.0,65000.0,65000.0,40.0,Announcement,Skybox Datacenters,Legacy V Data Center,"Legacy, Skybox Campus"
+13097,GA,Douglas County,Lithia Springs,33.762836,-84.60332,66.0,476000.0,476000.0,,Construction,T5 Data Centers,T5 @ Atlanta III Building 4,"Lithia Springs, T5 Campus"
+04013,AZ,Maricopa County,Phoenix,33.457947,-111.99688,60.0,439024.0,439024.0,51.0,Announcement,STACK Infrastructure,PHX02 - Phoenix Data Center Building 3,"PHX02 Phoenix, Stack Campus"
+48065,TX,Carson County,Panhandle,35.317142,-101.605225,250.0,400000.0,,5769.0,Announcement,Company Not Disclosed,Hypergrid AI Data Center 19,HyperGrid Data Center Campus 
+31153,NE,Sarpy County,Springfield,41.122612,-96.14469,55.25,450000.0,279200.0,,Active,Facebook,Sarpy Nebraska Data Center Building 3,"Sarpy Nebraska, Meta Campus"
+39089,OH,Licking County,Johnstown,40.131,-82.71438,80.0,200000.0,200000.0,154.0,Announcement,Cologix,AI Data Center Building 10,"Johnstown, Cologix Campus"
+04013,AZ,Maricopa County,Mesa,33.346554,-111.6281,9.75,485000.0,295500.0,396.0,Active,Facebook,Mesa Data Center Building 4,"Mesa, Meta Campus"
+18141,IN,St. Joseph County,New Carlisle,41.692,-86.463,65.0,216000.0,216000.0,870.0,Construction,Amazon AWS,AWS - St. Olive Township Building 1,"St. Joseph, AWS Campus"
+51059,VA,Fairfax County,Chantilly,38.90931,-77.47227,3.0,42860.0,42860.0,11.0,Active,H5 Data Centers,Virginia Data Center Building 1,"Chantilly, H5 Campus"
+48139,TX,Ellis County,Red Oak,32.539196,-96.79301,95.0,285000.0,285000.0,166.0,Construction,Google,Google Red Oak Data Center Building 1,
+06025,CA,Imperial County,Calipatria,33.176605,-115.52333,60.0,200000.0,200000.0,100.0,Announcement,CalEthos,Cal Ethos Data Center Building 3,"Lithium Valley, CalEthos Campus"
+56021,WY,Laramie County,Cheyenne,41.097935,-105.03383,45.56,357500.0,357500.0,,Announcement,Facebook,AI Data Center (Cheyenne) -  Building 2,"Cheyenne, Meta Campus"
+04013,AZ,Maricopa County,Buckeye,33.435715,-112.47216,60.0,186000.0,186000.0,2019.0,Not Approved/Withdrawn,Tract,"Buckeye, Arizona Building 1","Buckeye, Tract Campus"
+04013,AZ,Maricopa County,Mesa,33.29581,-111.60734,57.8,227000.0,227000.0,71.0,Construction,Amazon AWS,AWS Mesa Data Center Building 1,"E Pecos Rd, AWS Campus"
+04013,AZ,Maricopa County,Mesa,33.352875,-111.613686,36.0,126000.0,126000.0,,Active,NTT Global Data Centers,PH3 Phoenix Data Center,"Phoenix, NTT Campus"
+26125,MI,Oakland County,Southfield,42.46686,-83.234665,1.0,8000.0,21000.0,,Active,123NET,Southfield Data Center W (DC3),"Southfield, 123NET Campus"
+42059,PA,Greene County,Waynesburg,39.813583,-80.04965,99.4,,,1400.0,Announcement,Company Not Disclosed,Greene Data Center 6,Greene Campus
+06013,CA,Contra Costa County,Pittsburg,38.01243,-121.909645,92.0,347740.0,347740.0,101.0,Announcement,AVAIO Digital,Perseus Data Center ,
+29165,MO,Platte County,Kansas City,39.32643,-94.60685,42.0,250000.0,250000.0,882.0,Announcement,Diode Ventures,Company Not Disclosed DC7,Golden Plain Technology Park
+32003,NV,Clark County,North Las Vegas,36.24801,-115.10127,9.0,111240.0,111240.0,,Active,Flexential,Las Vegas - North Data Center,
+04013,AZ,Maricopa County,Mesa,33.340084,-111.638916,60.0,255000.0,255000.0,160.0,Announcement,Novva Data Centers,Arizona Data Center Building 1,"Arizona, Novva Campus"
+51153,VA,Prince William County,Manassas,38.749046,-77.53769,52.0,260000.0,260000.0,200.0,Construction,STACK Infrastructure,NVA02F - Northern Virginia Data Center,"NVA02 Northern Virginia, Stack Campus"
+13067,GA,Cobb County,Austell,33.75741,-84.58904,75.0,500000.0,500000.0,,Construction,Switch Data Centers,AT3 KEEP Data Center,"The Keep, Switch Campus"
+53025,WA,Grant County,Quincy,47.25014,-119.81446,23.0,207045.0,133000.0,68.0,Active,Vantage Data Centers,WA1 Quincy Data Center Building 1,"Quincy, Vantage Campus"
+51179,VA,Stafford County,Fredericksburg,38.269547,-77.387665,61.8,355000.0,355000.0,844.0,Announcement,Company Not Disclosed,Forest Lane Data Center 3,Forest Lane Data Center Campus
+42069,PA,Lackawanna County,Gouldsboro,41.24239,-75.53684,43.0,268571.0,,1000.0,Announcement,Company Not Disclosed,Gouldsboro Data Center 5,Gouldsboro Data Center Campus
+42041,PA,Cumberland County,Carlisle,40.24768,-77.119125,75.0,278000.0,278000.0,700.0,Announcement,Power House Data Centers,Middlesex Township Building 13,"Pennsylvania, Power House Campus"
+17031,IL,Cook County,Elk Grove Village,42.02448,-87.962234,54.0,354000.0,354000.0,29.75,Announcement,Prime Data Centers,Prime Chicago - ORD01-02,"Chicago, Prime Campus"
+48113,TX,Dallas County,Richardson,32.976135,-96.70743,6.0,75100.0,75100.0,,Active,365 Data Centers,TX1 Richardson Data Center,
+48201,TX,Harris County,Houston,29.84406,-95.560356,4.0,41860.0,162000.0,,Active,DataBank,HOU3 -Westway Park III Data Center,
+04013,AZ,Maricopa County,Mesa,33.354237,-111.613655,36.0,126000.0,126000.0,,Active,NTT Global Data Centers,PH2 Phoenix Data Center,"Phoenix, NTT Campus"
+13067,GA,Cobb County,Marietta,33.994244,-84.55368,36.0,133600.0,347200.0,,Announcement,Company Not Disclosed,Bells Ferry Data Center 2,Campus Data Center Bells Ferry Marietta 
+45015,SC,Berkeley County,Moncks Corner,33.06439,-80.04363,90.93,244500.0,244500.0,143.0,Active,Google,Berkeley County Data Center Building 3,"Berkeley County, Google Campus"
+51107,VA,Loudoun County,Sterling,39.037174,-77.435265,,,,,Announcement,Corscale,Kincora Data Center,
+35061,NM,Valencia County,Los Lunas,34.83012,-106.77718,40.0,455000.0,280000.0,750.0,Active,Facebook,Los Lunas Data Center Building 4,"Los Lunas, Meta Campus"
+09011,CT,New London County,Bozrah,41.56029,-72.168015,32.0,156836.0,156836.0,147.0,Announcement,Gotspace Data Partners,Gotspace Bozrah - Building 2,"Bozrah, Gotspace Campus"
+48113,TX,Dallas County,Irving,32.888485,-96.940056,66.0,315000.0,315000.0,50.0,Construction,Power House Data Centers,PowerHouse Irving Building 2,"Irving, Powerhouse Campus"
+25017,MA,Middlesex County,Billerica,42.528515,-71.24937,1.0,54700.0,54700.0,,Active,EdgeConnex,BOS01 Boston Data Center,
+42077,PA,Lehigh County,Allentown,40.63583,-75.45758,0.0,146800.0,146800.0,,Active,Flexential,Allentown Data Center,
+51107,VA,Loudoun County,Chantilly,38.91946,-77.47306,39.2,350000.0,350000.0,24.0,Announcement,Amazon AWS,Amazon AWS IAD - 44150 Wade Dr,
+39049,OH,Franklin County,New Albany,40.10653,-82.80144,20.0,100000.0,100000.0,40.0,Active,STACK Infrastructure,NAL01 New Albany Data Center,NAL New Albany Campus
+13015,GA,Bartow County,Taylorsville,34.09653,-84.91195,62.54,344000.0,,876.0,Announcement,Company Not Disclosed,Project Bunkhouse Data Center 11,Project Bunkhouse Data Center Campus 
+13097,GA,Douglas County,Lithia Springs,33.741505,-84.6028,39.81,,,118.0,Land Bank,Amazon AWS,AWS Douglas County Data Center ,
+32031,NV,Washoe County,Sparks,39.49781,-119.430534,28.77,141500.0,141500.0,,Active,Google,"Storey County, NV Data Center Building 2","Sparks, Google Campus"
+17043,IL,Dupage County,Aurora,41.80247,-88.24756,20.0,223000.0,223000.0,,Construction,CyrusOne,CHI4 Chicago Aurora Data Center 1,"Aurora 1, CyrusOne Campus"
+41065,OR,Wasco County,The Dalles,45.638317,-121.20283,28.77,147400.0,147400.0,,Active,Google,The Dalles Data Center Building 4,"The Dalles, Google Campus"
+48113,TX,Dallas County,Lancaster,32.586643,-96.69613,48.52,413726.0,413726.0,,Construction,QTS Data Centers,QTS DFW2 DC1,QTS DFW2 Campus
+04013,AZ,Maricopa County,Phoenix,33.46366,-111.99771,56.0,143000.0,143000.0,85.0,Construction,QTS Data Centers,Phoenix Data Center Building 4,"Phoenix, QTS Campus"
+06085,CA,Santa Clara County,Santa Clara,37.370823,-121.97451,64.0,486000.0,486000.0,8.0,Active,Vantage Data Centers,CA3 Santa Clara Data Center,
+17093,IL,Kendall County,Yorkville,41.713676,-88.45592,144.0,172727.0,,1037.0,Announcement,Company Not Disclosed,Project Cardinal Data Center 4,Project Cardinal Data Center Campus 
+10003,DE,New Castle County,New Castle,39.599567,-75.64486,109.0,500000.0,500000.0,580.0,Announcement,Company Not Disclosed,Delaware Data Ceter 6,Project Washington
+42029,PA,Chester County,Exton,40.03926,-75.59227,72.0,250000.0,250000.0,100.0,Announcement,1547 Critical Systems Realty,Chester County Data Center Building 1,"Philadelphia, 1547 Campus"
+06085,CA,Santa Clara County,Santa Clara,37.372887,-121.95424,39.81,,,,Announcement,Amazon AWS,AWS Central Expy Data Center ,
+39041,OH,Delaware County,Lewis Center,40.15467,-83.014244,7.0,102000.0,102000.0,,Active,Expedient,Columbus - Powell Road Data Center,
+04013,AZ,Maricopa County,Glendale,33.509655,-112.433304,45.0,180000.0,180000.0,375.0,Construction,QTS Data Centers,Glendale Arizona Data Center Building 3,"Glendale, QTS Campus"
+06085,CA,Santa Clara County,Santa Clara,37.368088,-121.94251,67.0,703450.0,703450.0,14.9,Announcement,CyrusOne,SCV1 Silicon Valley Data Center,
+04013,AZ,Maricopa County,Goodyear,33.41286,-112.36474,54.0,245000.0,245000.0,279.0,Construction,Microsoft,Microsoft Goodyear (PHX14) Building 5,"Goodyear 2, Microsoft Campus"
+51059,VA,Fairfax County,Herndon,38.922665,-77.42618,60.0,260000.0,260000.0,,Construction,Amazon AWS,Amazon AWS IAD - 13600 EDS Building 3,"EDS South, AWS Campus"
+41065,OR,Wasco County,The Dalles,45.632065,-121.20108,32.39,158605.0,158605.0,,Active,Google,The Dalles Data Center Building 1,"The Dalles, Google Campus"
+37119,NC,Mecklenburg County,Charlotte,35.31213,-80.70158,60.0,300000.0,300000.0,122.0,Announcement,Power House Data Centers,PowerHouse Charlotte Building 1,"Charlotte, Powerhouse Campus"
+51059,VA,Fairfax County,Chantilly,38.899643,-77.45352,17.5,95000.0,95000.0,,Active,Amazon AWS,Amazon AWS IAD - 4100 Westfax,"Westfax, AWS Campus"
+51107,VA,Loudoun County,Aldie,38.943645,-77.549866,60.0,245000.0,245000.0,,Construction,Amazon AWS,Amazon AWS IAD - 42139 Reeds Farm Building 2,"John Mosby, AWS Campus"
+51107,VA,Loudoun County,Aldie,38.950264,-77.54981,48.0,200000.0,200000.0,,Active,Yondr,Loudoun Data Center Building 1,"Loudoun, Yondr Campus"
+39049,OH,Franklin County,Columbus,40.118446,-82.999374,50.0,256000.0,256000.0,,Active,Cologix,COL4-S Columbus Data Center,"Columbus, Cologix Campus"
+27053,MN,Hennepin County,Minneapolis,44.97141,-93.25458,3.0,8500.0,8500.0,,Active,Cologix,MIN5 Minneapolis Data Center,
+04013,AZ,Maricopa County,Mesa,33.34717,-111.62618,139.58,485000.0,295500.0,396.0,Active,Facebook,Mesa Data Center Building 5,"Mesa, Meta Campus"
+04013,AZ,Maricopa County,Mesa,33.340084,-111.638916,60.0,255000.0,255000.0,160.0,Announcement,Novva Data Centers,Arizona Data Center Building 4,"Arizona, Novva Campus"
+51087,VA,Henrico County,Sandston,37.475143,-77.23281,18.0,364860.0,200000.0,66.0,Construction,Iron Mountain Data Centers,White Oak Technology Park Data Center 1,"Henrico, Iron Mountain Campus"
+27053,MN,Hennepin County,Minneapolis,44.97141,-93.25458,0.0,9500.0,9500.0,,Active,Cologix,MIN1 Minneapolis Data Center,
+51153,VA,Prince William County,Manassas,38.767662,-77.5392,32.0,230000.0,230000.0,142.0,Active,Iron Mountain Data Centers,VA-6 - Northern Virginia Data Center,"Manassas, Iron Mountain Campus"
+48113,TX,Dallas County,Irving,32.888485,-96.940056,66.0,315000.0,315000.0,50.0,Construction,Power House Data Centers,PowerHouse Irving Building 1,"Irving, Powerhouse Campus"
+51143,VA,Pittsylvania County,Chatham,36.84591,-79.33594,61.61,396000.0,396000.0,747.0,Not Approved/Withdrawn,Company Not Disclosed,Balico LLC Data Center 2,Balico LLC Data Center Campus
+49049,UT,Utah County,Eagle Mountain,40.2701,-112.00546,42.12,,,300.0,Announcement,Google,Eagle Mountain Data Center ,
+51087,VA,Henrico County,Sandston,37.488567,-77.24616,35.0,433333.0,145500.0,,Active,QTS Data Centers,Richmond 1 Data Center DC2,"Richmond 1, QTS Campus"
+29095,MO,Jackson County,Kansas City,39.097214,-94.567314,4.0,5000.0,5000.0,,Active,Patmos,Kansas City Patmos Data Center,
+51107,VA,Loudoun County,Leesburg,39.075687,-77.56294,18.0,96000.0,96000.0,323.0,Active,Microsoft,Microsoft - 19525 Compass Creek (IAD1-2),"Leesburg, Microsoft Campus"
+13313,GA,Whitfield County,Dalton,34.713196,-84.95159,65.0,,,,Active,Core Scientific,Dalton 2 - HPC Data Center ,Core Scientific Dalton Campus
+27019,MN,Carver County,Chaska,44.80792,-93.63735,4.0,56000.0,56000.0,,Active,Stream Data Centers,Minneapolis II - Chaska Data Center,
+41059,OR,Umatilla County,Umatilla,45.921566,-119.26454,75.0,357270.0,357270.0,,Announcement,Sabey Data Centers,SDC Umatilla Building 2,"Umatilla, Sabey Campus"
+01089,AL,Madison County,Huntsville,34.709587,-86.69316,5.0,,,,Announcement,DC BLOX,"Huntsville, Alabama Data Center 2 ",
+51177,VA,Spotsylvania County,Fredericksburg,38.215523,-77.47751,100.0,437500.0,437500.0,145.0,Delayed,Power House Data Centers,PowerHouse 95 Building 1,"Virginia, Powerhouse Campus"
+04013,AZ,Maricopa County,Mesa,33.353706,-111.632355,49.23,286530.0,286530.0,62.0,Announcement,CyrusOne,Mesa Data Center Building 3,"Mesa, CyrusOne Campus"
+01101,AL,Montgomery County,Montgomery,32.324245,-86.44487,45.56,357500.0,357500.0,1500.0,Construction,Facebook,Montgomery Data Center Building 2,Montgomery Data Center
+37081,NC,Guilford County,Greensboro,36.051945,-79.951675,10.0,54000.0,54000.0,,Announcement,DC BLOX,High Point Data Center,
+17031,IL,Cook County,Chicago,41.853245,-87.619675,54.0,698000.0,698000.0,,Announcement,Digital Realty,E Cermak Rd Chicago Data Center ,
+40143,OK,Tulsa County,Tulsa,36.096333,-95.84044,2.02,32000.0,32000.0,,Active,TierPoint,Tulsa - State Farm Data Center,
+13121,GA,Fulton County,Atlanta,33.731804,-84.423584,9.0,91980.0,91980.0,,Active,EdgeConnex,ATL02 Atlanta Data Center,
+51153,VA,Prince William County,Gainesville,38.799885,-77.62007,60.0,255000.0,255000.0,45.5,Delayed,Amazon AWS,Amazon AWS IAD - John Marshall 2 Building 4,Village Technology Park
+04013,AZ,Maricopa County,Phoenix,33.564445,-112.112,3.0,46000.0,46000.0,,Active,Expedient,Phoenix-North Mountain Data Center,
+48029,TX,Bexar County,San Antonio,29.415804,-98.79888,84.0,600000.0,600000.0,,Announcement,CloudHQ,SAT-1  San Antonio,SAT (San Antonio) Cloud HQ Campus
+48113,TX,Dallas County,Irving,32.888485,-96.940056,66.0,315000.0,315000.0,50.0,Construction,Power House Data Centers,PowerHouse Irving Building 3,"Irving, Powerhouse Campus"
+32029,NV,Storey County,Sparks,39.527897,-119.50214,62.0,,,686.0,Announcement,Tract,Peru Shelf Technology Park Building 10,Peru Shelf Technology Park
+48371,TX,Pecos County,Fort Stockton,31.177286,-102.89315,200.0,,,1500.0,Announcement,Company Not Disclosed,GW Ranch Data Center 5,GW Ranch Project
+17037,IL,Dekalb County,Dekalb,41.888954,-88.72125,172.0,480000.0,273500.0,505.0,Active,Facebook,DeKalb Data Center Building 1,"DeKalb, Meta Campus"
+04013,AZ,Maricopa County,Phoenix,33.460674,-112.00025,56.0,143000.0,143000.0,85.0,Active,QTS Data Centers,Phoenix Data Center Building 2,"Phoenix, QTS Campus"
+06085,CA,Santa Clara County,Santa Clara,37.37496,-121.954865,9.0,92000.0,92000.0,,Announcement,Prime Data Centers,Prime Santa Clara - 1231 Comstock,
+48029,TX,Bexar County,San Antonio,29.416134,-98.78963,35.67,243000.0,243000.0,,Construction,Vantage Data Centers,TX11 San Antonio Data Center ,
+09001,CT,Fairfield County,Stamford,41.08276,-73.51947,4.0,20000.0,57000.0,,Active,CyrusOne,NYM10 Stamford Data Center,
+48029,TX,Bexar County,San Antonio,29.413246,-98.80632,90.0,229685.0,229685.0,,Active,Microsoft,Microsoft San Antonio (SAT40) Building 3,"San Antonio 1, Microsoft Campus"
+40097,OK,Mayes County,Pryor,36.241627,-95.32365,82.04,450000.0,135565.0,,Active,Google,Mayes OK Data Center Building 2,"Mayes County, Google Campus"
+51177,VA,Spotsylvania County,Fredericksburg,38.215523,-77.47751,100.0,437500.0,437500.0,145.0,Announcement,Power House Data Centers,PowerHouse 95 Building 4,"Virginia, Powerhouse Campus"
+08005,CO,Arapahoe County,Aurora,39.7344,-104.70784,59.0,175000.0,175000.0,67.0,Active,QTS Data Centers,Denver Data Center Building 1,"Aurora, QTS Campus"
+42101,PA,Philadelphia County,Philadelphia,39.962116,-75.164055,10.0,135100.0,135100.0,,Active,365 Data Centers,PA1 Philadelphia Data Center,
+04013,AZ,Maricopa County,Scottsdale,33.644478,-111.89558,5.0,121000.0,121000.0,4.5,Active,Iron Mountain Data Centers,AZS - 1 - Scottsdale Data Center,
+48085,TX,Collin County,Plano,33.087,-96.816,40.0,126000.0,144000.0,16.0,Construction,DataBank,DFW8 - Plano II Data Center,DataBank Plano Campus
+04013,AZ,Maricopa County,Chandler,33.273266,-111.88338,36.0,,,85.0,Announcement,CyrusOne,PHX9 - Phoenix Data Center,"Chandler, CyrusOne Campus"
+53025,WA,Grant County,Quincy,47.24422,-119.81436,15.66,145715.0,145715.0,,Active,Sabey Data Centers,SDC Quincy Data Center Building 4,"Quincy, Sabey Campus"
+13121,GA,Fulton County,Atlanta,33.810287,-84.45607,100.0,452280.0,452280.0,80.0,Active,Edged Energy,AI Data Center ATL01-2 Atlanta,"Atlanta, Edged Campus"
+06001,CA,Alameda County,Emeryville,37.84669,-122.292755,2.99,15042.0,,,Active,Evocative,Emeryville Data Center (OAK1),
+10003,DE,New Castle County,New Castle,39.68703,-75.57451,8.0,60000.0,,,Active,"DaSTOR, LLC",New Castle Delaware Data Center,
+06085,CA,Santa Clara County,Santa Clara,37.37243,-121.97362,17.0,75000.0,75000.0,21.0,Active,Vantage Data Centers,CA1 Santa Clara Data Center Building 1,"Santa Clara, Vantage Campus"
+37027,NC,Caldwell County,Lenoir,35.89219,-81.547455,115.33,413950.0,413950.0,,Active,Google,Lenoir NC Data Center Building 2,"Lenoir, Google Campus"
+04013,AZ,Maricopa County,Phoenix,33.45139,-112.07194,32.0,288000.0,288000.0,,Active,QTS Data Centers,Phoenix-Van Buren Data Center,
+29047,MO,Clay County,Kansas City,39.174458,-94.46154,65.41,355000.0,355000.0,315.0,Construction,Google,"Kansas City, Data Center Building 1","Kansas City, Google Campus"
+04019,AZ,Pima County,Tucson,32.17355,-110.9135,18.0,133000.0,133000.0,,Active,TECfusions,Tucson Data center,
+45015,SC,Berkeley County,Moncks Corner,33.061966,-80.044106,42.12,340200.0,340200.0,143.0,Active,Google,Berkeley County Data Center Building 7,"Berkeley County, Google Campus"
+34017,NJ,Hudson County,Secaucus,40.777817,-74.075905,6.0,131039.0,185500.0,,Active,Equinix,NY2 Secaucus Data Center,"Secaucus, Equinix Campus"
+37145,NC,Person County,Roxboro,36.468147,-78.996574,43.16,,,1350.0,Land Bank,Microsoft,Microsoft Person County Data Center 3,"Person County, Microsoft Campus"
+06085,CA,Santa Clara County,San Jose,37.23335,-121.781715,28.0,79000.0,79000.0,,Active,Equinix,SV12x San Jose Data Center,
+17093,IL,Kendall County,Yorkville,41.713676,-88.45592,144.0,172727.0,,1037.0,Announcement,Company Not Disclosed,Project Cardinal Data Center 5,Project Cardinal Data Center Campus 
+51107,VA,Loudoun County,Ashburn,39.03299,-77.52199,49.42,276543.0,,57.6,Announcement,CyrusOne,BUILDING 1A,CyrusOne Broadlands Campus
+41065,OR,Wasco County,The Dalles,45.631615,-121.19944,28.77,104255.0,104255.0,,Active,Google,The Dalles Data Center Building 3,"The Dalles, Google Campus"
+29047,MO,Clay County,Kansas City,39.321247,-94.5711,42.0,287500.0,287500.0,493.0,Announcement,Google,Project Mica Building 5,"Kansas City 2, Google Campus"
+51033,VA,Caroline County,Ruther Glen,37.961803,-77.54774,100.0,250000.0,250000.0,650.0,Announcement,Clean Arc,VA1 Data Center Building 5,"Virginia, Clear Arc Campus"
+19153,IA,Polk County,Altoona,41.66583,-93.50861,40.42,485000.0,275200.0,,Active,Facebook,Altoona Iowa Data Center Building 2,"Altoona, Meta Campus"
+04013,AZ,Maricopa County,Mesa,33.340084,-111.638916,60.0,255000.0,255000.0,160.0,Announcement,Novva Data Centers,Arizona Data Center Building 2,"Arizona, Novva Campus"
+48113,TX,Dallas County,Garland,32.974545,-96.65019,16.0,180000.0,180000.0,45.0,Active,Digital Realty,Garland Data Center Building 1,"Garland, Digital Realty Campus"
+51107,VA,Loudoun County,Sterling,39.021744,-77.432785,25.0,78000.0,78000.0,,Active,Amazon AWS,Amazon AWS IAD - Severn Building 1,"Severn, AWS Campus"
+39049,OH,Franklin County,Hilliard,40.061283,-83.13506,30.0,154000.0,154000.0,,Active,Amazon AWS,Amazon AWS CMH - Hayden Building 1,"Hilliard 1, AWS Campus"
+51153,VA,Prince William County,Manassas,38.744053,-77.52909,45.0,202626.0,202626.0,,Active,Amazon AWS,Amazon AWS IAD - 11150 Thomasson,
+51107,VA,Loudoun County,Sterling,39.021114,-77.41336,24.0,154230.0,154230.0,,Active,CyrusOne,NVA8 Northern Virginia Data Center,
+55079,WI,Milwaukee County,Milwaukee,43.03904,-87.90704,0.0,5000.0,160000.0,,Active,1547 Critical Systems Realty,MIWI1 Wells Building Data Center,
+40097,OK,Mayes County,Pryor,36.23772,-95.325035,48.84,295250.0,295250.0,,Active,Google,Mayes OK Data Center Building 3,"Mayes County, Google Campus"
+39089,OH,Licking County,Hebron,39.967243,-82.49557,52.83,245000.0,245000.0,200.0,Cancelled,Microsoft,Licking County OH Data Center Building 2,"Hebron, Microsoft Campus"
+48065,TX,Carson County,Panhandle,35.317142,-101.605225,250.0,400000.0,,5769.0,Announcement,Company Not Disclosed,Hypergrid AI Data Center 21,HyperGrid Data Center Campus 
+13089,GA,Dekalb County,Ellenwood,33.62167,-84.32657,86.12,951327.0,,,Announcement,Digital Realty,ATL 15 Data Center,Ellenwood Data Center Campus 
+17097,IL,Lake County,Grayslake,42.315273,-88.04922,60.0,250000.0,250000.0,160.0,Announcement,T5 Data Centers,T5 @ Chicago IV Building 1,"Grayslake, T5 Campus"
+51179,VA,Stafford County,Stafford,38.41111,-77.40583,22.7,255000.0,255000.0,50.0,Construction,Amazon AWS,Amazon AWS - Potomac Building 2,"Potomac, AWS Campus"
+35061,NM,Valencia County,Los Lunas,34.82632,-106.77807,9.75,455000.0,280000.0,750.0,Active,Facebook,Los Lunas Data Center Building 6,"Los Lunas, Meta Campus"
+48201,TX,Harris County,Katy,29.803062,-95.755684,26.0,96129.0,96129.0,19.0,Active,Skybox Datacenters,Houston Data Center,
+13097,GA,Douglas County,Lithia Springs,33.750256,-84.584854,140.6,485000.0,485000.0,,Active,Google,Douglas County Data Center Building 1,"Lithia Springs, Google Campus"
+39089,OH,Licking County,Johnstown,40.094166,-82.73194,60.0,215500.0,215500.0,,Active,Amazon AWS,Amazon AWS  - Beech Building 3,"Newton Ct, AWS Campus"
+35061,NM,Valencia County,Los Lunas,34.83034,-106.77554,40.0,455000.0,280000.0,750.0,Active,Facebook,Los Lunas Data Center Building 5,"Los Lunas, Meta Campus"
+16001,ID,Ada County,Kuna,43.464,-116.268,148.49,480000.0,480000.0,,Construction,Facebook,Kuna Data Center Building 2,Kuna Data Center
+48467,TX,Van Zandt County,Canton,32.492905,-95.81109,140.0,,,,Announcement,Company Not Disclosed,Van Data Center,
+39043,OH,Erie County,Sandusky,41.43104,-82.71716,96.0,200000.0,200000.0,128.0,Construction,Aligned Data Centers,NEO-01 Perkins Township Data Center,
+51143,VA,Pittsylvania County,Chatham,36.84591,-79.33594,61.61,396000.0,396000.0,747.0,Not Approved/Withdrawn,Company Not Disclosed,Balico LLC Data Center 9,Balico LLC Data Center Campus
+42029,PA,Chester County,Exton,40.03926,-75.59227,72.0,250000.0,250000.0,100.0,Announcement,1547 Critical Systems Realty,Chester County Data Center Building 3,"Philadelphia, 1547 Campus"
+27137,MN,St. Louis County,Duluth,46.82748,-92.130714,1.0,26000.0,26000.0,,Active,Involta,Duluth II Data Center,
+01073,AL,Jefferson County,Birmingham,33.500683,-86.82082,5.0,31000.0,31000.0,30.5,Active,DC BLOX,Birmingham BHM1 Data Center,
+51177,VA,Spotsylvania County,Spotsylvania,38.1593,-77.51474,61.95,375000.0,187500.0,315.0,Announcement,SpotsyTechnoCampus LLC,Spotsy Technology Data Center 8,SpotsyTechno Campus
+51107,VA,Loudoun County,Ashburn,39.01996,-77.47256,32.0,140000.0,159000.0,78.0,Active,NTT Global Data Centers,VA4 Ashburn Data Center,"Ashburn, NTT Campus"
+51107,VA,Loudoun County,Leesburg,39.076225,-77.52443,49.13,260475.0,250000.0,98.0,Announcement,Company Not Disclosed,Luck Stone Data Center 2,
+12057,FL,Hillsborough County,Tampa,27.945324,-82.3512,12.0,100000.0,100000.0,,Active,Centersquare,TPA1 Tampa Data Center ,
+39023,OH,Clark County,Springfield,39.91282,-83.72392,100.0,320000.0,320000.0,40.0,Construction,5C Data Centers,CMH01 Columbus OH Data Center Building 2,
+41059,OR,Umatilla County,Hermiston,45.902836,-119.320625,50.0,220000.0,220000.0,,Active,Amazon AWS,Amazon AWS PDX - 81716 Lind Building 2,"Lind, AWS Campus"
+48453,TX,Travis County,Austin,30.34282,-97.69657,7.0,62300.0,62300.0,,Active,Element Critical,Austin One Data Center,
+17093,IL,Kendall County,Yorkville,41.713676,-88.45592,73.0,313333.0,,1037.0,Announcement,Company Not Disclosed,Project Cardinal Data Center 13,Project Cardinal Data Center Campus 
+17031,IL,Cook County,Des Plaines,42.03501,-87.9537,84.0,566700.0,566800.0,,Announcement,CloudHQ,ORD3  Chicago,ORD (Mt Prospect) Cloud HQ Campus
+48491,TX,Williamson County,Hutto,30.540564,-97.52029,36.0,235730.0,235000.0,160.0,Construction,Skybox Datacenters,Power Campus Austin Data Center Building 2,"Hutto, Skybox Campus"
+51117,VA,Mecklenburg County,Boydton,36.698704,-78.35747,43.27,241740.0,241740.0,329.0,Construction,Microsoft,Microsoft Data Center Boydton Building 5,"Boydton 2, Microsoft Campus"
+51107,VA,Loudoun County,Ashburn,39.002117,-77.483284,16.0,180000.0,180000.0,,Active,Digital Realty,Northern Virginia IAD12 Data Center,"Ashburn, Digital Realty Campus"
+39159,OH,Union County,Plain City,40.101833,-83.19948,22.5,150500.0,150500.0,85.0,Active,Amazon AWS,Amazon AWS - Houchard Building 3,"Dublin 1, AWS Campus"
+51085,VA,Hanover County,Ashland,37.79527,-77.45357,150.0,,,1211.0,Announcement,Tract,HTP Building 11,Hanover Technology Park
+48029,TX,Bexar County,San Antonio,29.470829,-98.670616,12.0,97000.0,91800.0,,Active,CyrusOne,SAT2 San Antonio Data Center Building 2,"Westover Hills, Cyrusone Campus"
+29510,MO,St. Louis City,Saint Louis,38.62926,-90.19718,20.0,442837.0,442837.0,,Active,Netrality Data Centers,210 North Tucker St. Louis Data Center,
+35061,NM,Valencia County,Los Lunas,34.83048,-106.78295,40.0,455000.0,280000.0,750.0,Active,Facebook,Los Lunas Data Center Building 2,"Los Lunas, Meta Campus"
+51153,VA,Prince William County,Manassas,38.743847,-77.53042,35.0,149404.0,149404.0,,Active,Amazon AWS,Amazon AWS IAD - 11200 Thomasson,
+39159,OH,Union County,Plain City,40.099937,-83.19935,30.0,260000.0,260000.0,85.0,Active,Amazon AWS,Amazon AWS - Houchard Building 5,"Dublin 1, AWS Campus"
+51085,VA,Hanover County,Ashland,37.79527,-77.45357,150.0,,,1211.0,Announcement,Tract,HTP Building 4,Hanover Technology Park
+18003,IN,Allen County,Fort Wayne,41.037075,-85.05331,100.0,285000.0,285000.0,772.0,Construction,Google,Project Zodiac Fort Wayne Data Center Building 1,"Fort Wayne, Google Campus"
+06085,CA,Santa Clara County,Santa Clara,37.36704,-121.96281,9.0,79500.0,79500.0,,Announcement,Prime Data Centers,Prime Santa Clara - 2215 Martin,
+51087,VA,Henrico County,Sandston,37.487724,-77.244774,35.0,433333.0,145500.0,,Active,QTS Data Centers,Richmond 1 Data Center DC3,"Richmond 1, QTS Campus"
+48201,TX,Harris County,Houston,29.728128,-95.44511,5.0,64400.0,112000.0,,Active,DataBank,HOU5 -Houston Galleria Data Center,
+51107,VA,Loudoun County,Ashburn,39.021114,-77.46367,54.0,222300.0,222300.0,,Active,Digital Realty,Northern Virginia ACC6 Data Center,"Hastings Dr, Digital Realty Campus"
+48113,TX,Dallas County,Garland,32.98131,-96.65639,16.0,230000.0,200000.0,47.0,Active,NTT Global Data Centers,TX1 Dallas Data Center,"Garland, NTT Campus"
+48139,TX,Ellis County,Red Oak,32.541523,-96.802216,47.87,400000.0,244000.0,600.0,Active,Compass Datacenters,Red Oak III  Dallas/Fort Worth,"Red Oak, Compass Campus"

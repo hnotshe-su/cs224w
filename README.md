@@ -48,10 +48,11 @@ This setup is a strong baseline that can later be extended with edge-aware convo
 - `run.sh`: Shortcut script that forwards arguments to the training entry point.
 
 ## Getting Started
-1. Create a Python 3.11 environment.
-2. Install dependencies: `pip install -r requirements.txt`.
-3. Run the preprocessing scripts above (or your own notebooks) so that `data/processed/counties_merged.csv` contains the latest environmental + socioeconomic features and any new labels.
-4. Generate or update the sparse adjacency / edge-feature matrices that encode bordering counties and the `same_state` bit (store them under `data/processed/`).
+1. Install [uv](https://github.com/astral-sh/uv) if you haven't already: `curl -LsSf https://astral.sh/uv/install.sh | sh`
+2. Sync dependencies: `uv sync --python 3.11` (this creates a virtual environment at `.venv` and installs all dependencies)
+3. Activate the environment: `source .venv/bin/activate` (or use `uv run` to run commands in the environment)
+4. Run the preprocessing scripts above (or your own notebooks) so that `data/processed/counties_merged.csv` contains the latest environmental + socioeconomic features and any new labels.
+5. Generate or update the sparse adjacency / edge-feature matrices that encode bordering counties and the `same_state` bit (store them under `data/processed/`).
 
 ## Running Experiments
 ```

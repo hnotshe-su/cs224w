@@ -1,30 +1,18 @@
 import pandas as pd
-import numpy as np
 import geopandas as gpd
-
-# Download Census TIGER shapefile (run once)
-# URL: https://www2.census.gov/geo/tiger/GENZ2023/shp/cb_2024_us_county_500k.zip
-# Note: The geopandas.datasets module was deprecated and removed in GeoPandas 1.0
-# For Natural Earth data, download from: https://www.naturalearthdata.com/downloads/
-
-# counties_gdf = gpd.read_file(gpd.datasets.get_path('naturalearth_lowres'))
-# ^ This is deprecated; for accurate data use Census TIGER below
-
-# Better: use Census directly
 import requests
 import zipfile
-import os
-import glob
+from pathlib import Path
 
 # Use 2024 county data (500k resolution - good balance of detail and file size)
-# Note: 2024 files are in the GENZ2023 directory
 url = 'https://www2.census.gov/geo/tiger/GENZ2024/shp/cb_2024_us_county_500k.zip'
-zip_path = 'counties.zip'
+zip_path = (Path(__file__).parent / "../datasets/counties.zip").resolve()
 shapefile_name = 'cb_2024_us_county_500k.shp'
 
 # Download with requests (handles SSL better)
-if not os.path.exists(zip_path):
+if not zip_path.exists():
     print("Downloading Census TIGER county shapefile...")
+    zip_path.parent.mkdir(parents=True, exist_ok=True)
     response = requests.get(url, verify=True)
     response.raise_for_status()
     with open(zip_path, 'wb') as f:
@@ -33,38 +21,34 @@ if not os.path.exists(zip_path):
 else:
     print(f"✓ Using existing {zip_path}")
 
-# Extract the shapefile
-print("Extracting shapefile...")
+# Extract the shapefile to a temp directory in datasets
+extract_dir = zip_path.parent
+print(f"Extracting shapefile to {extract_dir}...")
 with zipfile.ZipFile(zip_path, 'r') as z:
-    z.extractall('.')
+    z.extractall(extract_dir)
 print("✓ Extraction complete")
 
-# Load the shapefile (try the expected name, or find any .shp file in the zip)
-if os.path.exists(shapefile_name):
-    counties_gdf = gpd.read_file(shapefile_name)
+# Load the shapefile (try the expected name, or find any .shp file in the extract directory)
+shapefile_path = extract_dir / shapefile_name
+if shapefile_path.exists():
+    counties_gdf = gpd.read_file(shapefile_path)
 else:
     # Fallback: find the .shp file that was extracted
-    shp_files = glob.glob('*.shp')
+    shp_files = list(extract_dir.glob('*.shp'))
     if shp_files:
         print(f"Using extracted shapefile: {shp_files[0]}")
         counties_gdf = gpd.read_file(shp_files[0])
     else:
-        raise FileNotFoundError(f"Could not find {shapefile_name} or any .shp file after extraction")
-counties_gdf = gpd.read_file('cb_2024_us_county_500k.shp')
-print(counties_gdf.columns.tolist())
-print(counties_gdf.head())
-# Extract basic county info
+        raise FileNotFoundError(f"Could not find {shapefile_name} or any .shp file after extraction in {extract_dir}")
+
+# Extract county info: GEOID, county name, and state FIPS
 counties = pd.DataFrame({
-    'county_id': counties_gdf['GEOID'].astype(str),
+    'GEOID': counties_gdf['GEOID'].astype(str),
     'county_name': counties_gdf['NAME'].astype(str),
     'state_fips': counties_gdf['STATEFP'].astype(str),
-    'latitude': counties_gdf.geometry.centroid.y,
-    'longitude': counties_gdf.geometry.centroid.x,
-    'land_area_sqm': counties_gdf['ALAND'].astype(float),
 })
 
 print(f"✓ Loaded {len(counties)} US counties")
-print(counties.head())
 
 # Map FIPS to state abbreviations (includes DC and territories)
 fips_to_state = {
@@ -85,10 +69,7 @@ fips_to_state = {
     '78': 'VI',  # U.S. Virgin Islands
 }
 
-counties['state_abbr'] = counties['state_fips'].map(fips_to_state)
-
-print("✓ Added state abbreviations")
-print(counties.head())
+counties['state'] = counties['state_fips'].map(fips_to_state)
 
 # Map electricity costs by state (cents per kWh)
 electricity_cost_cents_per_kwh = {
@@ -112,19 +93,16 @@ electricity_cost_cents_per_kwh = {
 }
 
 # Add electricity cost to counties dataframe
-counties['electricity_cost_cents_per_kwh'] = counties['state_abbr'].map(electricity_cost_cents_per_kwh)
+counties['electricity_cost_cents_per_kwh'] = counties['state'].map(electricity_cost_cents_per_kwh)
 
-print("✓ Added electricity costs")
-print(counties[['county_name', 'state_abbr', 'electricity_cost_cents_per_kwh']].head(20))
+# Select only the required columns
+counties = counties[['county_name', 'state', 'GEOID', 'electricity_cost_cents_per_kwh']]
 
-# Save processed counties data
-output_dir = 'processed'
-os.makedirs(output_dir, exist_ok=True)
-output_csv = os.path.join(output_dir, 'counties.csv')
-counties.to_csv(output_csv, index=False)
-print(f"✓ Saved processed counties data to {output_csv}")
+print(f"✓ Added state and electricity costs")
+print(counties.head())
 
-# Also save the full GeoDataFrame with geometry (useful for spatial operations)
-output_geojson = os.path.join(output_dir, 'counties.geojson')
-counties_gdf.to_file(output_geojson, driver='GeoJSON')
-print(f"✓ Saved counties GeoDataFrame with geometry to {output_geojson}")
+# Save processed counties data to processed/cleaned_datasets/
+out_path = (Path(__file__).parent / "../../processed/cleaned_datasets/counties_eia_clean.csv").resolve()
+out_path.parent.mkdir(parents=True, exist_ok=True)
+counties.to_csv(out_path, index=False)
+print(f"✓ Saved processed counties data to {out_path}")
