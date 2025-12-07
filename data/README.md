@@ -13,7 +13,10 @@ data/
 └── processed/                    # Processed and cleaned datasets
     ├── cleaned_datasets/         # Individual cleaned datasets
     ├── merge_clean_script.py     # Script to merge all cleaned datasets
-    └── unaugmented_county_dataset.csv  # Final merged dataset
+    ├── normalize.py              # Script to normalize features for modeling
+    ├── unaugmented_county_dataset.csv  # Merged dataset (raw features)
+    ├── unaugmented_county_dataset_normalized.csv  # Normalized dataset (for modeling)
+    └── unaugmented_county_dataset_normalization_metadata.json  # Normalization metadata
 ```
 
 ## Feature Set
@@ -178,6 +181,57 @@ The merge script applies domain-knowledge-based imputation strategies:
 
 **Output:** `processed/unaugmented_county_dataset.csv`
 
+### Step 4: Normalize Features
+
+Run `processed/normalize.py` to normalize features for machine learning:
+
+```bash
+python data/processed/normalize.py
+```
+
+This script transforms the merged dataset into a normalized format suitable for GNN training:
+
+#### Transformations Applied
+
+1. **Geographic Encoding:**
+   - Converts latitude/longitude to sine/cosine representations (sin_lat, cos_lat, sin_lon, cos_lon)
+   - Preserves spatial relationships while avoiding coordinate discontinuities
+   - Values are in [-1, 1] range; not further standardized
+
+2. **Powerplant Binary Indicator:**
+   - Creates `has_power_plant` binary feature (1 if county has powerplant, 0 otherwise)
+   - Not standardized (already binary)
+
+3. **Log Transformation:**
+   - Applies log1p (log(1 + x)) to heavy-tailed features to reduce skewness:
+     - `land_area_km2`, `population_2019`, `population_density_per_km2`
+     - `avg_income`, `total_capacity_mw`
+     - `avg_download_mbps`, `avg_upload_mbps`
+   - Log-transformed features are then standardized
+
+4. **Standardization:**
+   - All numeric features (log-transformed and direct) are standardized using `StandardScaler`
+   - Features are transformed to have mean 0 and standard deviation 1
+   - Includes: temperature, altitude, unemployment, housing costs, poverty rate, CO₂ intensity, renewable share, electricity cost, fiber coverage, latency, risk scores, and all log-transformed features
+
+#### Output Files
+
+- **`unaugmented_county_dataset_normalized.csv`**: Normalized dataset with ID columns, target label, and normalized feature columns ready for GNN training
+- **`unaugmented_county_dataset_normalization_metadata.json`**: Complete documentation of:
+  - Feature column names used for modeling
+  - Transformation applied to each feature
+  - StandardScaler parameters (mean and scale) for reproducibility
+
+#### Feature Columns for Modeling
+
+The normalized dataset includes:
+- Geographic features: `sin_lat`, `cos_lat`, `sin_lon`, `cos_lon`
+- Binary features: `has_power_plant`
+- Standardized direct features: temperature, altitude, unemployment, housing, poverty, CO₂ intensity, renewable share, electricity cost, fiber coverage, latency, risk scores
+- Standardized log features: log-transformed versions of area, population, income, capacity, and connectivity metrics
+
+**Output:** `processed/unaugmented_county_dataset_normalized.csv`
+
 ## Complete Preprocessing Pipeline
 
 To run the entire preprocessing pipeline from scratch:
@@ -197,9 +251,12 @@ python data/raw/clean_scripts/nri_hazard_clean.py
 
 # 3. Merge all datasets
 python data/processed/merge_clean_script.py
+
+# 4. Normalize features for modeling
+python data/processed/normalize.py
 ```
 
-The final merged dataset (`unaugmented_county_dataset.csv`) is the canonical node feature table fed to the GNN trainer.
+The final normalized dataset (`unaugmented_county_dataset_normalized.csv`) is the canonical node feature table fed to the GNN trainer. The normalization metadata JSON file contains all transformation parameters needed for reproducibility.
 
 ## Data Quality Notes
 
@@ -212,7 +269,7 @@ The final merged dataset (`unaugmented_county_dataset.csv`) is the canonical nod
 ## Troubleshooting
 
 - **Download failures**: Check internet connection and Google Drive folder accessibility
-- **Missing dependencies**: Ensure geopandas, pandas, numpy are installed
+- **Missing dependencies**: Ensure geopandas, pandas, numpy, scikit-learn are installed
 - **Memory issues**: Ookla processing can be memory-intensive; ensure sufficient RAM
 - **Shapefile errors**: Verify `counties.zip` is properly extracted
 
