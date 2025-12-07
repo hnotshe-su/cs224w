@@ -159,6 +159,7 @@ def select_and_rename_columns(df):
         'latitude_deg': 'latitude_deg',
         'longitude_deg': 'longitude_deg',
         'land_area_km2': 'land_area_km2',
+        'population_2019': 'population_2019',
         'population_density_per_km2': 'population_density_per_km2',
         # Climate
         'avg_temp_noaa': 'avg_temp_noaa',
@@ -201,6 +202,7 @@ def select_and_rename_columns(df):
         'latitude_deg',
         'longitude_deg',
         'land_area_km2',
+        'population_2019',
         'population_density_per_km2',
         # Climate
         'avg_temp_noaa',
@@ -246,6 +248,7 @@ def cast_numeric_types(df):
         'latitude_deg': float,
         'longitude_deg': float,
         'land_area_km2': float,
+        'population_2019': float,
         'population_density_per_km2': float,
         'avg_temp_noaa': float,
         'altitude_m': float,
