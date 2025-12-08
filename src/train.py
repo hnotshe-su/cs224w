@@ -10,9 +10,9 @@ import torch
 from torch.optim import Adam
 from torch.optim.lr_scheduler import ReduceLROnPlateau
 from torch_geometric.data import Data, DataLoader
+from torch_geometric.transforms import RandomNodeSplit
 
-from .datasets import prepare_dataset
-from .models import DataCenterGCN
+from .models import CountyGCN
 
 
 @dataclass
@@ -29,19 +29,19 @@ class TrainingConfig:
 
 
 class Trainer:
-    """Encapsulates the training/evaluation loop for DataCenterGCN models."""
+    """Encapsulates the training/evaluation loop for CountyGCN models."""
 
     def __init__(self, config: TrainingConfig):
         self.config = config
         self.device = torch.device(config.device)
-        self.model = DataCenterGCN(
+        self.model = CountyGCN(
             in_channels=config.in_channels,
             hidden_channels=config.hidden_channels,
             dropout=config.dropout,
         ).to(self.device)
         self.optimizer = Adam(self.model.parameters(), lr=config.lr, weight_decay=config.weight_decay)
         self.scheduler = ReduceLROnPlateau(self.optimizer, patience=5, factor=0.5)
-        self.criterion = torch.nn.MSELoss()
+        self.criterion = torch.nn.CrossEntropyLoss()  # Changed from MSELoss for classification
         self.config.checkpoint_dir.mkdir(parents=True, exist_ok=True)
 
     def fit(self, train_loader: DataLoader, val_loader: Optional[DataLoader] = None) -> None:
@@ -69,7 +69,8 @@ class Trainer:
         for batch in loader:
             batch = batch.to(self.device)
             self.optimizer.zero_grad()
-            preds = self.model(batch.x, batch.edge_index, getattr(batch, "edge_weight", None))
+            # CountyGCN takes (x, edge_index) not edge_weight
+            preds = self.model(batch.x, batch.edge_index)
             loss = self.criterion(preds, batch.y)
             loss.backward()
             self.optimizer.step()
@@ -84,7 +85,7 @@ class Trainer:
         total_loss = 0.0
         for batch in loader:
             batch = batch.to(self.device)
-            preds = self.model(batch.x, batch.edge_index, getattr(batch, "edge_weight", None))
+            preds = self.model(batch.x, batch.edge_index)
             loss = self.criterion(preds, batch.y)
             total_loss += float(loss.item()) * batch.num_graphs
         return total_loss / max(1, len(loader.dataset))
@@ -100,34 +101,93 @@ def train_model(
     val_split: float = 0.2,
     batch_size: int = 32,
 ) -> Trainer:
-    """Convenience wrapper to train on an in-memory dataset."""
-
+    """
+    Convenience wrapper to train on an in-memory dataset.
+    
+    If dataset contains a single graph, splits nodes into train/val.
+    If dataset contains multiple graphs, splits graphs into train/val.
+    """
     data_list = list(dataset)
-    split_idx = int((1 - val_split) * len(data_list))
-    train_data = data_list[:split_idx]
-    val_data = data_list[split_idx:]
+    
+    # Handle single graph case: split nodes instead of graphs
+    if len(data_list) == 1:
+        data = data_list[0]
+        # Add train/val masks to the graph
+        transform = RandomNodeSplit(split='train_rest', num_val=val_split, num_test=0.0)
+        data = transform(data)
+        
+        # For single graph, we train on the whole graph but use masks for evaluation
+        # Create a simple trainer that handles node-level splitting
+        trainer = Trainer(config)
+        
+        # Custom training loop for single graph with node masks
+        best_val_loss = float("inf")
+        patience_counter = 0
+        
+        for epoch in range(1, config.max_epochs + 1):
+            # Training
+            trainer.model.train()
+            trainer.optimizer.zero_grad()
+            data = data.to(trainer.device)
+            logits = trainer.model(data.x, data.edge_index)
+            loss = trainer.criterion(logits[data.train_mask], data.y[data.train_mask])
+            loss.backward()
+            trainer.optimizer.step()
+            
+            # Validation
+            trainer.model.eval()
+            with torch.no_grad():
+                val_logits = trainer.model(data.x, data.edge_index)
+                val_loss = trainer.criterion(val_logits[data.val_mask], data.y[data.val_mask]).item()
+            
+            trainer.scheduler.step(val_loss)
+            
+            if val_loss < best_val_loss:
+                best_val_loss = val_loss
+                patience_counter = 0
+                trainer._save_checkpoint(epoch, val_loss)
+            else:
+                patience_counter += 1
+            
+            if patience_counter >= config.patience:
+                print(f"Early stopping at epoch {epoch}")
+                break
+            
+            if epoch % 10 == 0:
+                print(f"Epoch {epoch}/{config.max_epochs} | Train Loss: {loss.item():.4f} | Val Loss: {val_loss:.4f}")
+        
+        return trainer
+    else:
+        # Multiple graphs: split by graphs
+        split_idx = int((1 - val_split) * len(data_list))
+        train_data = data_list[:split_idx]
+        val_data = data_list[split_idx:]
 
-    train_loader = DataLoader(train_data, batch_size=batch_size, shuffle=True)
-    val_loader = DataLoader(val_data, batch_size=batch_size)
+        train_loader = DataLoader(train_data, batch_size=batch_size, shuffle=True)
+        val_loader = DataLoader(val_data, batch_size=batch_size)
 
-    trainer = Trainer(config)
-    trainer.fit(train_loader, val_loader)
-    return trainer
+        trainer = Trainer(config)
+        trainer.fit(train_loader, val_loader)
+        return trainer
 
 
 def parse_args() -> argparse.Namespace:
-    parser = argparse.ArgumentParser(description="Train DataCenterGCN on processed datasets")
-    parser.add_argument("--features", type=Path, required=True, help="Path to processed feature CSV")
+    parser = argparse.ArgumentParser(description="Train CountyGCN on processed datasets")
+    parser.add_argument(
+        "--graph",
+        type=Path,
+        help="Path to saved graph .pt file (alternative to --features/--adjacency)",
+    )
+    parser.add_argument("--features", type=Path, help="Path to processed feature CSV")
     parser.add_argument(
         "--adjacency",
         type=Path,
-        required=True,
         help="Path to sparse adjacency matrix stored as .npz",
     )
     parser.add_argument(
         "--target-column",
         type=str,
-        default="suitability_score",
+        default="label",
         help="Column name containing suitability labels",
     )
     parser.add_argument(
@@ -178,26 +238,55 @@ def parse_args() -> argparse.Namespace:
         default=Path("checkpoints"),
         help="Directory to store model checkpoints",
     )
+    parser.add_argument(
+        "--max-epochs",
+        type=int,
+        default=200,
+        help="Maximum number of training epochs",
+    )
+    parser.add_argument(
+        "--patience",
+        type=int,
+        default=10,
+        help="Early stopping patience (epochs without improvement)",
+    )
     return parser.parse_args()
 
 
 def main() -> None:
     args = parse_args()
 
-    adjacency = sp.load_npz(args.adjacency)
-    graph = prepare_dataset(
-        features_path=args.features,
-        adjacency_matrix=adjacency,
-        target_column=args.target_column,
-        feature_ranges=None,
-    )
+    # Load graph from saved file if provided, otherwise construct from features/adjacency
+    if args.graph:
+        graph = torch.load(args.graph)
+        print(f"Loaded graph from {args.graph}")
+        print(f"  Nodes: {graph.num_nodes}, Features: {graph.num_node_features}, Edges: {graph.num_edges}")
+    elif args.features and args.adjacency:
+        from .datasets import load_county_features, build_undirected_adjacency, build_graph_from_adjacency
+        import pandas as pd
+        
+        features_df = load_county_features(args.features)
+        adjacency = sp.load_npz(args.adjacency)
+        
+        # Drop ID columns and target to get features
+        id_columns = ['county_fips', 'county_name', 'state_abbr']
+        feature_columns = [c for c in features_df.columns if c not in id_columns + [args.target_column]]
+        node_features = features_df[feature_columns]
+        
+        graph = build_graph_from_adjacency(node_features, adjacency)
+        graph.y = torch.tensor(features_df[args.target_column].values, dtype=torch.long)
+        print(f"Constructed graph from features and adjacency")
+    else:
+        raise ValueError("Must provide either --graph or both --features and --adjacency")
 
     config = TrainingConfig(
-        in_channels=graph.num_features,
+        in_channels=graph.num_node_features,
         hidden_channels=args.hidden,
         dropout=args.dropout,
         lr=args.lr,
         weight_decay=args.weight_decay,
+        patience=args.patience,
+        max_epochs=args.max_epochs,
         device=args.device,
         checkpoint_dir=args.checkpoint_dir,
     )
