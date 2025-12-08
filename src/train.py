@@ -69,7 +69,7 @@ class Trainer:
         for batch in loader:
             batch = batch.to(self.device)
             self.optimizer.zero_grad()
-            # CountyGCN takes (x, edge_index) not edge_weight
+            # CountyGCN takes (x, edge_index)
             preds = self.model(batch.x, batch.edge_index)
             loss = self.criterion(preds, batch.y)
             loss.backward()
@@ -103,72 +103,58 @@ def train_model(
 ) -> Trainer:
     """
     Convenience wrapper to train on an in-memory dataset.
-    
-    If dataset contains a single graph, splits nodes into train/val.
+    Splits nodes into train/val, trains
     If dataset contains multiple graphs, splits graphs into train/val.
     """
+    # In case multiple graphs are given, choose the first one
     data_list = list(dataset)
+    data = data_list[0]
+    # Add train/val masks to the graph
+    transform = RandomNodeSplit(split='train_rest', num_val=val_split, num_test=0.0)
+    data = transform(data)
     
-    # Handle single graph case: split nodes instead of graphs
-    if len(data_list) == 1:
-        data = data_list[0]
-        # Add train/val masks to the graph
-        transform = RandomNodeSplit(split='train_rest', num_val=val_split, num_test=0.0)
-        data = transform(data)
+    # For single graph, we train on the whole graph, use masks for evaluation
+    # Simple trainer that handles node-level splitting
+    trainer = Trainer(config)
+    
+    # Custom training loop for single graph with node masks
+    best_val_loss = float("inf")
+    patience_counter = 0
+    
+    for epoch in range(1, config.max_epochs + 1):
+        # Training
+        trainer.model.train()
+        trainer.optimizer.zero_grad()
+        data = data.to(trainer.device)
+        logits = trainer.model(data.x, data.edge_index)
+        loss = trainer.criterion(logits[data.train_mask], data.y[data.train_mask])
+        loss.backward()
+        trainer.optimizer.step()
         
-        # For single graph, we train on the whole graph but use masks for evaluation
-        # Create a simple trainer that handles node-level splitting
-        trainer = Trainer(config)
+        # Validation
+        trainer.model.eval()
+        with torch.no_grad():
+            val_logits = trainer.model(data.x, data.edge_index)
+            val_loss = trainer.criterion(val_logits[data.val_mask], data.y[data.val_mask]).item()
         
-        # Custom training loop for single graph with node masks
-        best_val_loss = float("inf")
-        patience_counter = 0
+        trainer.scheduler.step(val_loss)
         
-        for epoch in range(1, config.max_epochs + 1):
-            # Training
-            trainer.model.train()
-            trainer.optimizer.zero_grad()
-            data = data.to(trainer.device)
-            logits = trainer.model(data.x, data.edge_index)
-            loss = trainer.criterion(logits[data.train_mask], data.y[data.train_mask])
-            loss.backward()
-            trainer.optimizer.step()
-            
-            # Validation
-            trainer.model.eval()
-            with torch.no_grad():
-                val_logits = trainer.model(data.x, data.edge_index)
-                val_loss = trainer.criterion(val_logits[data.val_mask], data.y[data.val_mask]).item()
-            
-            trainer.scheduler.step(val_loss)
-            
-            if val_loss < best_val_loss:
-                best_val_loss = val_loss
-                patience_counter = 0
-                trainer._save_checkpoint(epoch, val_loss)
-            else:
-                patience_counter += 1
-            
-            if patience_counter >= config.patience:
-                print(f"Early stopping at epoch {epoch}")
-                break
-            
-            if epoch % 10 == 0:
-                print(f"Epoch {epoch}/{config.max_epochs} | Train Loss: {loss.item():.4f} | Val Loss: {val_loss:.4f}")
+        if val_loss < best_val_loss:
+            best_val_loss = val_loss
+            patience_counter = 0
+            trainer._save_checkpoint(epoch, val_loss)
+        else:
+            patience_counter += 1
         
-        return trainer
-    else:
-        # Multiple graphs: split by graphs
-        split_idx = int((1 - val_split) * len(data_list))
-        train_data = data_list[:split_idx]
-        val_data = data_list[split_idx:]
+        if patience_counter >= config.patience:
+            print(f"Early stopping at epoch {epoch}")
+            break
+        
+        if epoch % 10 == 0:
+            print(f"Epoch {epoch}/{config.max_epochs} | Train Loss: {loss.item():.4f} | Val Loss: {val_loss:.4f}")
+    
+    return trainer
 
-        train_loader = DataLoader(train_data, batch_size=batch_size, shuffle=True)
-        val_loader = DataLoader(val_data, batch_size=batch_size)
-
-        trainer = Trainer(config)
-        trainer.fit(train_loader, val_loader)
-        return trainer
 
 
 def parse_args() -> argparse.Namespace:
