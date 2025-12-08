@@ -8,19 +8,6 @@ import numpy as np
 import pandas as pd
 
 
-def normalize_features(frame: pd.DataFrame, feature_ranges: Dict[str, Tuple[float, float]]) -> pd.DataFrame:
-    """Scale selected columns into [0, 1] based on provided (min, max) ranges."""
-
-    normalized = frame.copy()
-    for column, (min_val, max_val) in feature_ranges.items():
-        if column not in normalized:
-            raise KeyError(f"Feature '{column}' missing from dataframe")
-        span = max_val - min_val
-        if span == 0:
-            raise ValueError(f"Feature '{column}' has zero span; cannot normalize")
-        normalized[column] = (normalized[column] - min_val) / span
-    return normalized
-
 
 def plot_suitability_map(coordinates: np.ndarray, scores: np.ndarray, save_path: Path | None = None) -> None:
     """Render a scatter plot summarizing regional suitability scores."""
