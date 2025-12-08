@@ -103,11 +103,15 @@ class CountyGCN(nn.Module):
 class GCNTrainer:
     """Training wrapper for the CountyGCN model."""
     
-    def __init__(self, model, device='cuda' if torch.cuda.is_available() else 'cpu'):
+    def __init__(self, model, device='cuda' if torch.cuda.is_available() else 'cpu', class_weights=None):
         self.model = model
         self.device = device
         self.model.to(device)
-        self.criterion = nn.CrossEntropyLoss()
+        # Use class weights if provided (for imbalanced datasets)
+        if class_weights is not None:
+            self.criterion = nn.CrossEntropyLoss(weight=class_weights.to(device))
+        else:
+            self.criterion = nn.CrossEntropyLoss()
         
     def train_epoch(self, data, optimizer):
         """Train for one epoch."""

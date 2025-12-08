@@ -62,9 +62,16 @@ The adjacency matrix is also saved separately as `data/processed/adjacency.npz` 
 - **GCN Layers:** 4 stacked `GCNConv` layers with residual connections and batch normalization
 - **Regularization:** Dropout (default 0.3) after each layer for regularization
 - **Output:** MLP head (hidden → 32 → 2) for binary classification
-- **Loss:** CrossEntropyLoss for binary classification
+- **Loss:** Weighted CrossEntropyLoss for binary classification (handles class imbalance)
 
 The model uses improved GCN convolutions with residual connections to capture both local and higher-order neighborhood effects. Training uses node-level train/validation splits on the single county graph.
+
+### Class Imbalance Handling
+
+The dataset is highly imbalanced: ~96% of counties have no mega datacenter, only ~4% have them. To address this:
+- **Class weights** are computed as `n_samples / (n_classes × n_samples_per_class)`, giving the minority class (datacenters) ~26× higher weight
+- **F1 score** is used for early stopping instead of accuracy (which can be misleading for imbalanced data)
+- The `GCNTrainer` class accepts an optional `class_weights` parameter
 
 ## Repository Layout
 - `data/`: Convenience scripts and storage for fetched datasets (`raw/` for downloads, `processed/` for cleaned artifacts). Large files should be ignored via `.gitignore`.
@@ -115,6 +122,13 @@ The model uses improved GCN convolutions with residual connections to capture bo
 - `--checkpoint-dir`: Directory for checkpoints (default: `checkpoints/`)
 
 Run `./run.sh --help` or `uv run python -m src.train --help` to see all options.
+
+**Option 3: Interactive training with baseline comparison**
+
+Run `notebooks/gcn_training.ipynb` for an interactive workflow that:
+- Trains a Logistic Regression baseline (no graph structure)
+- Trains CountyGCN with class-weighted loss
+- Compares metrics and visualizes results
 
 ## Notes
 - Checkpoints are stored in `checkpoints/` by default; override with `--checkpoint-dir`.
