@@ -5,6 +5,7 @@ from pathlib import Path
 # ---- 1. Load raw county dataset ----
 # Anchor relative path to script's location
 raw_path = (Path(__file__).parent / "../datasets/counties_master.csv").resolve()
+out_path = (Path(__file__).parent / "../../cleaned/county_master_clean.csv").resolve()
 df = pd.read_csv(raw_path)
 
 # ---- 2. Initialize clean feature frame ----
@@ -73,7 +74,6 @@ feat["unemployment_rate_2020"] = np.where(
 
 # ---- 9. Save clean feature table ----
 # Anchor relative path to script's location
-out_path = (Path(__file__).parent / "../../processed/cleaned_datasets/county_master_clean.csv").resolve()
 out_path.parent.mkdir(parents=True, exist_ok=True)  # Ensure output directory exists
 feat.to_csv(out_path, index=False)
 print(f"Saved {len(feat)} rows to {out_path}")

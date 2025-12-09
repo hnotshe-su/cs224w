@@ -5,6 +5,7 @@ from pathlib import Path
 # ---- 1. Load raw NRI hazard dataset ----
 # Anchor relative path to script's location
 raw_path = (Path(__file__).parent / "../datasets/nri_hazard.csv").resolve()
+out_path = (Path(__file__).parent / "../../cleaned/nri_hazard_clean.csv").resolve()
 df = pd.read_csv(raw_path)
 
 # ---- 2. Initialize clean feature frame ----
@@ -30,7 +31,6 @@ feat["resl_score"] = pd.to_numeric(df["RESL_SCORE"], errors='coerce')
 
 # ---- 4. Save clean feature table ----
 # Anchor relative path to script's location
-out_path = (Path(__file__).parent / "../../processed/cleaned_datasets/nri_hazard_clean.csv").resolve()
 out_path.parent.mkdir(parents=True, exist_ok=True)  # Ensure output directory exists
 feat.to_csv(out_path, index=False)
 print(f"✓ Saved {len(feat)} rows to {out_path}")

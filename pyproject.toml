@@ -18,6 +18,7 @@ dependencies = [
     "pyxlsb>=1.0.10",
     "pyarrow>=14.0.0",
     "gdown>=4.7.0",
+    "jupyter>=1.1.1",
 ]
 
 [tool.hatch.build.targets.wheel]

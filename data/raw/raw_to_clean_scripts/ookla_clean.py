@@ -15,7 +15,6 @@ Requires:
 
 from datetime import datetime
 from pathlib import Path
-import argparse
 import requests
 
 import geopandas as gp
@@ -152,38 +151,30 @@ def calculate_county_stats(tiles_in_counties):
     return county_output
 
 
-def main():
-    parser = argparse.ArgumentParser(
-        description="Analyze download speeds across all US counties using fixed broadband data"
-    )
-    
-    # Setup paths - use absolute paths from script location (works regardless of cwd)
-    script_dir = Path(__file__).resolve().parent
-    # Script is in data/raw/clean_scripts/, so go up one level to data/raw/, then into datasets
-    data_dir = script_dir.parent / "datasets"
-    # Output to data/processed/cleaned_datasets/ to match other clean scripts
-    output_dir = script_dir.parent.parent / "processed" / "cleaned_datasets"
-    output_dir.mkdir(parents=True, exist_ok=True)
-    
-    # Load data (always fixed broadband, 2024 Q4)
-    tiles = load_tiles(data_dir, year=2024, quarter=4)
-    counties = load_counties(data_dir)
-    
-    # Join tiles to counties
-    tiles_in_counties = join_tiles_to_counties(tiles, counties)
-    
-    # Calculate statistics and get output (includes all counties)
-    county_output = calculate_county_stats(tiles_in_counties)
-    
-    # Fixed output filename
-    output_csv = output_dir / "ookla_clean.csv"
-    
-    # Save CSV
-    county_output.to_csv(output_csv, index=False)
-    print(f"\n✓ Saved county-level statistics to {output_csv}")
-    print(f"   Columns: GEOID, Avg_download_mbps, Avg_upload_mbps, Avg_latency_ms")
-    print(f"   Total counties: {len(county_output)}")
+# ---- 1. Setup input and output paths ----
+# Anchor relative paths to script's location
+script_dir = Path(__file__).resolve().parent
+raw_data_dir = script_dir.parent / "datasets"
+out_path = script_dir.parent.parent / "cleaned" / "ookla_clean.csv"
 
+# Ensure output directory exists
+out_path.parent.mkdir(parents=True, exist_ok=True)
 
-if __name__ == "__main__":
-    main()
+# ---- 2. Load raw datasets ----
+# Load Ookla performance tiles (fixed broadband, 2024 Q4)
+tiles = load_tiles(raw_data_dir, year=2024, quarter=4)
+counties = load_counties(raw_data_dir)
+
+# ---- 3. Process data ----
+# Join tiles to counties using spatial join
+tiles_in_counties = join_tiles_to_counties(tiles, counties)
+
+# Calculate weighted average statistics for each county
+county_output = calculate_county_stats(tiles_in_counties)
+
+# ---- 4. Save clean feature table ----
+county_output.to_csv(out_path, index=False)
+print(f"\n✓ Saved {len(county_output)} rows to {out_path}")
+print(f"   Columns: GEOID, Avg_download_mbps, Avg_upload_mbps, Avg_latency_ms")
+print(f"\nFeature summary:")
+print(county_output[['Avg_download_mbps', 'Avg_upload_mbps', 'Avg_latency_ms']].describe())

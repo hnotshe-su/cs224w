@@ -101,8 +101,8 @@ counties = counties[['county_name', 'state', 'GEOID', 'electricity_cost_cents_pe
 print(f"✓ Added state and electricity costs")
 print(counties.head())
 
-# Save processed counties data to processed/cleaned_datasets/
-out_path = (Path(__file__).parent / "../../processed/cleaned_datasets/counties_eia_clean.csv").resolve()
+# Save processed counties data to interim/
+out_path = (Path(__file__).parent / "../../interim/counties_eia_clean.csv").resolve()
 out_path.parent.mkdir(parents=True, exist_ok=True)
 counties.to_csv(out_path, index=False)
 print(f"✓ Saved processed counties data to {out_path}")

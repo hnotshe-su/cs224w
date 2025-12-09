@@ -1,0 +1,24 @@
+COUNTY GCN MODEL RESULTS
+==================================================
+
+Train Accuracy: 0.8324
+Val Accuracy:   0.8408
+Val Precision:  0.1803
+Val Recall:     1.0000
+Val F1 Score:   0.3056
+Best Val F1 (during training): 0.3200
+Number of epochs: 46
+
+Classification Report (Validation):
+                precision    recall  f1-score   support
+
+ No Datacenter       1.00      0.83      0.91       606
+Has Datacenter       0.18      1.00      0.31        22
+
+      accuracy                           0.84       628
+     macro avg       0.59      0.92      0.61       628
+  weighted avg       0.97      0.84      0.89       628
+
+Confusion Matrix (Validation):
+[[506 100]
+ [  0  22]]

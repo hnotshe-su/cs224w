@@ -4,6 +4,7 @@ from pathlib import Path
 # ---- 1. Load raw broadband dataset ----
 # Anchor relative path to script's location
 raw_path = (Path(__file__).parent / "../datasets/fcc_broadband.csv").resolve()
+out_path = (Path(__file__).parent / "../../cleaned/fcc_clean.csv").resolve()
 df = pd.read_csv(raw_path, low_memory=False)
 
 # ---- 2. Filter for County-level Fiber Business data ----
@@ -33,7 +34,6 @@ feat["Fiber_100_20_cov"] = county_fiber_business["speed_100_20"]
 feat["total_units"] = county_fiber_business["total_units"]
 
 # ---- 4. Save clean feature table ----
-out_path = (Path(__file__).parent / "../../processed/cleaned_datasets/fcc_clean.csv").resolve()
 out_path.parent.mkdir(parents=True, exist_ok=True)
 feat.to_csv(out_path, index=False)
 print(f"Saved {len(feat)} rows to {out_path}")

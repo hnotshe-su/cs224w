@@ -5,6 +5,7 @@ from pathlib import Path
 # ---------------- 1. Load raw datacenters dataset ----------------
 
 raw_path = (Path(__file__).parent / "../datasets/datacenters.csv").resolve()
+out_path = (Path(__file__).parent / "../../cleaned/datacenters_clean.csv").resolve()
 df = pd.read_csv(raw_path)
 
 print(f"Loaded {len(df)} datacenter records from raw dataset")
@@ -103,9 +104,8 @@ datacenters_clean["site_acreage"] = datacenters_clean["site_acreage"].clip(lower
 
 # ---------------- 6. Save clean dataset ----------------
 
-out_path = (Path(__file__).parent / "../../processed/cleaned_datasets/datacenters_clean.csv").resolve()
-out_path.parent.mkdir(parents=True, exist_ok=True)
 
+out_path.parent.mkdir(parents=True, exist_ok=True)
 datacenters_clean.to_csv(out_path, index=False)
 
 print(f"\n{'='*60}")

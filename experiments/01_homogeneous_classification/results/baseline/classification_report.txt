@@ -1,0 +1,22 @@
+LOGISTIC REGRESSION BASELINE RESULTS
+==================================================
+
+Train Accuracy: 0.8351
+Val Accuracy:   0.8280
+Val Precision:  0.1475
+Val Recall:     0.8182
+Val F1 Score:   0.2500
+
+Classification Report (Validation):
+                precision    recall  f1-score   support
+
+ No Datacenter       0.99      0.83      0.90       606
+Has Datacenter       0.15      0.82      0.25        22
+
+      accuracy                           0.83       628
+     macro avg       0.57      0.82      0.58       628
+  weighted avg       0.96      0.83      0.88       628
+
+Confusion Matrix (Validation):
+[[502 104]
+ [  4  18]]

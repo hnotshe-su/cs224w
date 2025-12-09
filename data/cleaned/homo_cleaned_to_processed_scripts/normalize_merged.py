@@ -36,14 +36,20 @@ Output:
 import json
 import numpy as np
 import pandas as pd
+from pathlib import Path
 from sklearn.preprocessing import StandardScaler
 
 # ---------------------------------------------------------------------
 # Config
 # ---------------------------------------------------------------------
-INPUT_CSV = "unaugmented_county_dataset.csv"          # <-- change to your raw file
-OUTPUT_CSV = "unaugmented_county_dataset_normalized.csv"
-METADATA_JSON = "unaugmented_county_dataset_normalization_metadata.json"
+# Define paths
+BASE_DIR = Path(__file__).parent
+PROCESSED_DIR = BASE_DIR.parent.parent / "processed" / "homogeneous_data"
+PROCESSED_DIR.mkdir(parents=True, exist_ok=True)  # Ensure output directory exists
+
+INPUT_CSV = PROCESSED_DIR / "unaugmented_county_features.csv"  # Input from merge script
+OUTPUT_CSV = PROCESSED_DIR / "unaugmented_county_features_normalized.csv"
+METADATA_JSON = PROCESSED_DIR / "unaugmented_county_features_normalization_metadata.json"
 
 ID_COLUMNS = ["GEOID", "county_name", "state_abbr"]
 TARGET_COLUMN = "label"

@@ -7,16 +7,62 @@ This directory contains all scripts and data for preprocessing county-level data
 ```
 data/
 ├── raw/                          # Raw datasets and download scripts
-│   ├── datasets/                 # Downloaded raw data files
-│   ├── clean_scripts/            # Individual dataset cleaning scripts
-│   └── download_datasets.py      # Script to download all raw datasets
-└── processed/                    # Processed and cleaned datasets
-    ├── cleaned_datasets/         # Individual cleaned datasets
-    ├── merge_clean_script.py     # Script to merge all cleaned datasets
-    ├── normalize.py              # Script to normalize features for modeling
-    ├── unaugmented_county_dataset.csv  # Merged dataset (raw features)
-    ├── unaugmented_county_dataset_normalized.csv  # Normalized dataset (for modeling)
-    └── unaugmented_county_dataset_normalization_metadata.json  # Normalization metadata
+│   ├── datasets/                 # Immutable, as downloaded
+│   │   ├── counties_master.csv
+│   │   ├── datacenters.csv
+│   │   ├── fcc_broadband.csv
+│   │   ├── nri_hazard.csv
+│   │   ├── powerplants.csv
+│   │   └── 2024-10-01_performance_fixed_tiles.zip
+│   ├── county_adjacency_raw.txt  # Raw county adjacency data
+│   └── clean_scripts/            # Scripts that turn raw -> interim
+│       ├── counties_eia.py
+│       ├── counties_master_clean.py
+│       ├── datacenters_clean.py
+│       ├── ffc_broadband_clean.py
+│       ├── nri_hazard_clean.py
+│       ├── ookla_clean.py
+│       └── powerplant_clean.py
+│
+├── interim/                      # One cleaned table per source
+│   ├── counties_eia_clean.csv
+│   ├── county_master_clean.csv
+│   ├── datacenters_clean.csv
+│   ├── fcc_clean.csv
+│   ├── nri_hazard_clean.csv
+│   ├── ookla_clean.csv
+│   └── powerplants_clean.csv
+│
+├── processed/                    # Merged and feature-engineered datasets
+│   ├── merge_clean_script.py    # raw/interim -> processed master
+│   ├── feature_engineering.py   # Feature normalization and engineering
+│   ├── convert_adjacency_to_csv.py  # Convert adjacency.npz to edge list CSV
+│   ├── unaugmented_county_dataset.csv  # Merged dataset (raw features)
+│   ├── unaugmented_county_dataset_normalized.csv  # Normalized dataset (for modeling)
+│   ├── unaugmented_county_dataset_normalization_metadata.json  # Normalization metadata
+│   ├── adjacency.npz            # Sparse adjacency matrix (legacy)
+│   └── county_adjacency_edges.csv   # Edge list for homogeneous graph
+│
+└── model/                        # Model-ready data and splits
+    ├── homogeneous/              # Part 1: GCN node classification
+    │   ├── graph.pt             # PyG Data: counties + border edges
+    │   ├── node_features.npy    # (optional) cached feature matrix
+    │   ├── splits/
+    │   │   ├── train_nodes.csv
+    │   │   ├── val_nodes.csv
+    │   │   └── test_nodes.csv
+    │   └── README.md
+    └── hetero/                   # Part 2: RGCN link prediction
+        ├── graph.pt             # PyG HeteroData: counties, dcs, plants
+        ├── node_features/
+        │   ├── county_features.npy
+        │   ├── dc_features.npy
+        │   └── plant_features.npy
+        ├── splits/
+        │   ├── train_dc_county_edges.csv
+        │   ├── val_dc_county_edges.csv
+        │   └── test_dc_county_edges.csv
+        └── README.md
 ```
 
 ## Feature Set
@@ -61,7 +107,7 @@ This downloads datasets to `raw/datasets/` including:
 
 ### Step 2: Clean Individual Datasets
 
-Each clean script processes a specific dataset and outputs to `processed/cleaned_datasets/`:
+Each clean script processes a specific dataset and outputs to `interim/`:
 
 #### 1. County Master (`raw/clean_scripts/counties_master_clean.py`)
 
@@ -72,7 +118,7 @@ Extracts and processes county-level features from the master dataset:
 - **Economics:** Average income, poverty rate, housing costs
 - **Labor Market:** Unemployment rate (2020) calculated from BLS data
 
-**Output:** `processed/cleaned_datasets/county_master_clean.csv`
+**Output:** `interim/county_master_clean.csv`
 
 #### 2. EIA Electricity Costs (`raw/clean_scripts/counties_eia.py`)
 
@@ -82,7 +128,7 @@ Downloads 2024 Census TIGER/Line county shapefiles and maps state-level electric
 - Assigns state-level electricity costs (cents/kWh) to each county
 - Includes all US states and territories
 
-**Output:** `processed/cleaned_datasets/counties_eia_clean.csv`
+**Output:** `interim/counties_eia_clean.csv`
 
 #### 3. Powerplants (`raw/clean_scripts/powerplant_clean.py`)
 
@@ -94,7 +140,7 @@ Aggregates eGRID powerplant data to county level:
 - Handles missing FIPS codes and data quality issues
 - Caps extreme CO₂ intensity outliers (99th percentile)
 
-**Output:** `processed/cleaned_datasets/powerplants_clean.csv`
+**Output:** `interim/powerplants_clean.csv`
 
 **Columns:**
 - `GEOID`: 5-digit county FIPS code
@@ -111,7 +157,7 @@ Cleans datacenter location and capacity data:
 - Includes location coordinates, stage, and provider information
 - Used primarily for creating the binary label (counties with/without datacenters)
 
-**Output:** `processed/cleaned_datasets/datacenters_clean.csv`
+**Output:** `interim/datacenters_clean.csv`
 
 #### 5. FCC Broadband (`raw/clean_scripts/ffc_broadband_clean.py`)
 
@@ -121,7 +167,7 @@ Processes FCC broadband coverage data:
   - `Fiber_1000_100_cov`: Coverage for 1000/100 Mbps service
   - `Fiber_100_20_cov`: Coverage for 100/20 Mbps service
 
-**Output:** `processed/cleaned_datasets/fcc_clean.csv`
+**Output:** `interim/fcc_clean.csv`
 
 #### 6. Ookla Connectivity (`raw/clean_scripts/ookla_clean.py`)
 
@@ -133,7 +179,7 @@ Processes Ookla fixed broadband performance data:
   - Average upload speed (Mbps)
   - Average latency (ms)
 
-**Output:** `processed/cleaned_datasets/ookla_clean.csv`
+**Output:** `interim/ookla_clean.csv`
 
 **Note:** This script can download data automatically if not found locally, or use existing zip/parquet files.
 
@@ -146,7 +192,7 @@ Extracts FEMA National Risk Index scores:
   - `eal_score`: Expected annual loss from disasters
   - `resl_score`: Resilience/recovery capability
 
-**Output:** `processed/cleaned_datasets/nri_hazard_clean.csv`
+**Output:** `interim/nri_hazard_clean.csv`
 
 ### Step 3: Merge All Datasets
 
@@ -157,7 +203,7 @@ python data/processed/merge_clean_script.py
 ```
 
 This script:
-1. **Loads all cleaned datasets** from `processed/cleaned_datasets/`
+1. **Loads all cleaned datasets** from `interim/`
 2. **Merges on GEOID** (5-digit FIPS code) using left joins
 3. **Creates binary label**: 1 if county has datacenters, 0 otherwise
 4. **Applies domain-knowledge-based missing value imputation** (see below)
@@ -181,12 +227,12 @@ The merge script applies domain-knowledge-based imputation strategies:
 
 **Output:** `processed/unaugmented_county_dataset.csv`
 
-### Step 4: Normalize Features
+### Step 4: Feature Engineering and Normalization
 
-Run `processed/normalize.py` to normalize features for machine learning:
+Run `processed/feature_engineering.py` to normalize features for machine learning:
 
 ```bash
-python data/processed/normalize.py
+python data/processed/feature_engineering.py
 ```
 
 This script transforms the merged dataset into a normalized format suitable for GNN training:
@@ -232,6 +278,30 @@ The normalized dataset includes:
 
 **Output:** `processed/unaugmented_county_dataset_normalized.csv`
 
+### Step 5: Convert Adjacency Matrix to Edge List
+
+Optionally, convert the adjacency matrix to an edge list CSV:
+
+```bash
+python data/processed/convert_adjacency_to_csv.py
+```
+
+This converts `adjacency.npz` (sparse matrix format) to `county_adjacency_edges.csv` (edge list format) for easier inspection and alternative graph construction methods.
+
+**Output:** `processed/county_adjacency_edges.csv`
+
+### Step 6: Model Data Preparation
+
+Graph objects and train/validation/test splits should be created and saved to `model/`:
+
+- **Homogeneous graph** (`model/homogeneous/graph.pt`): PyTorch Geometric `Data` object for node classification
+- **Heterogeneous graph** (`model/hetero/graph.pt`): PyTorch Geometric `HeteroData` object for link prediction
+- **Splits**: 
+  - Node-level splits in `model/homogeneous/splits/` (CSV files with county FIPS codes or node indices)
+  - Edge-level splits in `model/hetero/splits/` (CSV files with DC-county edges)
+
+See `model/README.md` and the subdirectory READMEs for details on using these files.
+
 ## Complete Preprocessing Pipeline
 
 To run the entire preprocessing pipeline from scratch:
@@ -240,7 +310,7 @@ To run the entire preprocessing pipeline from scratch:
 # 1. Download raw datasets
 python data/raw/download_datasets.py
 
-# 2. Clean individual datasets
+# 2. Clean individual datasets (outputs to interim/)
 python data/raw/clean_scripts/counties_master_clean.py
 python data/raw/clean_scripts/counties_eia.py
 python data/raw/clean_scripts/powerplant_clean.py
@@ -249,14 +319,17 @@ python data/raw/clean_scripts/ffc_broadband_clean.py
 python data/raw/clean_scripts/ookla_clean.py
 python data/raw/clean_scripts/nri_hazard_clean.py
 
-# 3. Merge all datasets
+# 3. Merge all datasets (outputs to processed/)
 python data/processed/merge_clean_script.py
 
-# 4. Normalize features for modeling
-python data/processed/normalize.py
+# 4. Feature engineering and normalization (outputs to processed/)
+python data/processed/feature_engineering.py
+
+# 5. (Optional) Convert adjacency matrix to edge list
+python data/processed/convert_adjacency_to_csv.py
 ```
 
-The final normalized dataset (`unaugmented_county_dataset_normalized.csv`) is the canonical node feature table fed to the GNN trainer. The normalization metadata JSON file contains all transformation parameters needed for reproducibility.
+The final normalized dataset (`processed/unaugmented_county_dataset_normalized.csv`) is the canonical node feature table fed to the GNN trainer. The normalization metadata JSON file contains all transformation parameters needed for reproducibility.
 
 ## Data Quality Notes
 
@@ -272,4 +345,3 @@ The final normalized dataset (`unaugmented_county_dataset_normalized.csv`) is th
 - **Missing dependencies**: Ensure geopandas, pandas, numpy, scikit-learn are installed
 - **Memory issues**: Ookla processing can be memory-intensive; ensure sufficient RAM
 - **Shapefile errors**: Verify `counties.zip` is properly extracted
-

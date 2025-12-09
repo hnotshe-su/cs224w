@@ -4,8 +4,9 @@ from pathlib import Path
 
 # ---------------- 1. Load raw powerplant dataset ----------------
 
-raw_path = (Path(__file__).parent / "../datasets/powerplants.csv").resolve()
-df = pd.read_csv(raw_path)
+input_path = (Path(__file__).parent / "../datasets/powerplants.csv").resolve()
+out_path = (Path(__file__).parent / "../../cleaned/powerplants_clean.csv").resolve()
+df = pd.read_csv(input_path)
 
 # ---------------- 2. Build GEOID ----------------
 
@@ -124,8 +125,6 @@ if len(co2_intensity_valid) > 0:
         ].clip(upper=co2_99th_percentile)
 
 # ---------------- 6. Save clean county-level table ----------------
-
-out_path = (Path(__file__).parent / "../../processed/cleaned_datasets/powerplants_clean.csv").resolve()
 out_path.parent.mkdir(parents=True, exist_ok=True)
 
 county_energy.to_csv(out_path, index=False)
