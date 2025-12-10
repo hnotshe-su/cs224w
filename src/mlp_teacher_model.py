@@ -15,24 +15,15 @@ class MLP(nn.Module):
     - Binary classification output (suitable / not suitable)
     """
     
-    def __init__(self, in_channels, hidden_channels=128, out_channels=2, dropout=0.5):
-        super().__init__()
-        
-        # Deeper with residual connections
-        self.fc1 = nn.Linear(in_channels, hidden_channels)
-        self.bn1 = nn.BatchNorm1d(hidden_channels)
-        
-        self.fc2 = nn.Linear(hidden_channels, hidden_channels)
-        self.bn2 = nn.BatchNorm1d(hidden_channels)
-        
-        self.fc3 = nn.Linear(hidden_channels, hidden_channels)
-        self.bn3 = nn.BatchNorm1d(hidden_channels)
-        
-        self.fc_out = nn.Linear(hidden_channels, out_channels)
-        
-        self.dropout = nn.Dropout(dropout)
-        self.relu = nn.ReLU()
-        
+    def __init__(self, in_channels, hidden_channels, out_channels=2, num_layers=2, dropout=0.5):
+        super(MLP, self).__init__()
+        self.layers = nn.ModuleList()
+        self.layers.append(nn.Linear(in_channels, hidden_channels))
+        for _ in range(num_layers - 2):
+            self.layers.append(nn.Linear(hidden_channels, hidden_channels))
+        self.layers.append(nn.Linear(hidden_channels, out_channels))
+        self.dropout = dropout
+
     def forward(self, x):
         """
         Args:
@@ -41,31 +32,12 @@ class MLP(nn.Module):
         Returns:
             logits: [num_nodes, out_channels] class logits
         """
-        # Block 1
-        out = self.fc1(x)
-        out = self.bn1(out)
-        out = self.relu(out)
-        out = self.dropout(out)
-        
-        # Block 2 with residual
-        identity = out
-        out = self.fc2(out)
-        out = self.bn2(out)
-        out = self.relu(out)
-        out = self.dropout(out)
-        out = out + identity  # Residual connection
-        
-        # Block 3 with residual
-        identity = out
-        out = self.fc3(out)
-        out = self.bn3(out)
-        out = self.relu(out)
-        out = self.dropout(out)
-        out = out + identity  # Residual connection
-        
-        # Output
-        out = self.fc_out(out)
-        return out
+        for i, layer in enumerate(self.layers[:-1]):
+            x = layer(x)
+            x = F.relu(x)
+            x = F.dropout(x, p=self.dropout, training=self.training)
+        x = self.layers[-1](x)
+        return x
 
     def predict_proba(self, x):
         """Get probability predictions."""
