@@ -12,7 +12,7 @@ from torch.optim.lr_scheduler import ReduceLROnPlateau
 from torch_geometric.data import Data, DataLoader
 from torch_geometric.transforms import RandomNodeSplit
 
-from .models import CountyGCN
+from .gcn_model import CountyGCN
 
 
 @dataclass

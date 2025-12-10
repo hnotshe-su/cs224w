@@ -7,6 +7,11 @@ Val Precision:  0.1475
 Val Recall:     0.8182
 Val F1 Score:   0.2500
 
+Test Accuracy:  0.8264
+Test Precision: 0.1639
+Test Recall:    0.7407
+Test F1 Score:  0.2685
+
 Classification Report (Validation):
                 precision    recall  f1-score   support
 
@@ -20,3 +25,17 @@ Has Datacenter       0.15      0.82      0.25        22
 Confusion Matrix (Validation):
 [[502 104]
  [  4  18]]
+
+Classification Report (Test):
+                precision    recall  f1-score   support
+
+ No Datacenter       0.99      0.83      0.90       601
+Has Datacenter       0.16      0.74      0.27        27
+
+      accuracy                           0.83       628
+     macro avg       0.58      0.79      0.58       628
+  weighted avg       0.95      0.83      0.87       628
+
+Confusion Matrix (Test):
+[[499 102]
+ [  7  20]]
