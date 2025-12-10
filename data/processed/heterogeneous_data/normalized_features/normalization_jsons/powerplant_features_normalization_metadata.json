@@ -1,0 +1,272 @@
+{
+  "node_type": "powerplant",
+  "id_columns": [
+    "GEOID",
+    "state_abbr",
+    "county_fips",
+    "county_name",
+    "oris_code",
+    "plant_name"
+  ],
+  "edge_key_column": "GEOID",
+  "feature_columns": [
+    "sin_lat",
+    "cos_lat",
+    "sin_lon",
+    "cos_lon",
+    "plant_capacity_factor",
+    "plant_total_renewables_generation_percent",
+    "plant_nuclear_generation_percent",
+    "plant_nameplate_capacity_mw_log",
+    "plant_annual_net_generation_mwh_log",
+    "number_of_generators_log",
+    "combined_heat_and_power_chp_plant_adjustment_flag"
+  ],
+  "normalization": {
+    "GEOID": {
+      "role": "identifier",
+      "source": [
+        "GEOID"
+      ],
+      "transform": "left as-is; used for edge construction and joins; not a numeric feature"
+    },
+    "state_abbr": {
+      "role": "identifier",
+      "source": [
+        "state_abbr"
+      ],
+      "transform": "left as-is; used for edge construction and joins; not a numeric feature"
+    },
+    "county_fips": {
+      "role": "identifier",
+      "source": [
+        "county_fips"
+      ],
+      "transform": "left as-is; used for edge construction and joins; not a numeric feature"
+    },
+    "county_name": {
+      "role": "identifier",
+      "source": [
+        "county_name"
+      ],
+      "transform": "left as-is; used for edge construction and joins; not a numeric feature"
+    },
+    "oris_code": {
+      "role": "identifier",
+      "source": [
+        "oris_code"
+      ],
+      "transform": "left as-is; used for edge construction and joins; not a numeric feature"
+    },
+    "plant_name": {
+      "role": "identifier",
+      "source": [
+        "plant_name"
+      ],
+      "transform": "left as-is; used for edge construction and joins; not a numeric feature"
+    },
+    "combined_heat_and_power_chp_plant_adjustment_flag": {
+      "role": "feature",
+      "category": "operational",
+      "source": [
+        "combined_heat_and_power_chp_plant_adjustment_flag"
+      ],
+      "transform": "left as-is; binary 0/1 flag; already in correct format"
+    },
+    "sin_lat": {
+      "role": "feature",
+      "category": "positional",
+      "source": [
+        "latitude",
+        "longitude"
+      ],
+      "transform": "sin(latitude * pi / 180); values in [-1, 1]; not further standardized"
+    },
+    "cos_lat": {
+      "role": "feature",
+      "category": "positional",
+      "source": [
+        "latitude",
+        "longitude"
+      ],
+      "transform": "cos(latitude * pi / 180); values in [-1, 1]; not further standardized"
+    },
+    "sin_lon": {
+      "role": "feature",
+      "category": "positional",
+      "source": [
+        "latitude",
+        "longitude"
+      ],
+      "transform": "sin(longitude * pi / 180); values in [-1, 1]; not further standardized"
+    },
+    "cos_lon": {
+      "role": "feature",
+      "category": "positional",
+      "source": [
+        "latitude",
+        "longitude"
+      ],
+      "transform": "cos(longitude * pi / 180); values in [-1, 1]; not further standardized"
+    },
+    "latitude": {
+      "role": "raw_geo",
+      "source": [
+        "latitude"
+      ],
+      "transform": "raw degrees; kept for reference/EDA; NOT used as model feature"
+    },
+    "longitude": {
+      "role": "raw_geo",
+      "source": [
+        "longitude"
+      ],
+      "transform": "raw degrees; kept for reference/EDA; NOT used as model feature"
+    },
+    "plant_nameplate_capacity_mw_log": {
+      "role": "feature",
+      "category": "capacity",
+      "source": [
+        "plant_nameplate_capacity_mw"
+      ],
+      "transform": "log1p(plant_nameplate_capacity_mw); then StandardScaler (mean 0, std 1); power plant sizes follow power-law distribution"
+    },
+    "plant_nameplate_capacity_mw": {
+      "role": "raw_input",
+      "source": [
+        "plant_nameplate_capacity_mw"
+      ],
+      "transform": "original raw value; NOT used directly (replaced by log-transformed version)"
+    },
+    "plant_annual_net_generation_mwh_log": {
+      "role": "feature",
+      "category": "capacity",
+      "source": [
+        "plant_annual_net_generation_mwh"
+      ],
+      "transform": "log1p(plant_annual_net_generation_mwh); then StandardScaler (mean 0, std 1); generation highly skewed (huge range)"
+    },
+    "plant_annual_net_generation_mwh": {
+      "role": "raw_input",
+      "source": [
+        "plant_annual_net_generation_mwh"
+      ],
+      "transform": "original raw value; NOT used directly (replaced by log-transformed version)"
+    },
+    "number_of_generators_log": {
+      "role": "feature",
+      "category": "operational",
+      "source": [
+        "number_of_generators"
+      ],
+      "transform": "log1p(number_of_generators); then StandardScaler (mean 0, std 1); count data, likely right-skewed"
+    },
+    "number_of_generators": {
+      "role": "raw_input",
+      "source": [
+        "number_of_generators"
+      ],
+      "transform": "original raw value; NOT used directly (replaced by log-transformed version)"
+    },
+    "plant_capacity_factor": {
+      "role": "feature",
+      "category": "capacity",
+      "source": [
+        "plant_capacity_factor"
+      ],
+      "transform": "StandardScaler (mean 0, std 1); already bounded [0,1], roughly normal"
+    },
+    "plant_total_renewables_generation_percent": {
+      "role": "feature",
+      "category": "capacity",
+      "source": [
+        "plant_total_renewables_generation_percent"
+      ],
+      "transform": "StandardScaler (mean 0, std 1); bounded [0,1]"
+    },
+    "plant_nuclear_generation_percent": {
+      "role": "feature",
+      "category": "capacity",
+      "source": [
+        "plant_nuclear_generation_percent"
+      ],
+      "transform": "StandardScaler (mean 0, std 1); bounded [0,1]"
+    }
+  },
+  "scaler": {
+    "type": "StandardScaler",
+    "fit_on": "training_set_only",
+    "feature_names": [
+      "plant_capacity_factor",
+      "plant_total_renewables_generation_percent",
+      "plant_nuclear_generation_percent",
+      "plant_nameplate_capacity_mw_log",
+      "plant_annual_net_generation_mwh_log",
+      "number_of_generators_log"
+    ],
+    "mean": [
+      0.2553979952314723,
+      0.677609493578507,
+      0.0037098901221415802,
+      2.725557924882223,
+      9.2368128751028,
+      0.9826003055119987
+    ],
+    "scale": [
+      0.206666235758114,
+      0.46344884928657826,
+      0.06043446263448455,
+      1.8012144777097159,
+      3.3571875671904694,
+      0.4556359577635525
+    ]
+  },
+  "excluded_from_scaling": [
+    "sin_lat",
+    "cos_lat",
+    "sin_lon",
+    "cos_lon",
+    "combined_heat_and_power_chp_plant_adjustment_flag"
+  ],
+  "feature_categories": {
+    "positional": [
+      "sin_lat",
+      "cos_lat",
+      "sin_lon",
+      "cos_lon"
+    ],
+    "capacity": [
+      "plant_capacity_factor",
+      "plant_total_renewables_generation_percent",
+      "plant_nuclear_generation_percent",
+      "plant_nameplate_capacity_mw_log",
+      "plant_annual_net_generation_mwh_log"
+    ],
+    "fuel_type": [
+      "plant_total_renewables_generation_percent",
+      "plant_nuclear_generation_percent"
+    ],
+    "operational": [
+      "number_of_generators_log",
+      "combined_heat_and_power_chp_plant_adjustment_flag"
+    ]
+  },
+  "notes": {
+    "normalization_strategies": [
+      "Latitude/Longitude: sin/cos encoding (cyclic geographic encoding, bounded [-1,1])",
+      "plant_nameplate_capacity_mw: log1p \u2192 StandardScaler (power plant sizes follow power-law distribution)",
+      "plant_annual_net_generation_mwh: log1p \u2192 StandardScaler (generation highly skewed, huge range)",
+      "number_of_generators: log1p \u2192 StandardScaler (count data, likely right-skewed)",
+      "plant_capacity_factor: StandardScaler (already bounded [0,1], roughly normal)",
+      "plant_total_renewables_generation_percent: StandardScaler (bounded [0,1])",
+      "plant_nuclear_generation_percent: StandardScaler (bounded [0,1])",
+      "combined_heat_and_power_chp_plant_adjustment_flag: None (binary, already 0/1, use as-is)"
+    ],
+    "feature_count": {
+      "total": 11,
+      "positional": 4,
+      "scaled": 6,
+      "binary": 1
+    }
+  }
+}

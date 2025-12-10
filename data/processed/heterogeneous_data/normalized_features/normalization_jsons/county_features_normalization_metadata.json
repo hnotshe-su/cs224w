@@ -1,23 +1,22 @@
 {
+  "node_type": "county",
   "id_columns": [
     "GEOID",
     "county_name",
     "state_abbr"
   ],
+  "edge_key_column": "GEOID",
   "target_column": "label",
   "feature_columns": [
     "sin_lat",
     "cos_lat",
     "sin_lon",
     "cos_lon",
-    "has_power_plant",
     "avg_temp_noaa",
     "altitude_m",
     "unemployment_rate_2020",
     "housing_costs",
     "poverty_rate",
-    "co2_intensity_lb_per_mwh",
-    "renewable_share",
     "electricity_cost_cents_per_kwh",
     "fiber_1000_100_cov",
     "fiber_100_20_cov",
@@ -29,7 +28,6 @@
     "population_2019_log",
     "population_density_per_km2_log",
     "avg_income_log",
-    "total_capacity_mw_log",
     "avg_download_mbps_log",
     "avg_upload_mbps_log"
   ],
@@ -39,60 +37,64 @@
       "source": [
         "GEOID"
       ],
-      "transform": "left as-is; not used as numeric feature for the model"
+      "transform": "left as-is; used for edge construction and joins; not a numeric feature"
     },
     "county_name": {
       "role": "identifier",
       "source": [
         "county_name"
       ],
-      "transform": "left as-is; not used as numeric feature for the model"
+      "transform": "left as-is; used for edge construction and joins; not a numeric feature"
     },
     "state_abbr": {
       "role": "identifier",
       "source": [
         "state_abbr"
       ],
-      "transform": "left as-is; not used as numeric feature for the model"
+      "transform": "left as-is; used for edge construction and joins; not a numeric feature"
     },
     "label": {
       "role": "target",
       "source": [
         "label"
       ],
-      "transform": "left as-is; not normalized (supervision label)"
+      "transform": "left as-is; binary 0/1 indicating presence of datacenter; used for evaluation only in hetero setting (link prediction is primary task)"
     },
     "sin_lat": {
       "role": "feature",
+      "category": "positional",
       "source": [
         "latitude_deg",
         "longitude_deg"
       ],
-      "transform": "sine/cosine of latitude/longitude (in radians); values in [-1, 1]; not further standardized"
+      "transform": "sin(latitude_deg * pi / 180); values in [-1, 1]; not further standardized"
     },
     "cos_lat": {
       "role": "feature",
+      "category": "positional",
       "source": [
         "latitude_deg",
         "longitude_deg"
       ],
-      "transform": "sine/cosine of latitude/longitude (in radians); values in [-1, 1]; not further standardized"
+      "transform": "cos(latitude_deg * pi / 180); values in [-1, 1]; not further standardized"
     },
     "sin_lon": {
       "role": "feature",
+      "category": "positional",
       "source": [
         "latitude_deg",
         "longitude_deg"
       ],
-      "transform": "sine/cosine of latitude/longitude (in radians); values in [-1, 1]; not further standardized"
+      "transform": "sin(longitude_deg * pi / 180); values in [-1, 1]; not further standardized"
     },
     "cos_lon": {
       "role": "feature",
+      "category": "positional",
       "source": [
         "latitude_deg",
         "longitude_deg"
       ],
-      "transform": "sine/cosine of latitude/longitude (in radians); values in [-1, 1]; not further standardized"
+      "transform": "cos(longitude_deg * pi / 180); values in [-1, 1]; not further standardized"
     },
     "latitude_deg": {
       "role": "raw_geo",
@@ -108,220 +110,202 @@
       ],
       "transform": "raw degrees; kept for reference/EDA; NOT used as model feature"
     },
-    "has_power_plant": {
-      "role": "feature",
-      "source": [
-        "total_capacity_mw"
-      ],
-      "transform": "binary indicator: 1 if total_capacity_mw > 0, else 0; not standardized"
-    },
     "land_area_km2_log": {
       "role": "feature",
+      "category": "geography",
       "source": [
         "land_area_km2"
       ],
-      "transform": "log1p(land_area_km2) = log(1 + max(land_area_km2, 0)); will then be standardized (mean 0, std 1); then standardized with StandardScaler (mean 0, std 1)"
+      "transform": "log1p(land_area_km2); then StandardScaler (mean 0, std 1)"
     },
     "land_area_km2": {
       "role": "raw_input",
       "source": [
         "land_area_km2"
       ],
-      "transform": "original raw numeric value; NOT used directly by the model (replaced by log-transformed & standardized version)"
+      "transform": "original raw value; NOT used directly (replaced by log-transformed version)"
     },
     "population_2019_log": {
       "role": "feature",
+      "category": "demographics",
       "source": [
         "population_2019"
       ],
-      "transform": "log1p(population_2019) = log(1 + max(population_2019, 0)); will then be standardized (mean 0, std 1); then standardized with StandardScaler (mean 0, std 1)"
+      "transform": "log1p(population_2019); then StandardScaler (mean 0, std 1)"
     },
     "population_2019": {
       "role": "raw_input",
       "source": [
         "population_2019"
       ],
-      "transform": "original raw numeric value; NOT used directly by the model (replaced by log-transformed & standardized version)"
+      "transform": "original raw value; NOT used directly (replaced by log-transformed version)"
     },
     "population_density_per_km2_log": {
       "role": "feature",
+      "category": "demographics",
       "source": [
         "population_density_per_km2"
       ],
-      "transform": "log1p(population_density_per_km2) = log(1 + max(population_density_per_km2, 0)); will then be standardized (mean 0, std 1); then standardized with StandardScaler (mean 0, std 1)"
+      "transform": "log1p(population_density_per_km2); then StandardScaler (mean 0, std 1)"
     },
     "population_density_per_km2": {
       "role": "raw_input",
       "source": [
         "population_density_per_km2"
       ],
-      "transform": "original raw numeric value; NOT used directly by the model (replaced by log-transformed & standardized version)"
+      "transform": "original raw value; NOT used directly (replaced by log-transformed version)"
     },
     "avg_income_log": {
       "role": "feature",
+      "category": "demographics",
       "source": [
         "avg_income"
       ],
-      "transform": "log1p(avg_income) = log(1 + max(avg_income, 0)); will then be standardized (mean 0, std 1); then standardized with StandardScaler (mean 0, std 1)"
+      "transform": "log1p(avg_income); then StandardScaler (mean 0, std 1)"
     },
     "avg_income": {
       "role": "raw_input",
       "source": [
         "avg_income"
       ],
-      "transform": "original raw numeric value; NOT used directly by the model (replaced by log-transformed & standardized version)"
-    },
-    "total_capacity_mw_log": {
-      "role": "feature",
-      "source": [
-        "total_capacity_mw"
-      ],
-      "transform": "log1p(total_capacity_mw) = log(1 + max(total_capacity_mw, 0)); will then be standardized (mean 0, std 1); then standardized with StandardScaler (mean 0, std 1)"
-    },
-    "total_capacity_mw": {
-      "role": "raw_input",
-      "source": [
-        "total_capacity_mw"
-      ],
-      "transform": "original raw numeric value; NOT used directly by the model (replaced by log-transformed & standardized version)"
+      "transform": "original raw value; NOT used directly (replaced by log-transformed version)"
     },
     "avg_download_mbps_log": {
       "role": "feature",
+      "category": "connectivity",
       "source": [
         "avg_download_mbps"
       ],
-      "transform": "log1p(avg_download_mbps) = log(1 + max(avg_download_mbps, 0)); will then be standardized (mean 0, std 1); then standardized with StandardScaler (mean 0, std 1)"
+      "transform": "log1p(avg_download_mbps); then StandardScaler (mean 0, std 1)"
     },
     "avg_download_mbps": {
       "role": "raw_input",
       "source": [
         "avg_download_mbps"
       ],
-      "transform": "original raw numeric value; NOT used directly by the model (replaced by log-transformed & standardized version)"
+      "transform": "original raw value; NOT used directly (replaced by log-transformed version)"
     },
     "avg_upload_mbps_log": {
       "role": "feature",
+      "category": "connectivity",
       "source": [
         "avg_upload_mbps"
       ],
-      "transform": "log1p(avg_upload_mbps) = log(1 + max(avg_upload_mbps, 0)); will then be standardized (mean 0, std 1); then standardized with StandardScaler (mean 0, std 1)"
+      "transform": "log1p(avg_upload_mbps); then StandardScaler (mean 0, std 1)"
     },
     "avg_upload_mbps": {
       "role": "raw_input",
       "source": [
         "avg_upload_mbps"
       ],
-      "transform": "original raw numeric value; NOT used directly by the model (replaced by log-transformed & standardized version)"
+      "transform": "original raw value; NOT used directly (replaced by log-transformed version)"
     },
     "avg_temp_noaa": {
       "role": "feature",
+      "category": "climate",
       "source": [
         "avg_temp_noaa"
       ],
-      "transform": "standardized with StandardScaler (mean 0, std 1) over this dataset"
+      "transform": "StandardScaler (mean 0, std 1); original unit: degrees Fahrenheit"
     },
     "altitude_m": {
       "role": "feature",
+      "category": "climate",
       "source": [
         "altitude_m"
       ],
-      "transform": "standardized with StandardScaler (mean 0, std 1) over this dataset"
+      "transform": "StandardScaler (mean 0, std 1); original unit: meters above sea level"
     },
     "unemployment_rate_2020": {
       "role": "feature",
+      "category": "demographics",
       "source": [
         "unemployment_rate_2020"
       ],
-      "transform": "standardized with StandardScaler (mean 0, std 1) over this dataset"
+      "transform": "StandardScaler (mean 0, std 1); original range: ~0.02-0.20"
     },
     "housing_costs": {
       "role": "feature",
+      "category": "demographics",
       "source": [
         "housing_costs"
       ],
-      "transform": "standardized with StandardScaler (mean 0, std 1) over this dataset"
+      "transform": "StandardScaler (mean 0, std 1); original unit: median housing cost USD"
     },
     "poverty_rate": {
       "role": "feature",
+      "category": "demographics",
       "source": [
         "poverty_rate"
       ],
-      "transform": "standardized with StandardScaler (mean 0, std 1) over this dataset"
-    },
-    "co2_intensity_lb_per_mwh": {
-      "role": "feature",
-      "source": [
-        "co2_intensity_lb_per_mwh"
-      ],
-      "transform": "standardized with StandardScaler (mean 0, std 1) over this dataset"
-    },
-    "renewable_share": {
-      "role": "feature",
-      "source": [
-        "renewable_share"
-      ],
-      "transform": "standardized with StandardScaler (mean 0, std 1) over this dataset"
+      "transform": "StandardScaler (mean 0, std 1); original range: percentage"
     },
     "electricity_cost_cents_per_kwh": {
       "role": "feature",
+      "category": "power",
       "source": [
         "electricity_cost_cents_per_kwh"
       ],
-      "transform": "standardized with StandardScaler (mean 0, std 1) over this dataset"
+      "transform": "StandardScaler (mean 0, std 1); original unit: cents per kWh"
     },
     "fiber_1000_100_cov": {
       "role": "feature",
+      "category": "connectivity",
       "source": [
         "fiber_1000_100_cov"
       ],
-      "transform": "standardized with StandardScaler (mean 0, std 1) over this dataset"
+      "transform": "StandardScaler (mean 0, std 1); original range: [0, 1] coverage fraction"
     },
     "fiber_100_20_cov": {
       "role": "feature",
+      "category": "connectivity",
       "source": [
         "fiber_100_20_cov"
       ],
-      "transform": "standardized with StandardScaler (mean 0, std 1) over this dataset"
+      "transform": "StandardScaler (mean 0, std 1); original range: [0, 1] coverage fraction"
     },
     "avg_latency_ms": {
       "role": "feature",
+      "category": "connectivity",
       "source": [
         "avg_latency_ms"
       ],
-      "transform": "standardized with StandardScaler (mean 0, std 1) over this dataset"
+      "transform": "StandardScaler (mean 0, std 1); original unit: milliseconds"
     },
     "risk_score": {
       "role": "feature",
+      "category": "risk",
       "source": [
         "risk_score"
       ],
-      "transform": "standardized with StandardScaler (mean 0, std 1) over this dataset"
+      "transform": "StandardScaler (mean 0, std 1); FEMA National Risk Index composite score"
     },
     "eal_score": {
       "role": "feature",
+      "category": "risk",
       "source": [
         "eal_score"
       ],
-      "transform": "standardized with StandardScaler (mean 0, std 1) over this dataset"
+      "transform": "StandardScaler (mean 0, std 1); FEMA Expected Annual Loss score"
     },
     "resl_score": {
       "role": "feature",
+      "category": "risk",
       "source": [
         "resl_score"
       ],
-      "transform": "standardized with StandardScaler (mean 0, std 1) over this dataset"
+      "transform": "StandardScaler (mean 0, std 1); FEMA Community Resilience score"
     }
   },
   "scaler": {
     "type": "StandardScaler",
+    "fit_on": "training_set_only",
     "feature_names": [
       "avg_temp_noaa",
       "altitude_m",
       "unemployment_rate_2020",
       "housing_costs",
       "poverty_rate",
-      "co2_intensity_lb_per_mwh",
-      "renewable_share",
       "electricity_cost_cents_per_kwh",
       "fiber_1000_100_cov",
       "fiber_100_20_cov",
@@ -333,7 +317,6 @@
       "population_2019_log",
       "population_density_per_km2_log",
       "avg_income_log",
-      "total_capacity_mw_log",
       "avg_download_mbps_log",
       "avg_upload_mbps_log"
     ],
@@ -342,13 +325,11 @@
       404.2443666454488,
       0.06739498509173623,
       7312.648631444939,
-      14.453914704010186,
-      78.7243702079251,
-      0.12052457220446099,
-      14.455817950350095,
+      1.0,
+      14.459306174411203,
       0.4411580060111394,
       0.47419509464194787,
-      30.03958707259249,
+      30.039655289216327,
       50.042317676029484,
       49.2816841778435,
       50.011085298403806,
@@ -356,22 +337,19 @@
       10.27380070629681,
       3.006231345106988,
       10.664892388368221,
-      0.9310826688874869,
-      5.416503195100533,
-      4.526660642985518
+      5.416503838006215,
+      4.526661306486213
     ],
     "scale": [
       8.119073276287578,
       459.48793148173957,
       0.02268804909233864,
       2296.7816185563565,
-      5.798679222768029,
-      334.03066777431013,
-      0.3139432733126862,
-      3.7369601012287452,
+      1.0,
+      3.7420982179827917,
       0.3023165919097514,
       0.29792876798145534,
-      27.821368958941914,
+      27.821354125048128,
       28.84940200417201,
       28.679752562735594,
       28.865062912859816,
@@ -379,9 +357,66 @@
       1.4986523747184195,
       1.557762188697379,
       0.23947003312435125,
-      2.1338125394175402,
-      0.3967451267687322,
-      0.727367672682061
+      0.3967452906653846,
+      0.7273678097930169
     ]
+  },
+  "excluded_from_scaling": [
+    "sin_lat",
+    "cos_lat",
+    "sin_lon",
+    "cos_lon"
+  ],
+  "feature_categories": {
+    "positional": [
+      "sin_lat",
+      "cos_lat",
+      "sin_lon",
+      "cos_lon"
+    ],
+    "climate": [
+      "avg_temp_noaa",
+      "altitude_m"
+    ],
+    "demographics": [
+      "unemployment_rate_2020",
+      "housing_costs",
+      "poverty_rate",
+      "population_2019_log",
+      "population_density_per_km2_log",
+      "avg_income_log"
+    ],
+    "power": [
+      "electricity_cost_cents_per_kwh"
+    ],
+    "connectivity": [
+      "fiber_1000_100_cov",
+      "fiber_100_20_cov",
+      "avg_latency_ms",
+      "avg_download_mbps_log",
+      "avg_upload_mbps_log"
+    ],
+    "risk": [
+      "risk_score",
+      "eal_score",
+      "resl_score"
+    ],
+    "geography": [
+      "land_area_km2_log"
+    ]
+  },
+  "notes": {
+    "hetero_vs_homo_differences": [
+      "Removed has_power_plant: powerplant\u2192county edges encode this",
+      "Removed co2_intensity, renewable_share, total_capacity_mw: powerplant features encode this",
+      "County features now focus on intrinsic county properties",
+      "Power/emissions info will propagate from powerplant nodes via message passing"
+    ],
+    "feature_count": {
+      "total": 22,
+      "positional": 4,
+      "scaled": 18,
+      "binary": 0
+    }
   }
 }

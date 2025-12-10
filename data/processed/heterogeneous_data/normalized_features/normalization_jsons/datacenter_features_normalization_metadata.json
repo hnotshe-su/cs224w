@@ -1,0 +1,185 @@
+{
+  "node_type": "datacenter",
+  "id_columns": [
+    "GEOID",
+    "state_abbr",
+    "county_fips",
+    "county_name",
+    "datacenter_uid",
+    "building_name"
+  ],
+  "edge_key_column": "county_fips",
+  "feature_columns": [
+    "sin_lat",
+    "cos_lat",
+    "sin_lon",
+    "cos_lon",
+    "SELECTED_POWER_CAPACITY_MW_log",
+    "TOT_DATACENTER_SPACE_SQFT_log"
+  ],
+  "normalization": {
+    "GEOID": {
+      "role": "identifier",
+      "source": [
+        "GEOID"
+      ],
+      "transform": "left as-is; not used as numeric feature"
+    },
+    "state_abbr": {
+      "role": "identifier",
+      "source": [
+        "state_abbr"
+      ],
+      "transform": "left as-is; not used as numeric feature"
+    },
+    "county_fips": {
+      "role": "identifier",
+      "source": [
+        "county_fips"
+      ],
+      "transform": "left as-is; not used as numeric feature"
+    },
+    "county_name": {
+      "role": "identifier",
+      "source": [
+        "county_name"
+      ],
+      "transform": "left as-is; not used as numeric feature"
+    },
+    "datacenter_uid": {
+      "role": "identifier",
+      "source": [
+        "datacenter_uid"
+      ],
+      "transform": "left as-is; not used as numeric feature"
+    },
+    "building_name": {
+      "role": "identifier",
+      "source": [
+        "building_name"
+      ],
+      "transform": "left as-is; not used as numeric feature"
+    },
+    "sin_lat": {
+      "role": "feature",
+      "category": "positional",
+      "source": [
+        "latitude",
+        "longitude"
+      ],
+      "transform": "sin(latitude * pi / 180); values in [-1, 1]; not further standardized"
+    },
+    "cos_lat": {
+      "role": "feature",
+      "category": "positional",
+      "source": [
+        "latitude",
+        "longitude"
+      ],
+      "transform": "cos(latitude * pi / 180); values in [-1, 1]; not further standardized"
+    },
+    "sin_lon": {
+      "role": "feature",
+      "category": "positional",
+      "source": [
+        "latitude",
+        "longitude"
+      ],
+      "transform": "sin(longitude * pi / 180); values in [-1, 1]; not further standardized"
+    },
+    "cos_lon": {
+      "role": "feature",
+      "category": "positional",
+      "source": [
+        "latitude",
+        "longitude"
+      ],
+      "transform": "cos(longitude * pi / 180); values in [-1, 1]; not further standardized"
+    },
+    "latitude": {
+      "role": "raw_geo",
+      "source": [
+        "latitude"
+      ],
+      "transform": "raw degrees; kept for reference/EDA; NOT used as model feature"
+    },
+    "longitude": {
+      "role": "raw_geo",
+      "source": [
+        "longitude"
+      ],
+      "transform": "raw degrees; kept for reference/EDA; NOT used as model feature"
+    },
+    "SELECTED_POWER_CAPACITY_MW_log": {
+      "role": "feature",
+      "category": "capacity",
+      "source": [
+        "SELECTED_POWER_CAPACITY_MW"
+      ],
+      "transform": "log1p(SELECTED_POWER_CAPACITY_MW); DC sizes follow power-law (hyperscale vs edge); then StandardScaler (mean 0, std 1)"
+    },
+    "SELECTED_POWER_CAPACITY_MW": {
+      "role": "raw_input",
+      "source": [
+        "SELECTED_POWER_CAPACITY_MW"
+      ],
+      "transform": "original raw value; NOT used directly (replaced by log-transformed version)"
+    },
+    "TOT_DATACENTER_SPACE_SQFT_log": {
+      "role": "feature",
+      "category": "capacity",
+      "source": [
+        "TOT_DATACENTER_SPACE_SQFT"
+      ],
+      "transform": "log1p(TOT_DATACENTER_SPACE_SQFT); square footage highly skewed; then StandardScaler (mean 0, std 1)"
+    },
+    "TOT_DATACENTER_SPACE_SQFT": {
+      "role": "raw_input",
+      "source": [
+        "TOT_DATACENTER_SPACE_SQFT"
+      ],
+      "transform": "original raw value; NOT used directly (replaced by log-transformed version)"
+    }
+  },
+  "scaler": {
+    "type": "StandardScaler",
+    "fit_on": "training_set_only",
+    "feature_names": [
+      "SELECTED_POWER_CAPACITY_MW_log",
+      "TOT_DATACENTER_SPACE_SQFT_log"
+    ],
+    "mean": [
+      3.5496069898437894,
+      12.186691947627574
+    ],
+    "scale": [
+      1.112512916708237,
+      0.9125528302927446
+    ]
+  },
+  "excluded_from_scaling": [
+    "sin_lat",
+    "cos_lat",
+    "sin_lon",
+    "cos_lon"
+  ],
+  "feature_categories": {
+    "positional": [
+      "sin_lat",
+      "cos_lat",
+      "sin_lon",
+      "cos_lon"
+    ],
+    "capacity": [
+      "SELECTED_POWER_CAPACITY_MW_log",
+      "TOT_DATACENTER_SPACE_SQFT_log"
+    ]
+  },
+  "notes": {
+    "feature_count": {
+      "total": 6,
+      "positional": 4,
+      "log_transformed_scaled": 2
+    }
+  }
+}

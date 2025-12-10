@@ -1,0 +1,300 @@
+GEOID,state_abbr,county_fips,county_name,datacenter_uid,building_name,latitude,longitude,SELECTED_POWER_CAPACITY_MW,TOT_DATACENTER_SPACE_SQFT
+48029,TX,48029,Bexar County,1966c071-a957-4329-b64b-a4a8c4ac999b,Amazon AWS - ALE62,29.4206,-98.780914,31.44,109600.0
+19049,IA,19049,Dallas County,00371327-8827-4ad4-8197-b3b4fa7fe7c6,Waukee IA Data Center Building 1,41.61696,-93.92482,29.87,290000.0
+51041,VA,51041,Chesterfield County,007f7e52-3794-4e23-a417-569abc76b00f,Chesterfield County Data Center 4,37.304497,-77.457504,32.65,182000.0
+48201,TX,48201,Harris County,00e4e2d6-37f6-4062-a6ab-c788d135d7d7,Houston 2 Data Center (Ex Data Foundry),29.945246,-95.42423,60.0,350000.0
+06085,CA,6085,Santa Clara County,016a5328-50c1-4c65-bec6-14b56e528d5c,SV9 Santa Clara Data Center,37.37505,-121.969864,34.0,240000.0
+48065,TX,48065,Carson County,02e0e28c-9409-4821-b595-bc485da39ffd,Hypergrid AI Data Center 28,35.317142,-101.605225,250.0,400000.0
+51061,VA,51061,Fauquier County,02e64a0a-25ce-4b62-80f0-a5836c5a06f3,Remington Technology Park Building 2,38.53742,-77.79341,100.0,300000.0
+51179,VA,51179,Stafford County,02ee9e31-897b-44a1-b854-7d5abc85a61d,Forest Lane Data Center 2,38.269547,-77.387665,61.8,355000.0
+41067,OR,41067,Washington County,034ea822-15d5-4855-98de-640486be237b,Portland - Hillsboro 1 Data Center,45.54845,-122.890915,5.0,85388.0
+18011,IN,18011,Boone County,0380747b-7f2c-447b-8462-a445c5f5f916,R3-DATACENTER BUILDING 2,40.05928,-86.53532,119.0,361119.0
+32031,NV,32031,Washoe County,0426f94e-6b7f-49de-adff-f04211eba271,Reno Data Center Building 1,39.566376,-119.54829,54.56,450000.0
+48439,TX,48439,Tarrant County,0504c94d-f430-48f0-9854-88064a3d985c,Fort Worth - Dallas Data Center Building 2,32.9874,-97.25865,42.0,471875.0
+51630,VA,51630,Fredericksburg City,055b4fad-929a-4caf-93fc-b590b6702aef,TOD Data Center 7,38.320873,-77.51488,47.95,250000.0
+42091,PA,42091,Montgomery County,0597f549-d0ba-4540-983e-e85dcc80f7c3,Philadelphia - Collegeville Data Center,40.15192,-75.476906,7.0,203703.0
+51107,VA,51107,Loudoun County,05bfdf8e-12f1-430b-89e6-709f245cc029,Data Center 7,38.959927,-77.484406,83.98,766000.0
+51107,VA,51107,Loudoun County,065322d0-7894-11f0-8932-57c65658486a,COCHRAN TECH,39.076954,-77.514626,62.73,355000.0
+22083,LA,22083,Richland Parish,06aa9abb-5d21-411a-8c43-cd219359741a,AI Data Center (Rayville) Building 9,32.494,-91.642,222.0,445000.0
+51109,VA,51109,Louisa County,06bd1449-2708-4d9c-87f4-bef5f684c439, AWS NCTC Building 1,37.97957,-77.94712,70.0,382000.0
+51107,VA,51107,Loudoun County,06e823ac-2dcc-4f73-9234-f0e6533a6a5b,Luck Stone Leesburg Data Center 5,39.056286,-77.53304,63.59,325000.0
+42069,PA,42069,Lackawanna County,0780a999-c95e-4309-b5b2-385ebbe51e2b,Gouldsboro Data Center 19,41.24239,-75.53684,43.0,268571.0
+32003,NV,32003,Clark County,088a057a-093a-4758-9212-bba486e29469, LV1 CORE Campus SuperNAP 7,36.060085,-115.21139,50.0,407000.0
+04013,AZ,4013,Maricopa County,099b0f6d-5b4c-40ff-8fe9-90aaefd0af77,AZP - 3 - Phoenix Data Center,33.457256,-111.9725,36.0,230000.0
+06085,CA,6085,Santa Clara County,0ba17556-ce2b-4d77-9e7d-fe486387931e,SV10 San Jose Data Center,37.241238,-121.78483,14.0,175930.0
+51179,VA,51179,Stafford County,0cf3cee7-6bc0-48d9-a6b5-d5c155d71e0f,GWV Data Center 4,38.418736,-77.44836,61.99,412737.0
+51179,VA,51179,Stafford County,0cfc1e05-5983-4365-8804-f0728f9a5032,STC Building 11,38.386288,-77.4293,58.0,305200.0
+17031,IL,17031,Cook County,0e122666-3cb4-48f9-9f92-a2969cb9c88c,T5 @ Chicago III,41.934162,-87.916374,36.0,250000.0
+04013,AZ,4013,Maricopa County,0ea6a5f4-59cd-4e1c-b245-b786de5f861e,Phoenix Data Center Building 3,33.461926,-111.99811,56.0,143000.0
+06037,CA,6037,Los Angeles County,0f558341-7a5a-400a-aded-6ea0b779ab4f,LA7 Torrance Data Center,33.849506,-118.30483,6.0,74983.0
+13121,GA,13121,Fulton County,0f8b7696-0ad1-4344-95aa-2ebcb852e200,Atlanta 2 Data Center,33.72246,-84.412575,5.94,36172.0
+17037,IL,17037,Dekalb County,0f981e6f-7ab2-4c04-814f-6615043f0e95,Karis Acquisitions DeKalb Project Building 1,41.894753,-88.72397,49.36,250000.0
+08031,CO,8031,Denver County,10d5c18a-af45-40e9-8216-03b01736d628,DE3 Denver Data Center Building 3,39.787563,-104.96175,21.0,112000.0
+37183,NC,37183,Wake County,11012523-259c-4342-afcf-c2f8dae5e051,Raleigh Data Center,35.85438,-78.59701,10.0,65000.0
+32003,NV,32003,Clark County,1336249f-16c3-4110-92c5-dd1dba483fad,Las Vegas Data Center,36.27203,-115.048744,100.0,246328.0
+51107,VA,51107,Loudoun County,13450f30-c524-40f4-81d9-c7cca6eb8b52,PowerHouse ABX-1,39.019653,-77.45047,60.0,265850.0
+48113,TX,48113,Dallas County,1487eb43-3a54-46db-a8c5-19eeecf91828,Dallas 3 Data Center,32.827972,-96.88441,1.37,10000.0
+39089,OH,39089,Licking County,14ab4cf3-8f93-459f-8c24-88f3657d14ce,Beech Building 1,40.100773,-82.72356,60.64,414725.0
+26125,MI,26125,Oakland County,14c3ec08-1803-4368-ac7a-fbd879e635eb,Southfield Data Center NW (DC2),42.467033,-83.235,1.0,8000.0
+13121,GA,13121,Fulton County,1535c9a3-ff76-4854-b8a6-d323b39e62bb,Atlanta ATL14 Data Center,33.761505,-84.39141,1.0,30000.0
+35001,NM,35001,Bernalillo County,1591aa79-70f0-481a-8774-d98813473aed,Albuquerque Data Center,35.088554,-106.65228,20.0,225000.0
+18003,IN,18003,Allen County,16ba6a89-3bbb-47c3-98ca-c4fc119e3dfa,Project Zodiac Fort Wayne Data Center Building 5,41.037075,-85.05331,100.0,285000.0
+04013,AZ,4013,Maricopa County,17a5f60d-6e9e-40bd-a6cd-32d4ecf3b1a0,Phoenix Data Center Building 1,33.460953,-111.9972,56.0,156000.0
+34023,NJ,34023,Middlesex County,17d38f61-19da-430f-9f8d-8818bcd87bc3,NJE - 1 - New Jersey Data Center,40.521084,-74.34738,30.0,830000.0
+17031,IL,17031,Cook County,18ae0d0f-6185-486c-9d33-77c155f34105,CH6 Chicago Data Center,41.876213,-87.631454,1.0,10000.0
+19155,IA,19155,Pottawattamie County,18e7b08c-5166-4dca-8727-9fc07ddc8557,Council Bluffs Data Center N Lake Manawa,41.22159,-95.863846,47.29,230150.0
+48113,TX,48113,Dallas County,19aad581-88fe-4831-948b-ab7d161718cf,Project Orange Building 1,32.590485,-96.70902,36.0,226628.0
+17031,IL,17031,Cook County,19ab9b16-0565-40eb-8644-d1805cdb71d1,Microsft Illinois Azure North Central US,41.923206,-87.91842,78.0,705000.0
+37119,NC,37119,Mecklenburg County,19ae7358-8d08-4995-a93a-1cbe8c44f387,Charlotte - Center Park Data Center,35.173088,-80.92781,2.0,60000.0
+51179,VA,51179,Stafford County,19b76852-0546-47b4-9be3-6a7d848f9114,STC Building 18,38.385975,-77.41858,58.0,305200.0
+18059,IN,18059,Hancock County,1c31dc19-cc88-4518-a01b-05a2f8445d59,Hancock Cty MegaSite Data Center 2,39.857494,-85.8682,100.0,285000.0
+24021,MD,24021,Frederick County,1caf3f25-38c7-4d1e-9e29-ac5fc05860d3,IAD04- Building 1,39.3337,-77.47333,72.0,435000.0
+32029,NV,32029,Storey County,1def6f03-bbdd-4d7c-b492-a52f37686753,Peru Shelf Technology Park Building 1,39.527897,-119.50214,62.0,193914.0
+51041,VA,51041,Chesterfield County,1e67d82f-95b5-4a8a-9d9b-f986bde0e391,Chesterfield County Data Center 6,37.304497,-77.457504,32.65,182000.0
+25017,MA,25017,Middlesex County,1ead58ba-5af9-427a-b35c-49afb509a0bf,Marlborough 250 Facility,42.352486,-71.5861,3.0,23000.0
+51107,VA,51107,Loudoun County,1ecda379-2420-494d-ab53-a1acbb8866b2,NVA9 Northern Virginia Data Center,38.95867,-77.50522,135.0,700000.0
+51061,VA,51061,Fauquier County,1fc05c7f-15fd-48e2-afdf-bbd90a68d012,Remington - Building 1,38.534527,-77.77735,85.0,314285.0
+48371,TX,48371,Pecos County,1fd3239a-1129-4199-92b8-e4b9a23613c6,GW Ranch Data Center 8,31.177286,-102.89315,200.0,235730.0
+35061,NM,35061,Valencia County,210204b6-79fd-4651-af86-00b6218bf419,Los Lunas Data Center Building 3,34.830395,-106.780975,40.0,615000.0
+51177,VA,51177,Spotsylvania County,21356727-827e-4d88-8a15-772459ff323c,AWS Summit Crossing Building 1,38.198505,-77.44594,39.2,300000.0
+04013,AZ,4013,Maricopa County,2302d5d5-c5e5-4e17-a65c-d8317d5d919e,Arizona Data Center Building 3,33.340084,-111.638916,60.0,255000.0
+13067,GA,13067,Cobb County,2426479f-7b10-40cf-87e4-0a9e2d95711c,Atlanta ATL11 Data Center,33.746468,-84.57969,28.0,313000.0
+13097,GA,13097,Douglas County,24b4f662-66fa-4f79-9c0a-5a8c2f640d17,Atlanta II,33.73756,-84.81233,27.0,149300.0
+51153,VA,51153,Prince William County,24ec6395-3dbd-4858-8d0e-61e933fc4a2b,Gainesville Crossing Building 1,38.802563,-77.58256,72.0,470000.0
+27019,MN,27019,Carver County,25ad0e36-894b-40d8-a999-2de57b4708ff,MSP-1 Minneapolis,44.810677,-93.63304,180.0,1100000.0
+37119,NC,37119,Mecklenburg County,266d35b1-0b1b-46b3-8edb-c8bdaa3d362a,Charlotte CLT10 Data Center,35.221878,-80.83557,2.0,29200.0
+01101,AL,1101,Montgomery County,26c112c7-0aca-40b2-a235-6b0e037a6ff6,"Montgomery, Alabama Data Center ",32.2244407811879,-86.20618493088774,5.0,194250.0
+42069,PA,42069,Lackawanna County,26d9a860-113e-4c6b-b627-3823523bfa68,Gouldsboro Data Center 31,41.24239,-75.53684,43.0,268571.0
+51179,VA,51179,Stafford County,280072c8-9ac7-4ebb-984a-f978c6845713,Potomac Creek Data Center 2,38.37449,-77.43672,64.77,325000.0
+48371,TX,48371,Pecos County,280959dc-2bd4-4fb0-a4a5-6c7aade43d60,GW Ranch Data Center 21,31.177286,-102.89315,200.0,235730.0
+42069,PA,42069,Lackawanna County,2827fc87-da47-470c-a3a6-6679bb4af5d3,Gouldsboro Data Center 8,41.24239,-75.53684,43.0,268571.0
+36087,NY,36087,Rockland County,28ab55b6-0148-4b98-87ad-c0b4d8dd2a05,ORNY1 Orangeburg Data Center,41.03341,-73.9708,24.0,232000.0
+42019,PA,42019,Butler County,2900694a-e097-44f1-8b6c-168f203891e9,WPA - 1 - W. Pennsylvania Data Center,41.092094,-79.912186,15.0,330000.0
+25017,MA,25017,Middlesex County,298cca0f-2671-4a1e-acd9-3ea4a35fe0c2,BOS4 Waltham Data Center Campus,42.366096,-71.15936,15.0,201590.0
+48201,TX,48201,Harris County,2a917c4e-6274-4571-8596-3153b54a49cf,Skybox Houston One Data Center,29.802216,-95.75635,26.0,73184.0
+17043,IL,17043,Dupage County,2a9fa592-b3cf-4944-aff2-8db62aa0420e,ORD01-2 Chicago Campus,41.804157,-88.242035,72.0,410000.0
+48139,TX,48139,Ellis County,2c88b8b7-c829-4a1e-a80e-676f4f6e757b,Red Oak IV  Dallas/Fort Worth,32.544346,-96.80234,47.87,400000.0
+13121,GA,13121,Fulton County,2cc64164-f974-49b2-b24c-7240c4f76062,Atlanta Data Center (ATL1),33.761505,-84.39141,15.0,36000.0
+48029,TX,48029,Bexar County,2cc67396-2ba8-437d-8225-5af96e036050,San Antonio III,29.45,-98.714,40.0,300000.0
+21111,KY,21111,Jefferson County,2cd3496e-ab6d-43f0-9bda-2cd79ebe1cbd,Louisville 3 Data Center,38.245857,-85.75805,1.29,10495.0
+04013,AZ,4013,Maricopa County,2cedcfd4-20f4-44db-b8e4-265d297cd8d4,Phoenix VII Phoenix Data Center,33.419655,-112.36001,40.0,418200.0
+13077,GA,13077,Coweta County,2e4195d1-c876-4dae-8005-5d4bf382c6c9,T5 @ Atlanta IV Building 4,33.493965,-84.66559,75.0,250000.0
+04013,AZ,4013,Maricopa County,2e67700f-a629-4b60-a010-b4fe297073e1,PHX02 - Phoenix Data Center Building 1,33.455544,-111.99934,48.0,351220.0
+17031,IL,17031,Cook County,2ebe35b3-2ab6-4c05-a004-fb5b810eff96,Chicago Data Center 2,41.841896,-87.66792,125.0,465000.0
+04013,AZ,4013,Maricopa County,2f0d4f13-1841-49a9-ae8a-5954132c1e64,PHX1- Phoenix Data Center,33.270977,-111.881775,8.24,101470.0
+51630,VA,51630,Fredericksburg City,2f8115f6-0773-48fa-949f-51f9fb43878b,TOD Data Center 8,38.320873,-77.51488,47.95,250000.0
+04013,AZ,4013,Maricopa County,2f8aa261-ff80-48e8-9ea6-a540035447d5,Microsoft Goodyear (PHX70) Building 3,33.49049,-112.43893,53.65,245000.0
+04013,AZ,4013,Maricopa County,2fda8e5e-1f76-4635-9d7b-dc8b327b3b90,PH03 Phoenix Edgecore Datacenter,33.343895,-111.62449,72.0,606388.0
+25017,MA,25017,Middlesex County,300e7c04-f741-4c18-a773-9f040da6d2c8,Boston BOS13 Data Center,42.512444,-71.23675,10.0,106000.0
+17031,IL,17031,Cook County,302036dd-074a-45de-92fb-15bc3540a4c7,CHIL1 MTC Data Center,41.794888,-87.62457,24.0,230000.0
+39089,OH,39089,Licking County,312fbc0c-eafc-4584-b7e9-7e0d249b5e89,AI Data Center Building 9,40.131,-82.71438,80.0,200000.0
+19049,IA,19049,Dallas County,316e8bab-7c45-4e57-86c0-a91a286af7a7,Waukee IA Data Center Building 2,41.62028,-93.92701,45.93,200000.0
+51143,VA,51143,Pittsylvania County,32d5f596-6b1d-4e71-8743-16195bd4ec80,Balico LLC Data Center 1,36.84591,-79.33594,61.61,396000.0
+37035,NC,37035,Catawba County,337d6ebe-63c3-495a-b007-6d97c81d8943,Microsoft Project Yoga Data Center 5,35.591,-81.231,48.0,250000.0
+48065,TX,48065,Carson County,34158b94-b5c6-4233-913d-583cf75be9ff,Hypergrid AI Data Center 5,35.317142,-101.605225,250.0,400000.0
+17093,IL,17093,Kendall County,348715e8-e100-42bd-aaf3-45cd5e1897aa,Project Cardinal Data Center 2,41.713676,-88.45592,144.0,172727.0
+48113,TX,48113,Dallas County,3542a6db-986b-4d40-93ac-862194e99e28,AWS Ezell Drive Data Center ,32.62468,-96.86052,7.1,30000.0
+51107,VA,51107,Loudoun County,35aab2fc-1fa3-400f-9fce-11c906b0226a,SDC Ashburn Data Center Building C,39.01535,-77.478264,7.0,140340.0
+35061,NM,35061,Valencia County,36056095-ad9b-4717-a5a4-9b8bf36a3f3f,Los Lunas Data Center Building 8,34.82605,-106.78182,9.75,455000.0
+56021,WY,56021,Laramie County,371085e7-41ea-4a18-85a4-79a82cda24b8,AI Data Center (Cheyenne) -  Building 1,41.097935,-105.03383,45.56,357500.0
+06085,CA,6085,Santa Clara County,38a8e7fe-9b88-4de5-b579-a564650a5c04,Amazon AWS SFO - 2305 Mission Building 2,37.389786,-121.9677,48.33,210160.0
+35061,NM,35061,Valencia County,38b327ce-dace-4d67-a94e-68695633eda6,Los Lunas Data Center Building 7,34.826088,-106.779945,9.75,455000.0
+04013,AZ,4013,Maricopa County,395ec717-8e8e-49f1-bd0c-236d2a10a462,Phoenix Data Center Building 5,33.464703,-111.997574,56.0,166400.0
+42069,PA,42069,Lackawanna County,39977344-39ab-4464-9867-a0ec031a768e,Gouldsboro Data Center 26,41.24239,-75.53684,43.0,268571.0
+13139,GA,13139,Hall County,399ed007-2622-4fb6-96d4-77ada65c945c,Project Turbo - DC2,34.22433,-83.78057,44.48,225000.0
+51117,VA,51117,Mecklenburg County,39e6c693-a98a-4b03-b8cc-86419193376f,Microsoft Data Center Boydton Building 6,36.697235,-78.3568,43.27,241740.0
+13121,GA,13121,Fulton County,3ba21067-c9bd-4dae-a1b8-52e8f83ac42d,AT2 Atlanta Data Center ( Stacks project) ,33.606075,-84.53092,75.05,696980.0
+39049,OH,39049,Franklin County,3c4b2632-9b75-4f13-a4d2-e4d361feb3cf,Google New Albany Data Center Building 1,40.05798,-82.76466,71.77,288000.0
+51153,VA,51153,Prince William County,3c73a072-1cf9-45e2-b271-73af2364d9ac,Amazon AWS - 8158 Sudley Rd Building 4,38.776455,-77.51033,67.0,250000.0
+51107,VA,51107,Loudoun County,3d0232ae-869a-46bd-909e-b2b7bfce4328,Amazon AWS IAD - 23825 Erins Building 1,38.95792,-77.49797,45.0,180000.0
+34031,NJ,34031,Passaic County,3d3eacb4-09b4-47d4-b0f8-57ac55ef4e5b,New York EWR20 Data Center,40.82995,-74.126656,11.0,183000.0
+48221,TX,48221,Hood County,3d6be780-4c55-4bc1-a503-564148f111aa,Sailfish Digital Ventures Campus E Data Center 2,32.335987,-97.860886,100.0,450000.0
+32003,NV,32003,Clark County,3ddc938c-3f35-492b-a0ed-b76454ada85e,LAS01 Las Vegas Data Center,36.065224,-115.13083,0.0,30250.0
+18011,IN,18011,Boone County,3faeede2-4f05-4733-ad81-f851382b26af,AI-NETWORK BUILDING,40.05928,-86.53532,112.0,336409.0
+48453,TX,48453,Travis County,4233e8e8-bd36-4092-be6f-d5815af4e1a7,Austin 1 Data Center,30.482676,-97.62301,30.0,129000.0
+41049,OR,41049,Morrow County,42db7700-6afe-4a5f-b38e-20b5613afea5,Amazon AWS PDX - 73575 Lewis 3,45.85374,-119.62999,60.0,240000.0
+17043,IL,17043,Dupage County,437368a1-326b-40f0-add6-d82091e310fc,ORD01-1 Chicago Campus,41.806717,-88.2409,24.0,210000.0
+17031,IL,17031,Cook County,43bce0e5-6745-4467-a7c5-6a0e739b17ee,Chicago II Chicago Data Center,41.99915,-87.95829,32.0,226000.0
+48371,TX,48371,Pecos County,4689028b-c02f-4cc0-8f6b-eccf0f8781e9,GW Ranch Data Center 1,31.177286,-102.89315,200.0,235730.0
+51179,VA,51179,Stafford County,46a69277-9bd3-42d7-adf2-bef6d4254820,GWV Data Center 12,38.418736,-77.44836,61.99,412737.0
+51085,VA,51085,Hanover County,46a8e3b8-46d4-4540-b5b0-746447c76d06,HTP Building 12,37.79527,-77.45357,150.0,260475.0
+06085,CA,6085,Santa Clara County,46d96745-af85-4292-b3ca-d313f002539c,Silicon Valley SJC11 Data Center,37.376286,-121.94846,9.0,90800.0
+51041,VA,51041,Chesterfield County,4b0c790d-ebfc-488b-83a5-cd2588107623,CTP-04  Richmond,37.36149,-77.33957,100.0,250000.0
+17031,IL,17031,Cook County,4bef437a-93e6-4acf-93a1-ed9bc46c6d69,CH3 Elk Grove Data Center,42.0011,-87.954865,10.0,196151.0
+48085,TX,48085,Collin County,4c845692-e864-4224-b90b-157939053235,Legacy V Data Center,33.06904,-96.83592,20.0,65000.0
+13097,GA,13097,Douglas County,4d2e9f65-e952-4e48-af28-6056072c15b2,T5 @ Atlanta III Building 4,33.762836,-84.60332,66.0,476000.0
+04013,AZ,4013,Maricopa County,4de21ed3-53c8-4631-a505-2aa4efa71da8,PHX02 - Phoenix Data Center Building 3,33.457947,-111.99688,60.0,439024.0
+48065,TX,48065,Carson County,4f59610a-5240-47fd-acf3-44b14c2436a2,Hypergrid AI Data Center 19,35.317142,-101.605225,250.0,400000.0
+31153,NE,31153,Sarpy County,505848df-e2cb-4b0f-a054-cca444b61ac2,Sarpy Nebraska Data Center Building 3,41.122612,-96.14469,55.25,450000.0
+39089,OH,39089,Licking County,50eb6044-2097-46ad-945c-d6d2a233af1d,AI Data Center Building 10,40.131,-82.71438,80.0,200000.0
+04013,AZ,4013,Maricopa County,52e67dcc-c0b5-4627-9d92-47a8bda32d06,Mesa Data Center Building 4,33.346554,-111.6281,9.75,485000.0
+18141,IN,18141,St. Joseph County,55e23001-ee1c-4b82-956d-6149c43617e3,AWS - St. Olive Township Building 1,41.692,-86.463,65.0,216000.0
+51059,VA,51059,Fairfax County,56634577-9901-4d23-8f0c-f5447dbcbfe1,Virginia Data Center Building 1,38.90931,-77.47227,3.0,42860.0
+48139,TX,48139,Ellis County,5667b0cd-1c5a-49c2-b7bb-c93c146a01c4,Google Red Oak Data Center Building 1,32.539196,-96.79301,95.0,285000.0
+06025,CA,6025,Imperial County,56b8d270-042c-41ef-b635-f5925f97d787,Cal Ethos Data Center Building 3,33.176605,-115.52333,60.0,200000.0
+56021,WY,56021,Laramie County,58e7fbb0-37d6-4df6-961c-9218645b7c79,AI Data Center (Cheyenne) -  Building 2,41.097935,-105.03383,45.56,357500.0
+04013,AZ,4013,Maricopa County,597d078a-569b-4f58-ba9c-bab4bce2a790,"Buckeye, Arizona Building 1",33.435715,-112.47216,60.0,186000.0
+04013,AZ,4013,Maricopa County,5a7a7d22-3174-4c6a-8494-d7f1645f00c9,AWS Mesa Data Center Building 1,33.29581,-111.60734,57.8,227000.0
+04013,AZ,4013,Maricopa County,5c61f02a-02f5-4c6f-8258-edefc24a4cfb,PH3 Phoenix Data Center,33.352875,-111.613686,36.0,126000.0
+26125,MI,26125,Oakland County,5eac30df-7851-4905-8cd6-6c96b34da23b,Southfield Data Center W (DC3),42.46686,-83.234665,1.0,8000.0
+42059,PA,42059,Greene County,5ec809da-df1c-480d-b1e3-35d4b6709b73,Greene Data Center 6,39.813583,-80.04965,99.4,268571.0
+06013,CA,6013,Contra Costa County,5f8b34d4-0ae0-40c3-b9c0-03ad25db79c9,Perseus Data Center ,38.01243,-121.909645,92.0,347740.0
+29165,MO,29165,Platte County,60aa0154-e0a5-4388-8172-5530fe9c9984,Company Not Disclosed DC7,39.32643,-94.60685,42.0,250000.0
+32003,NV,32003,Clark County,625e3ddd-68f8-4bf0-ae2f-9abccb6481d2,Las Vegas - North Data Center,36.24801,-115.10127,9.0,111240.0
+04013,AZ,4013,Maricopa County,63495260-b08a-4c00-ac29-bb59cd7ae7f9,Arizona Data Center Building 1,33.340084,-111.638916,60.0,255000.0
+51153,VA,51153,Prince William County,63df1fad-9e9d-447c-983c-e6f20db9f678,NVA02F - Northern Virginia Data Center,38.749046,-77.53769,52.0,260000.0
+13067,GA,13067,Cobb County,65328e26-0f5e-420b-908a-42a40bf17180,AT3 KEEP Data Center,33.75741,-84.58904,75.0,500000.0
+53025,WA,53025,Grant County,6696f06e-f6c8-42ab-9e81-95e5ad6c1991,WA1 Quincy Data Center Building 1,47.25014,-119.81446,23.0,207045.0
+51179,VA,51179,Stafford County,66ef8500-4f41-4eaa-a2a6-5341e999f027,Forest Lane Data Center 3,38.269547,-77.387665,61.8,355000.0
+42069,PA,42069,Lackawanna County,671a262e-f12a-4bdb-98d5-93cc7f30b775,Gouldsboro Data Center 5,41.24239,-75.53684,43.0,268571.0
+42041,PA,42041,Cumberland County,6780e7f0-9032-47a4-a8e9-f41d8cf2f190,Middlesex Township Building 13,40.24768,-77.119125,75.0,278000.0
+17031,IL,17031,Cook County,67f101fb-89e5-443e-86aa-f505da7bb53e,Prime Chicago - ORD01-02,42.02448,-87.962234,54.0,354000.0
+48113,TX,48113,Dallas County,691cc6a7-fd17-4148-89ab-776a6f40e273,TX1 Richardson Data Center,32.976135,-96.70743,6.0,75100.0
+48201,TX,48201,Harris County,69ddcdda-8fcd-45a9-a6af-caca12226128,HOU3 -Westway Park III Data Center,29.84406,-95.560356,4.0,41860.0
+04013,AZ,4013,Maricopa County,6c7d285a-df7f-4c03-84a4-162305742786,PH2 Phoenix Data Center,33.354237,-111.613655,36.0,126000.0
+13067,GA,13067,Cobb County,6ce834b4-afd0-492c-94a1-cc40c3bc66f9,Bells Ferry Data Center 2,33.994244,-84.55368,36.0,133600.0
+45015,SC,45015,Berkeley County,6d3b7a12-c584-42e1-92e3-86fe3ef8911a,Berkeley County Data Center Building 3,33.06439,-80.04363,90.93,244500.0
+51107,VA,51107,Loudoun County,6e819526-9e02-4921-8fc1-c4b6737120e9,Kincora Data Center,39.037174,-77.435265,58.0,260475.0
+35061,NM,35061,Valencia County,703c6285-3f47-473c-9f2d-007e63e1fcec,Los Lunas Data Center Building 4,34.83012,-106.77718,40.0,455000.0
+09011,CT,9011,New London County,729cf446-e695-429a-a4aa-78a60e8e4a40,Gotspace Bozrah - Building 2,41.56029,-72.168015,32.0,156836.0
+48113,TX,48113,Dallas County,74cb660c-8411-4cd0-97ad-ce1d10f0a492,PowerHouse Irving Building 2,32.888485,-96.940056,66.0,315000.0
+25017,MA,25017,Middlesex County,75ba8f6d-c3af-49fe-8571-790adc198df0,BOS01 Boston Data Center,42.528515,-71.24937,1.0,54700.0
+42077,PA,42077,Lehigh County,7780a1ad-7fc1-4115-8c3a-5662bb62bbe6,Allentown Data Center,40.63583,-75.45758,0.0,146800.0
+51107,VA,51107,Loudoun County,77ac6a16-efd6-49b8-bbfc-7a1e32626833,Amazon AWS IAD - 44150 Wade Dr,38.91946,-77.47306,39.2,350000.0
+39049,OH,39049,Franklin County,784bb4f9-4cc3-440f-bb30-8862fc53601c,NAL01 New Albany Data Center,40.10653,-82.80144,20.0,100000.0
+13015,GA,13015,Bartow County,797e4fd2-425f-4ffb-b95a-d75ed500ed12,Project Bunkhouse Data Center 11,34.09653,-84.91195,62.54,344000.0
+13097,GA,13097,Douglas County,79b96a02-47a8-4029-a21e-4358f6ed9589,AWS Douglas County Data Center ,33.741505,-84.6028,39.81,281500.0
+32031,NV,32031,Washoe County,7a839bc0-2d5d-4ec6-b3fc-c6649d4c1e96,"Storey County, NV Data Center Building 2",39.49781,-119.430534,28.77,141500.0
+17043,IL,17043,Dupage County,7bc58e79-d3bb-4943-bdb0-c0587fba5b27,CHI4 Chicago Aurora Data Center 1,41.80247,-88.24756,20.0,223000.0
+41065,OR,41065,Wasco County,7e0cb7ca-a29e-497f-828c-1e0e2feaa072,The Dalles Data Center Building 4,45.638317,-121.20283,28.77,147400.0
+48113,TX,48113,Dallas County,7f0c162c-4125-4a16-a517-13300c32d932,QTS DFW2 DC1,32.586643,-96.69613,48.52,413726.0
+04013,AZ,4013,Maricopa County,816563b0-eb41-41b3-85f1-d9e181b6d26f,Phoenix Data Center Building 4,33.46366,-111.99771,56.0,143000.0
+06085,CA,6085,Santa Clara County,81bf2331-b472-45ab-9fb6-4ea06ece64b5,CA3 Santa Clara Data Center,37.370823,-121.97451,64.0,486000.0
+17093,IL,17093,Kendall County,82b46cad-f34d-4c23-9397-9f681745f221,Project Cardinal Data Center 4,41.713676,-88.45592,144.0,172727.0
+10003,DE,10003,New Castle County,82c17240-8266-4c85-ad58-c98311863505,Delaware Data Ceter 6,39.599567,-75.64486,109.0,500000.0
+42029,PA,42029,Chester County,83b54f12-8ad5-4318-8fbc-0d87e46a07a7,Chester County Data Center Building 1,40.03926,-75.59227,72.0,250000.0
+06085,CA,6085,Santa Clara County,83c7ee62-afb5-4d5f-bedf-b25ca38184fc,AWS Central Expy Data Center ,37.372887,-121.95424,39.81,133965.0
+39041,OH,39041,Delaware County,845eacf9-7891-4a42-8953-91e16ee5ecaa,Columbus - Powell Road Data Center,40.15467,-83.014244,7.0,102000.0
+04013,AZ,4013,Maricopa County,856bf45e-5266-4c12-a706-bedd6011bbad,Glendale Arizona Data Center Building 3,33.509655,-112.433304,45.0,180000.0
+06085,CA,6085,Santa Clara County,86948bf2-9f10-490d-a6ea-c3e1fd578eb8,SCV1 Silicon Valley Data Center,37.368088,-121.94251,67.0,703450.0
+04013,AZ,4013,Maricopa County,86dfdc6c-3c1c-4f17-94de-a0c53db850b0,Microsoft Goodyear (PHX14) Building 5,33.41286,-112.36474,54.0,245000.0
+51059,VA,51059,Fairfax County,86f27351-02e0-4220-b320-c30eca368b62,Amazon AWS IAD - 13600 EDS Building 3,38.922665,-77.42618,60.0,260000.0
+41065,OR,41065,Wasco County,87cb01cb-c155-40c1-bc89-63a29aa66c11,The Dalles Data Center Building 1,45.632065,-121.20108,32.39,158605.0
+37119,NC,37119,Mecklenburg County,87f95852-d850-473b-b3c0-89ca13dd0da5,PowerHouse Charlotte Building 1,35.31213,-80.70158,60.0,300000.0
+51059,VA,51059,Fairfax County,88854ca9-8834-44d1-9074-b975066da547,Amazon AWS IAD - 4100 Westfax,38.899643,-77.45352,17.5,95000.0
+51107,VA,51107,Loudoun County,89fb1047-b044-4111-b113-7f85e3d75178,Amazon AWS IAD - 42139 Reeds Farm Building 2,38.943645,-77.549866,60.0,245000.0
+51107,VA,51107,Loudoun County,8ba38abf-b5ed-4a89-888c-64e60111ef4a,Loudoun Data Center Building 1,38.950264,-77.54981,48.0,200000.0
+39049,OH,39049,Franklin County,8bb748c9-8fc6-4229-b206-37cc6ce8ff49,COL4-S Columbus Data Center,40.118446,-82.999374,50.0,256000.0
+27053,MN,27053,Hennepin County,8bc8f5e2-b37b-4f4e-a16b-569ff1c6e063,MIN5 Minneapolis Data Center,44.97141,-93.25458,3.0,8500.0
+04013,AZ,4013,Maricopa County,8bef236f-0dde-43ee-9eba-5e78bd980fc0,Mesa Data Center Building 5,33.34717,-111.62618,139.58,485000.0
+04013,AZ,4013,Maricopa County,8d223c46-9f47-4d8e-b9ea-e506127313db,Arizona Data Center Building 4,33.340084,-111.638916,60.0,255000.0
+51087,VA,51087,Henrico County,8e5103a7-86d9-4795-b7c0-04b84a2144f9,White Oak Technology Park Data Center 1,37.475143,-77.23281,18.0,364860.0
+27053,MN,27053,Hennepin County,8e90fdcb-3626-4479-a25d-4b7af1dd1f10,MIN1 Minneapolis Data Center,44.97141,-93.25458,0.0,9500.0
+51153,VA,51153,Prince William County,8f14b7e9-265d-41f8-9c72-695d300cea3f,VA-6 - Northern Virginia Data Center,38.767662,-77.5392,32.0,230000.0
+48113,TX,48113,Dallas County,90c65543-e243-4f37-9b05-bc328c0a03d3,PowerHouse Irving Building 1,32.888485,-96.940056,66.0,315000.0
+51143,VA,51143,Pittsylvania County,912a5618-5337-451e-827d-53488b803a4e,Balico LLC Data Center 2,36.84591,-79.33594,61.61,396000.0
+49049,UT,49049,Utah County,9163dd61-b2e3-4ed7-a66e-e8938e4ad7cd,Eagle Mountain Data Center ,40.2701,-112.00546,42.12,245000.0
+51087,VA,51087,Henrico County,939ac635-9f22-45b2-85a1-96d66b4465d6,Richmond 1 Data Center DC2,37.488567,-77.24616,35.0,433333.0
+29095,MO,29095,Jackson County,94bb0d96-b498-4327-b4ce-bbd9c1ff13f5,Kansas City Patmos Data Center,39.097214,-94.567314,4.0,5000.0
+51107,VA,51107,Loudoun County,95ae0987-083d-47c4-aeb3-4ec1d37e9a2a,Microsoft - 19525 Compass Creek (IAD1-2),39.075687,-77.56294,18.0,96000.0
+13313,GA,13313,Whitfield County,9643ebc3-a6f9-426f-998f-1abc1c934f66,Dalton 2 - HPC Data Center ,34.713196,-84.95159,65.0,281500.0
+27019,MN,27019,Carver County,9b3f973a-5ae9-4794-b067-8c5d8ba34be2,Minneapolis II - Chaska Data Center,44.80792,-93.63735,4.0,56000.0
+41059,OR,41059,Umatilla County,9cd42f9e-02d2-4f29-b48a-0fb14a481d27,SDC Umatilla Building 2,45.921566,-119.26454,75.0,357270.0
+01089,AL,1089,Madison County,9cf482c0-c64e-4487-afff-877d19594837,"Huntsville, Alabama Data Center 2 ",34.709587,-86.69316,5.0,194250.0
+51177,VA,51177,Spotsylvania County,9d07c797-3ad6-4939-b340-96d113698efe,PowerHouse 95 Building 1,38.215523,-77.47751,100.0,437500.0
+04013,AZ,4013,Maricopa County,9ec7725a-a369-4b54-975f-ee4d624ca536,Mesa Data Center Building 3,33.353706,-111.632355,49.23,286530.0
+01101,AL,1101,Montgomery County,9efb5e76-b321-4bef-9f17-81c45c2f2718,Montgomery Data Center Building 2,32.324245,-86.44487,45.56,357500.0
+37081,NC,37081,Guilford County,9fac5542-6747-4395-a4e8-c131773fec74,High Point Data Center,36.051945,-79.951675,10.0,54000.0
+17031,IL,17031,Cook County,9ffa2f5d-ea18-4060-b4f7-52cc49867bed,E Cermak Rd Chicago Data Center ,41.853245,-87.619675,54.0,698000.0
+40143,OK,40143,Tulsa County,a0b2edca-9851-45f4-bd65-69769b18e925,Tulsa - State Farm Data Center,36.096333,-95.84044,2.02,32000.0
+13121,GA,13121,Fulton County,a0d8d2b6-74bd-4646-a5aa-761896bf1a74,ATL02 Atlanta Data Center,33.731804,-84.423584,9.0,91980.0
+51153,VA,51153,Prince William County,a11eed04-a5f3-4bdd-8f37-075825956809,Amazon AWS IAD - John Marshall 2 Building 4,38.799885,-77.62007,60.0,255000.0
+04013,AZ,4013,Maricopa County,a126985d-a210-43b3-a955-321982f4040a,Phoenix-North Mountain Data Center,33.564445,-112.112,3.0,46000.0
+48029,TX,48029,Bexar County,a1df678d-6e3d-4b86-a268-9ce6dd6716f5,SAT-1  San Antonio,29.415804,-98.79888,84.0,600000.0
+48113,TX,48113,Dallas County,a2b22382-95b6-40d0-907a-4dfd58270c54,PowerHouse Irving Building 3,32.888485,-96.940056,66.0,315000.0
+32029,NV,32029,Storey County,a2fdb4d9-d61c-42bd-a6e7-d88540cc3553,Peru Shelf Technology Park Building 10,39.527897,-119.50214,62.0,193914.0
+48371,TX,48371,Pecos County,a47de121-410a-47c1-99b9-ec0799c65ade,GW Ranch Data Center 5,31.177286,-102.89315,200.0,235730.0
+17037,IL,17037,Dekalb County,a52a267e-cc77-479d-974a-3e0e4db1be0e,DeKalb Data Center Building 1,41.888954,-88.72125,172.0,480000.0
+04013,AZ,4013,Maricopa County,a5306a4c-dfb2-4baf-967b-d67fb2cc9e18,Phoenix Data Center Building 2,33.460674,-112.00025,56.0,143000.0
+06085,CA,6085,Santa Clara County,a5ad936d-4ca3-4cf3-be0e-ca724d5f1841,Prime Santa Clara - 1231 Comstock,37.37496,-121.954865,9.0,92000.0
+48029,TX,48029,Bexar County,a8cc8467-db98-49cc-b674-ed49053e18bf,TX11 San Antonio Data Center ,29.416134,-98.78963,35.67,243000.0
+09001,CT,9001,Fairfield County,a98b332f-1337-4eea-9a52-f526ca5704d1,NYM10 Stamford Data Center,41.08276,-73.51947,4.0,20000.0
+48029,TX,48029,Bexar County,a9945c21-3479-4282-b91c-e0c1dd7ee2a7,Microsoft San Antonio (SAT40) Building 3,29.413246,-98.80632,90.0,229685.0
+40097,OK,40097,Mayes County,aa4f9bd6-08b5-4ca9-a512-4ffdfcf804cf,Mayes OK Data Center Building 2,36.241627,-95.32365,82.04,450000.0
+51177,VA,51177,Spotsylvania County,aa5cc57a-7fe1-409b-b501-e1a0aacb2958,PowerHouse 95 Building 4,38.215523,-77.47751,100.0,437500.0
+08005,CO,8005,Arapahoe County,ab222abd-1c9c-43e1-a793-efbcbcd5cfc4,Denver Data Center Building 1,39.7344,-104.70784,59.0,175000.0
+42101,PA,42101,Philadelphia County,af48ab77-f0ea-4c39-a5f2-d5f913a2ecee,PA1 Philadelphia Data Center,39.962116,-75.164055,10.0,135100.0
+04013,AZ,4013,Maricopa County,af9d8582-bbb7-4ae7-a8ce-1d85b5abfac2,AZS - 1 - Scottsdale Data Center,33.644478,-111.89558,5.0,121000.0
+48085,TX,48085,Collin County,b089feb5-3250-4756-87af-3a44f084e48b,DFW8 - Plano II Data Center,33.087,-96.816,40.0,126000.0
+04013,AZ,4013,Maricopa County,b11101b1-7c35-48eb-acb0-8feb6aeb7a66,PHX9 - Phoenix Data Center,33.273266,-111.88338,36.0,230000.0
+53025,WA,53025,Grant County,b1c9506e-2c8a-4e7d-9045-07b61524369a,SDC Quincy Data Center Building 4,47.24422,-119.81436,15.66,145715.0
+13121,GA,13121,Fulton County,b1d866fa-0d09-4a59-ae7a-e659911784c0,AI Data Center ATL01-2 Atlanta,33.810287,-84.45607,100.0,452280.0
+06001,CA,6001,Alameda County,b219f268-e59c-45bc-bdb8-df6eb3763197,Emeryville Data Center (OAK1),37.84669,-122.292755,2.99,15042.0
+10003,DE,10003,New Castle County,b23fc897-3816-4c7b-8b57-e178f9682edd,New Castle Delaware Data Center,39.68703,-75.57451,8.0,60000.0
+06085,CA,6085,Santa Clara County,b6421424-2c70-4570-8c5b-88726998154f,CA1 Santa Clara Data Center Building 1,37.37243,-121.97362,17.0,75000.0
+37027,NC,37027,Caldwell County,b78f61d7-406e-4451-9b65-6f5787529c7f,Lenoir NC Data Center Building 2,35.89219,-81.547455,115.33,413950.0
+04013,AZ,4013,Maricopa County,b81377ae-f277-4c2c-852e-0f5e6f72a942,Phoenix-Van Buren Data Center,33.45139,-112.07194,32.0,288000.0
+29047,MO,29047,Clay County,b910a12b-c515-4c76-b528-37931eb4d69f,"Kansas City, Data Center Building 1",39.174458,-94.46154,65.41,355000.0
+04019,AZ,4019,Pima County,b9232feb-e759-42b7-8d8b-c871f1c0a42c,Tucson Data center,32.17355,-110.9135,18.0,133000.0
+45015,SC,45015,Berkeley County,ba5e9bc9-ef10-4939-a062-f10c3b5333db,Berkeley County Data Center Building 7,33.061966,-80.044106,42.12,340200.0
+34017,NJ,34017,Hudson County,baa32278-d35d-4d43-96bb-951e439be238,NY2 Secaucus Data Center,40.777817,-74.075905,6.0,131039.0
+37145,NC,37145,Person County,bb3ca2ae-9381-409f-92ce-0ec64e61e673,Microsoft Person County Data Center 3,36.468147,-78.996574,43.16,65000.0
+06085,CA,6085,Santa Clara County,bb71bf87-cd97-4422-93b3-af39f443e5de,SV12x San Jose Data Center,37.23335,-121.781715,28.0,79000.0
+17093,IL,17093,Kendall County,bc4fffa2-a3b9-4d0c-9f23-eee2c34eb380,Project Cardinal Data Center 5,41.713676,-88.45592,144.0,172727.0
+51107,VA,51107,Loudoun County,bc656a87-3b2f-427f-8066-7f587a0d5a46,BUILDING 1A,39.03299,-77.52199,49.42,276543.0
+41065,OR,41065,Wasco County,be58373a-a6a6-49c2-a037-0065b47870d4,The Dalles Data Center Building 3,45.631615,-121.19944,28.77,104255.0
+29047,MO,29047,Clay County,bfc4e141-34a7-4989-b833-8022fa9aff37,Project Mica Building 5,39.321247,-94.5711,42.0,287500.0
+51033,VA,51033,Caroline County,c246c18a-1d0e-412e-a300-7ddcc57cadad,VA1 Data Center Building 5,37.961803,-77.54774,100.0,250000.0
+19153,IA,19153,Polk County,c2e672ef-2e0f-4b42-8634-b2d0a89a2749,Altoona Iowa Data Center Building 2,41.66583,-93.50861,40.42,485000.0
+04013,AZ,4013,Maricopa County,c302ab4a-1666-46bf-913a-047acb2b3148,Arizona Data Center Building 2,33.340084,-111.638916,60.0,255000.0
+48113,TX,48113,Dallas County,c3810378-f342-478c-89ed-eab720a41f5f,Garland Data Center Building 1,32.974545,-96.65019,16.0,180000.0
+51107,VA,51107,Loudoun County,c3b964b1-7bc3-4883-a908-94804d56b9e5,Amazon AWS IAD - Severn Building 1,39.021744,-77.432785,25.0,78000.0
+39049,OH,39049,Franklin County,c3bfdc49-52e2-48c9-ad90-2953696e2976,Amazon AWS CMH - Hayden Building 1,40.061283,-83.13506,30.0,154000.0
+51153,VA,51153,Prince William County,c585042c-e15e-4b5f-b70e-ede151e159fd,Amazon AWS IAD - 11150 Thomasson,38.744053,-77.52909,45.0,202626.0
+51107,VA,51107,Loudoun County,c59d2154-cf3b-4d97-80c7-9b6982076e00,NVA8 Northern Virginia Data Center,39.021114,-77.41336,24.0,154230.0
+55079,WI,55079,Milwaukee County,c5fe22bd-0670-427c-ae03-5674b8e007ef,MIWI1 Wells Building Data Center,43.03904,-87.90704,0.0,5000.0
+40097,OK,40097,Mayes County,c6579b25-c9fa-4614-a350-d6ef50e492eb,Mayes OK Data Center Building 3,36.23772,-95.325035,48.84,295250.0
+39089,OH,39089,Licking County,c682053b-d45a-49af-aceb-ecc2f2aa3ca2,Licking County OH Data Center Building 2,39.967243,-82.49557,52.83,245000.0
+48065,TX,48065,Carson County,c69be86e-dd3d-413d-8459-36d369a5e81b,Hypergrid AI Data Center 21,35.317142,-101.605225,250.0,400000.0
+13089,GA,13089,Dekalb County,c6a2e051-39bb-48a2-bebc-e3b31b58cef3,ATL 15 Data Center,33.62167,-84.32657,86.12,951327.0
+17097,IL,17097,Lake County,c78f1459-8e09-47af-af24-ea0130a7a8a7,T5 @ Chicago IV Building 1,42.315273,-88.04922,60.0,250000.0
+51179,VA,51179,Stafford County,c841dc89-be6b-464e-9591-8c61dac08cf0,Amazon AWS - Potomac Building 2,38.41111,-77.40583,22.7,255000.0
+35061,NM,35061,Valencia County,cb1dd946-a612-4658-8b7c-d2c690a250e0,Los Lunas Data Center Building 6,34.82632,-106.77807,9.75,455000.0
+48201,TX,48201,Harris County,cd6f3ade-30c4-4dfe-ab80-6e156e2d1bfe,Houston Data Center,29.803062,-95.755684,26.0,96129.0
+13097,GA,13097,Douglas County,cd7ea093-f459-48c4-891c-26f0f52780ed,Douglas County Data Center Building 1,33.750256,-84.584854,140.6,485000.0
+39089,OH,39089,Licking County,cdf85bb1-9175-4c31-b0f6-2375c071f5dc,Amazon AWS  - Beech Building 3,40.094166,-82.73194,60.0,215500.0
+35061,NM,35061,Valencia County,cf778251-230f-4b66-bbee-07a2f06dea08,Los Lunas Data Center Building 5,34.83034,-106.77554,40.0,455000.0
+16001,ID,16001,Ada County,d3c419d4-d84c-4f17-a11c-e23e16cf3d29,Kuna Data Center Building 2,43.464,-116.268,148.49,480000.0
+48467,TX,48467,Van Zandt County,d40ce920-2468-11f0-ad1d-d192baecfac4,Van Data Center,32.492905,-95.81109,140.0,235730.0
+39043,OH,39043,Erie County,d60c1367-3801-4cf5-b4ba-992714428f47,NEO-01 Perkins Township Data Center,41.43104,-82.71716,96.0,200000.0
+51143,VA,51143,Pittsylvania County,d72b1548-ac66-4808-b157-b448b5d8d7b4,Balico LLC Data Center 9,36.84591,-79.33594,61.61,396000.0
+42029,PA,42029,Chester County,d74a7344-e5e7-45af-a650-2e5360706d0d,Chester County Data Center Building 3,40.03926,-75.59227,72.0,250000.0
+27137,MN,27137,St. Louis County,d7a9e1f9-e672-4a82-8ce2-38739305b50f,Duluth II Data Center,46.82748,-92.130714,1.0,26000.0
+01073,AL,1073,Jefferson County,d89c20a4-25ad-49ca-9128-ab38199b579c,Birmingham BHM1 Data Center,33.500683,-86.82082,5.0,31000.0
+51177,VA,51177,Spotsylvania County,d8cd994b-a3b9-43c9-b277-036faff0ca2d,Spotsy Technology Data Center 8,38.1593,-77.51474,61.95,375000.0
+51107,VA,51107,Loudoun County,d9940ae4-3cf4-4cef-9cc6-dc92e903855f,VA4 Ashburn Data Center,39.01996,-77.47256,32.0,140000.0
+51107,VA,51107,Loudoun County,da9cd6d8-6ae6-4c99-8e93-fc5c41784bbe,Luck Stone Data Center 2,39.076225,-77.52443,49.13,260475.0
+12057,FL,12057,Hillsborough County,db5541db-8139-4e8f-8564-0e592cf4ee49,TPA1 Tampa Data Center ,27.945324,-82.3512,12.0,100000.0
+39023,OH,39023,Clark County,dc213783-9242-4152-a4bf-46764dfc5687,CMH01 Columbus OH Data Center Building 2,39.91282,-83.72392,100.0,320000.0
+41059,OR,41059,Umatilla County,dc5d4b7d-b234-4351-b985-25054facffb7,Amazon AWS PDX - 81716 Lind Building 2,45.902836,-119.320625,50.0,220000.0
+48453,TX,48453,Travis County,dc7eb30c-b04b-4ad6-aa7d-1ed1e6d8c549,Austin One Data Center,30.34282,-97.69657,7.0,62300.0
+17093,IL,17093,Kendall County,dda3ead4-cfa1-4872-b689-1ea846d4bde0,Project Cardinal Data Center 13,41.713676,-88.45592,73.0,313333.0
+17031,IL,17031,Cook County,ddba782b-fe4d-4798-b37a-63b6f27c5135,ORD3  Chicago,42.03501,-87.9537,84.0,566700.0
+48491,TX,48491,Williamson County,df45ffc0-11f9-4391-bf18-bfde132c2fa2,Power Campus Austin Data Center Building 2,30.540564,-97.52029,36.0,235730.0
+51117,VA,51117,Mecklenburg County,df5853bc-a5d1-4c8c-860a-6a77e76e064e,Microsoft Data Center Boydton Building 5,36.698704,-78.35747,43.27,241740.0
+51107,VA,51107,Loudoun County,e079ecc9-d297-40ce-8982-44a46ee1b184,Northern Virginia IAD12 Data Center,39.002117,-77.483284,16.0,180000.0
+39159,OH,39159,Union County,e0996f61-ef80-43e2-a3ae-330e1da689ae,Amazon AWS - Houchard Building 3,40.101833,-83.19948,22.5,150500.0
+51085,VA,51085,Hanover County,e1e00611-0f53-4485-88cc-fa6eea1f1e47,HTP Building 11,37.79527,-77.45357,150.0,260475.0
+48029,TX,48029,Bexar County,e31eaab0-bb14-4fff-8dc9-07bf539af449,SAT2 San Antonio Data Center Building 2,29.470829,-98.670616,12.0,97000.0
+29510,MO,29510,St. Louis City,e4ed0db7-42b8-45ca-9948-de08a93b0e4a,210 North Tucker St. Louis Data Center,38.62926,-90.19718,20.0,442837.0
+35061,NM,35061,Valencia County,ea91d90c-f5ce-4c56-afca-9cb64b69ba43,Los Lunas Data Center Building 2,34.83048,-106.78295,40.0,455000.0
+51153,VA,51153,Prince William County,ecdeba1b-9e90-42a4-85c1-d34aff607d26,Amazon AWS IAD - 11200 Thomasson,38.743847,-77.53042,35.0,149404.0
+39159,OH,39159,Union County,ed025433-8cd3-4791-b193-47f40a548127,Amazon AWS - Houchard Building 5,40.099937,-83.19935,30.0,260000.0
+51085,VA,51085,Hanover County,eedb91c7-562a-40f4-b3c4-b869f86b6aec,HTP Building 4,37.79527,-77.45357,150.0,260475.0
+18003,IN,18003,Allen County,eedf5c2d-a854-404f-addc-f1b59ffe1c34,Project Zodiac Fort Wayne Data Center Building 1,41.037075,-85.05331,100.0,285000.0
+06085,CA,6085,Santa Clara County,f5f72e2b-01d4-4297-bce8-8f9aad8c7971,Prime Santa Clara - 2215 Martin,37.36704,-121.96281,9.0,79500.0
+51087,VA,51087,Henrico County,f99687a3-5a65-41c1-a5c0-2df8438185fa,Richmond 1 Data Center DC3,37.487724,-77.244774,35.0,433333.0
+48201,TX,48201,Harris County,f9993610-f08f-42bd-a744-2246b2cde3dd,HOU5 -Houston Galleria Data Center,29.728128,-95.44511,5.0,64400.0
+51107,VA,51107,Loudoun County,faf4cf85-ce15-4db8-b191-39d2e56a1310,Northern Virginia ACC6 Data Center,39.021114,-77.46367,54.0,222300.0
+48113,TX,48113,Dallas County,ffb15197-7dbf-439f-894a-ac2755233908,TX1 Dallas Data Center,32.98131,-96.65639,16.0,230000.0
+48139,TX,48139,Ellis County,ffe8422d-2d52-4416-8fa7-6184cb57afb9,Red Oak III  Dallas/Fort Worth,32.541523,-96.802216,47.87,400000.0
