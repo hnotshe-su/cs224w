@@ -48,7 +48,6 @@ NORMALIZED_DIR = BASE_DIR / "normalized_features"
 NORMALIZED_DIR.mkdir(parents=True, exist_ok=True)
 
 INPUT_CSV = UNNORMALIZED_DIR / "county_features_unnormalized.csv"
-DATACENTER_CSV = UNNORMALIZED_DIR / "datacenter_features_unnormalized.csv"
 OUTPUT_CSV = NORMALIZED_DIR / "county_features_normalized.csv"
 METADATA_JSON = NORMALIZED_DIR /"normalization_jsons"/ "county_features_normalization_metadata.json"
 
@@ -62,7 +61,6 @@ COLUMN_MAPPING = {
 
 # ID columns
 ID_COLUMNS = ["GEOID", "county_name", "state_abbr"]
-TARGET_COLUMN = "label"
 
 # Features that need log1p transformation before StandardScaler
 LOG_TRANSFORM_COLS = [
@@ -108,36 +106,6 @@ print(f"Columns: {list(df.columns)}")
 # ---------------------------------------------------------------------
 # Add missing columns from other sources
 # ---------------------------------------------------------------------
-
-# Load datacenter data to create label
-if DATACENTER_CSV.exists():
-    print(f"\nLoading datacenter data from: {DATACENTER_CSV}")
-    datacenters = pd.read_csv(DATACENTER_CSV, dtype={"GEOID": str})
-    datacenters["GEOID"] = datacenters["GEOID"].astype(str).str.zfill(5)
-    
-    # Create label: 1 if county has datacenter, 0 otherwise
-    counties_with_datacenters = set(datacenters["GEOID"].unique())
-    df["label"] = df["GEOID"].isin(counties_with_datacenters).astype(int)
-    print(f"Created label: {df['label'].sum()} counties have datacenters ({df['label'].mean()*100:.2f}%)")
-else:
-    print(f"Warning: {DATACENTER_CSV} not found. Setting label to 0 for all counties.")
-    df["label"] = 0
-
-# Try to get county_name and state_abbr from datacenter data
-if DATACENTER_CSV.exists():
-    # Get unique county info from datacenter data
-    county_info = datacenters[["GEOID", "county_name", "state_abbr"]].drop_duplicates("GEOID")
-    df = df.merge(county_info, on="GEOID", how="left")
-    
-    # Fill missing county_name/state_abbr if needed (from other sources or leave as NaN)
-    if "county_name" not in df.columns or df["county_name"].isna().any():
-        print("Warning: Some counties missing county_name")
-    if "state_abbr" not in df.columns or df["state_abbr"].isna().any():
-        print("Warning: Some counties missing state_abbr")
-else:
-    # Create placeholder columns
-    df["county_name"] = None
-    df["state_abbr"] = None
 
 # Check for poverty_rate - may need to be added from county_master if available
 if "poverty_rate" not in df.columns:
@@ -185,13 +153,6 @@ for col in ID_COLUMNS:
             "source": [col],
             "transform": "left as-is; used for edge construction and joins; not a numeric feature",
         }
-
-# Document target column
-normalization_info[TARGET_COLUMN] = {
-    "role": "target",
-    "source": [TARGET_COLUMN],
-    "transform": "left as-is; binary 0/1 indicating presence of datacenter; used for evaluation only in hetero setting (link prediction is primary task)",
-}
 
 # ---------------------------------------------------------------------
 # 1. Geographic encoding: sin/cos of latitude & longitude
@@ -385,7 +346,6 @@ metadata = {
     "node_type": "county",
     "id_columns": [c for c in ID_COLUMNS if c in df.columns],
     "edge_key_column": "GEOID",
-    "target_column": TARGET_COLUMN,
     "feature_columns": feature_columns,
     "normalization": normalization_info,
     "scaler": {
@@ -432,17 +392,13 @@ print(f"\n✅ Saved normalization metadata to: {METADATA_JSON}")
 # ---------------------------------------------------------------------
 # 8. Save normalized CSV
 # ---------------------------------------------------------------------
-# Select columns to save: ID + target + features
+# Select columns to save: ID + features
 columns_to_save = []
 
 # Add ID columns
 for col in ID_COLUMNS:
     if col in df.columns:
         columns_to_save.append(col)
-
-# Add target
-if TARGET_COLUMN in df.columns:
-    columns_to_save.append(TARGET_COLUMN)
 
 # Add features
 columns_to_save.extend(feature_columns)
@@ -454,7 +410,7 @@ df_output = df[columns_to_save].copy()
 df_output.to_csv(OUTPUT_CSV, index=False)
 
 print(f"✅ Saved normalized data to: {OUTPUT_CSV}")
-print(f"   Saved {len(columns_to_save)} columns ({len(ID_COLUMNS)} ID + 1 target + {len(feature_columns)} features)")
+print(f"   Saved {len(columns_to_save)} columns ({len([c for c in ID_COLUMNS if c in df.columns])} ID + {len(feature_columns)} features)")
 print(f"   Total records: {len(df_output)}")
 
 print("\nFeature columns:")

@@ -6,7 +6,6 @@
     "state_abbr"
   ],
   "edge_key_column": "GEOID",
-  "target_column": "label",
   "feature_columns": [
     "sin_lat",
     "cos_lat",
@@ -52,13 +51,6 @@
         "state_abbr"
       ],
       "transform": "left as-is; used for edge construction and joins; not a numeric feature"
-    },
-    "label": {
-      "role": "target",
-      "source": [
-        "label"
-      ],
-      "transform": "left as-is; binary 0/1 indicating presence of datacenter; used for evaluation only in hetero setting (link prediction is primary task)"
     },
     "sin_lat": {
       "role": "feature",

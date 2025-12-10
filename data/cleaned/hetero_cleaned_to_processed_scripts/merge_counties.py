@@ -133,8 +133,12 @@ print(f"{'='*60}")
 # Create the final dataset with requested feature names
 county_features_final = pd.DataFrame()
 
-# Geography & Climate
+# ID columns
 county_features_final["GEOID"] = county_features["GEOID"]
+county_features_final["county_name"] = county_features["county_name"]
+county_features_final["state_abbr"] = county_features["state_abbr"]
+
+# Geography & Climate
 county_features_final["land_area_km2"] = county_features["land_area_km2"]
 county_features_final["latitude_deg"] = county_features["latitude_deg"]
 county_features_final["longitude_deg"] = county_features["longitude_deg"]

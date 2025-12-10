@@ -1,0 +1,86 @@
+{
+  "county": {
+    "feature_columns": [
+      "sin_lat",
+      "cos_lat",
+      "sin_lon",
+      "cos_lon",
+      "avg_temp_noaa",
+      "altitude_m",
+      "unemployment_rate_2020",
+      "housing_costs",
+      "poverty_rate",
+      "electricity_cost_cents_per_kwh",
+      "fiber_1000_100_cov",
+      "fiber_100_20_cov",
+      "avg_latency_ms",
+      "risk_score",
+      "eal_score",
+      "resl_score",
+      "land_area_km2_log",
+      "population_2019_log",
+      "population_density_per_km2_log",
+      "avg_income_log",
+      "avg_download_mbps_log",
+      "avg_upload_mbps_log"
+    ],
+    "shape": [
+      3142,
+      22
+    ],
+    "dtype": "float32",
+    "missing_values": {
+      "has_nan": false,
+      "nan_count": 0,
+      "has_inf": false,
+      "inf_count": 0
+    }
+  },
+  "datacenter": {
+    "feature_columns": [
+      "sin_lat",
+      "cos_lat",
+      "sin_lon",
+      "cos_lon",
+      "SELECTED_POWER_CAPACITY_MW_log",
+      "TOT_DATACENTER_SPACE_SQFT_log"
+    ],
+    "shape": [
+      299,
+      6
+    ],
+    "dtype": "float32",
+    "missing_values": {
+      "has_nan": false,
+      "nan_count": 0,
+      "has_inf": false,
+      "inf_count": 0
+    }
+  },
+  "powerplant": {
+    "feature_columns": [
+      "sin_lat",
+      "cos_lat",
+      "sin_lon",
+      "cos_lon",
+      "plant_capacity_factor",
+      "plant_total_renewables_generation_percent",
+      "plant_nuclear_generation_percent",
+      "plant_nameplate_capacity_mw_log",
+      "plant_annual_net_generation_mwh_log",
+      "number_of_generators_log",
+      "combined_heat_and_power_chp_plant_adjustment_flag"
+    ],
+    "shape": [
+      5033,
+      11
+    ],
+    "dtype": "float32",
+    "missing_values": {
+      "has_nan": false,
+      "nan_count": 0,
+      "has_inf": false,
+      "inf_count": 0
+    }
+  }
+}
