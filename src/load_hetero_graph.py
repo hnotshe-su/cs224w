@@ -10,6 +10,7 @@ constructs a HeteroData object, and applies ToUndirected transform.
 import json
 import numpy as np
 import torch
+import warnings
 from pathlib import Path
 from torch_geometric.data import HeteroData
 from torch_geometric.transforms import ToUndirected
@@ -30,6 +31,13 @@ COUNTY_FEATURES_NPY = FEATURES_DIR / "county_features.npy"
 DATACENTER_FEATURES_NPY = FEATURES_DIR / "datacenter_features.npy"
 POWERPLANT_FEATURES_NPY = FEATURES_DIR / "powerplant_features.npy"
 HETERO_GRAPH_PT = MODEL_DIR / "hetero_graph.pt"
+
+# Split indices from homogeneous graph (shared across both graph types)
+HOMOGENEOUS_MODEL_DIR = BASE_DIR / "data" / "model" / "homogeneous"
+SPLIT_INDICES_PT = HOMOGENEOUS_MODEL_DIR / "split_indices.pt"
+
+# Heterograph splits
+HETERO_SPLITS_PT = MODEL_DIR / "hetero_splits.pt"
 
 # ---------------------------------------------------------------------
 # Load function for use in other scripts
@@ -100,6 +108,575 @@ def load_hetero_graph(
         print(f"Cached graph to: {cache_path}")
     
     return data
+
+
+# ---------------------------------------------------------------------
+# Edge splitting function for heterograph
+# ---------------------------------------------------------------------
+def split_edges_by_county_idx(
+    data: HeteroData,
+    split_indices_path: str | Path = None,
+    edge_type: tuple = ('datacenter', 'located_in', 'county'),
+    rev_edge_type: tuple = ('county', 'rev_located_in', 'datacenter'),
+    neg_sampling_ratio: float = 1.0,
+):
+    """
+    Split edges based on pre-defined county index splits for link prediction.
+    
+    .. deprecated:: 
+        This function uses an inductive split that causes test counties to never
+        appear as datacenter destinations during training. Use `split_edges_transductive()`
+        for transductive link prediction instead.
+    
+    This function is designed for link prediction on Datacenter--located_in-->county edges.
+    Edge assignment is based SOLELY on the county endpoint's membership in train/val/test splits.
+    For each existing (datacenter, county) edge:
+        - If county in train_counties → train edge
+        - If county in val_counties → val edge
+        - If county in test_counties → test edge
+    
+    Message Passing Graph (for RGCN encoder):
+        - Includes ALL nodes: counties, datacenters, powerplants
+        - Includes ALL relations EXCEPT the target relation:
+            * powerplant--located_in-->county: FULLY INTACT (all edges preserved)
+            * county--borders-->county: FULLY INTACT (all edges preserved)
+        - For target relation (datacenter--located_in-->county):
+            * ONLY train edges are included in edge_index for message passing
+            * Val and test edges are EXCLUDED from message passing to prevent leakage
+        - This matches the transductive node classification setting: test nodes/context
+          remain in the graph, but test edges of the target relation are hidden.
+    
+    Supervision Edges:
+        - train_data: supervise on train edges (positives + negatives)
+        - val_data: supervise on val edges (positives + negatives) - these edges are NOT
+          in the message passing graph
+        - test_data: supervise on test edges (positives + negatives) - these edges are NOT
+          in the message passing graph
+    
+    Args:
+        data: HeteroData object with the graph
+        split_indices_path: Path to split_indices.pt (defaults to homogeneous split_indices.pt)
+        edge_type: Edge type to split for link prediction. Default is ('datacenter', 'located_in', 'county')
+        rev_edge_type: Reverse edge type (if exists in data after ToUndirected transform)
+        neg_sampling_ratio: Number of negative samples per positive edge
+    
+    Returns:
+        train_data, val_data, test_data: Three HeteroData objects where:
+            - train_data: message pass on train edges, supervise on train edges
+            - val_data: message pass on train edges, supervise on val edges (unseen counties)
+            - test_data: message pass on train edges, supervise on test edges (unseen counties)
+            
+        Each split data has:
+            - edge_index: message passing edges (train edges only for val/test)
+            - edge_label_index: supervision edges (positives + negatives)
+            - edge_label: labels (1 for positive, 0 for negative)
+            - All other edge types preserved unchanged from original data
+    """
+    warnings.warn(
+        "split_edges_by_county_idx is deprecated. Use split_edges_transductive() "
+        "for transductive link prediction.",
+        DeprecationWarning,
+        stacklevel=2
+    )
+    # Use default path if not provided
+    if split_indices_path is None:
+        split_indices_path = SPLIT_INDICES_PT
+    
+    # Convert to Path if string
+    if isinstance(split_indices_path, str):
+        split_indices_path = Path(split_indices_path)
+    
+    # Validate split_indices_path exists
+    if not split_indices_path.exists():
+        raise FileNotFoundError(f"Split indices file not found: {split_indices_path}")
+    
+    # Validate edge types exist in data
+    if edge_type not in data.edge_types:
+        raise ValueError(f"Edge type {edge_type} not found in data. Available types: {data.edge_types}")
+    
+    print(f"Link prediction target: {edge_type}")
+    print(f"  Total edges: {data[edge_type].edge_index.shape[1]}")
+    
+    # Load county splits (indices)
+    splits = torch.load(split_indices_path, weights_only=False)
+    train_county_idx = set(splits['train_idx'].tolist())
+    val_county_idx = set(splits['val_idx'].tolist())
+    test_county_idx = set(splits['test_idx'].tolist())
+    
+    print(f"County splits: train={len(train_county_idx)}, val={len(val_county_idx)}, test={len(test_county_idx)}")
+    
+    # Get DC -> county edges
+    edge_index = data[edge_type].edge_index
+    dc_indices = edge_index[0]
+    county_indices = edge_index[1]
+    
+    # Split edges based SOLELY on county endpoint membership
+    # Each edge (dc_id, county_id) is assigned to exactly one split based on county_id:
+    #   - If county_id in train_counties → train edge
+    #   - If county_id in val_counties → val edge
+    #   - If county_id in test_counties → test edge
+    # This vectorized approach creates boolean masks for each split
+    train_mask = torch.tensor([idx.item() in train_county_idx for idx in county_indices])
+    val_mask = torch.tensor([idx.item() in val_county_idx for idx in county_indices])
+    test_mask = torch.tensor([idx.item() in test_county_idx for idx in county_indices])
+    
+    print(f"Edge splits: train={train_mask.sum().item()}, val={val_mask.sum().item()}, test={test_mask.sum().item()}")
+    print(f"  (Edges are split based on target county membership)")
+    
+    # Extract edges per split
+    train_edges = edge_index[:, train_mask]
+    val_edges = edge_index[:, val_mask]
+    test_edges = edge_index[:, test_mask]
+    
+    # Build a set of all existing (dc, county) pairs to avoid sampling them as negatives
+    all_edges_set = set()
+    for i in range(edge_index.shape[1]):
+        dc_idx = edge_index[0, i].item()
+        co_idx = edge_index[1, i].item()
+        all_edges_set.add((dc_idx, co_idx))
+    
+    # Get all county indices in the graph (for fallback when split counties are all connected)
+    all_county_indices = set(range(data['county'].x.shape[0]))
+    
+    # Negative sampling function
+    def sample_negatives(pos_edges, valid_county_idx, ratio, existing_edges_set):
+        num_pos = pos_edges.shape[1]
+        if num_pos == 0:
+            # Return empty tensor if no positive edges
+            return torch.empty((2, 0), dtype=torch.long)
+        
+        num_neg = int(num_pos * ratio)
+        if num_neg == 0:
+            return torch.empty((2, 0), dtype=torch.long)
+        
+        # Reuse datacenter indices from positive edges
+        neg_dc = pos_edges[0].repeat((int(ratio) + 1))[:num_neg]
+        
+        # Sample random counties from the valid split, ensuring we don't sample existing edges
+        valid_counties = torch.tensor(list(valid_county_idx))
+        if len(valid_counties) == 0:
+            raise ValueError("No valid counties available for negative sampling")
+        
+        neg_edges_list = []
+        skipped_count = 0
+        for dc_idx in neg_dc:
+            dc_idx_val = dc_idx.item()
+            # Get counties this datacenter is already connected to
+            dc_connected_counties = {co for (dc, co) in existing_edges_set if dc == dc_idx_val}
+            
+            # Get valid counties for negative sampling (in split and not already connected)
+            candidate_counties = [co.item() for co in valid_counties 
+                                 if co.item() not in dc_connected_counties]
+            
+            if len(candidate_counties) == 0:
+                # If datacenter is connected to all counties in the split, 
+                # sample from counties outside the split (but still not connected)
+                all_candidate_counties = [co for co in all_county_indices 
+                                         if co not in dc_connected_counties]
+                if len(all_candidate_counties) == 0:
+                    # This datacenter is connected to ALL counties - skip it
+                    skipped_count += 1
+                    continue
+                candidate_counties = all_candidate_counties
+            
+            # Sample a random county from candidates
+            sampled_county = candidate_counties[torch.randint(len(candidate_counties), (1,)).item()]
+            neg_edges_list.append((dc_idx_val, sampled_county))
+        
+        if skipped_count > 0:
+            print(f"  Warning: Skipped {skipped_count} negative samples (datacenters connected to all counties)")
+        
+        # Convert to tensor
+        if len(neg_edges_list) == 0:
+            return torch.empty((2, 0), dtype=torch.long)
+        
+        neg_dc_tensor = torch.tensor([dc for dc, _ in neg_edges_list], dtype=torch.long)
+        neg_co_tensor = torch.tensor([co for _, co in neg_edges_list], dtype=torch.long)
+        
+        return torch.stack([neg_dc_tensor, neg_co_tensor])
+    
+    train_neg = sample_negatives(train_edges, train_county_idx, neg_sampling_ratio, all_edges_set)
+    val_neg = sample_negatives(val_edges, val_county_idx, neg_sampling_ratio, all_edges_set)
+    test_neg = sample_negatives(test_edges, test_county_idx, neg_sampling_ratio, all_edges_set)
+    
+    # Validate that negative samples don't overlap with positive edges
+    def validate_negatives(neg_edges, pos_edges, split_name):
+        if neg_edges.shape[1] == 0:
+            return
+        neg_set = set()
+        for i in range(neg_edges.shape[1]):
+            neg_set.add((neg_edges[0, i].item(), neg_edges[1, i].item()))
+        
+        pos_set = set()
+        for i in range(pos_edges.shape[1]):
+            pos_set.add((pos_edges[0, i].item(), pos_edges[1, i].item()))
+        
+        overlap = neg_set & pos_set
+        if overlap:
+            raise ValueError(f"Negative samples in {split_name} overlap with positive edges: {len(overlap)} edges")
+        # Also check against all edges
+        overlap_all = neg_set & all_edges_set
+        if overlap_all:
+            raise ValueError(f"Negative samples in {split_name} overlap with existing edges: {len(overlap_all)} edges")
+    
+    validate_negatives(train_neg, train_edges, "train")
+    validate_negatives(val_neg, val_edges, "val")
+    validate_negatives(test_neg, test_edges, "test")
+    
+    print(f"Negative samples validated: train={train_neg.shape[1]}, val={val_neg.shape[1]}, test={test_neg.shape[1]}")
+    
+    # Build split data objects
+    def create_split_data(msg_edges, pos_sup_edges, neg_sup_edges):
+        # Clone the full graph - this preserves ALL nodes and ALL other edge types unchanged:
+        #   - powerplant--located_in-->county: FULLY INTACT (all edges preserved)
+        #   - county--borders-->county: FULLY INTACT (all edges preserved)
+        #   - All node features: preserved
+        # These other relations can safely connect to test counties - they're just context
+        # for the RGCN encoder, similar to how test nodes remain in the graph for transductive
+        # node classification.
+        split_data = data.clone()
+        
+        # Message passing edges: Only modify the target relation
+        # For datacenter--located_in-->county, only train edges are included in message passing
+        # Val/test edges are excluded to prevent leakage during evaluation
+        split_data[edge_type].edge_index = msg_edges
+        
+        # Add reverse edges if reverse edge type exists (e.g., from ToUndirected transform)
+        if rev_edge_type in data.edge_types:
+            split_data[rev_edge_type].edge_index = msg_edges.flip(0)
+        
+        # Supervision edges: These are the edges we predict (positives + negatives)
+        # Note: For val/test splits, these edges are NOT in the message passing graph above
+        edge_label_index = torch.cat([pos_sup_edges, neg_sup_edges], dim=1)
+        edge_label = torch.cat([
+            torch.ones(pos_sup_edges.shape[1]),
+            torch.zeros(neg_sup_edges.shape[1])
+        ])
+        
+        split_data[edge_type].edge_label_index = edge_label_index
+        split_data[edge_type].edge_label = edge_label
+        
+        return split_data
+    
+    # Create split data objects for link prediction:
+    # - Train: message pass on train edges, supervise on train edges
+    # - Val: message pass on train edges, supervise on val edges (unseen counties)
+    # - Test: message pass on train edges, supervise on test edges (unseen counties)
+    print(f"\nCreating split data objects for link prediction...")
+    train_data = create_split_data(train_edges, train_edges, train_neg)
+    val_data = create_split_data(train_edges, val_edges, val_neg)
+    test_data = create_split_data(train_edges, test_edges, test_neg)
+    
+    # Verify that other relations are preserved in message passing graph
+    print(f"\nMessage passing graph structure:")
+    print(f"  Target relation {edge_type}: {train_data[edge_type].edge_index.shape[1]} edges (train only)")
+    for other_edge_type in data.edge_types:
+        if other_edge_type != edge_type and other_edge_type != rev_edge_type:
+            original_count = data[other_edge_type].edge_index.shape[1]
+            split_count = train_data[other_edge_type].edge_index.shape[1]
+            status = "✓" if original_count == split_count else "✗"
+            print(f"  {other_edge_type}: {split_count} edges {status} (preserved from original {original_count})")
+    
+    print(f"\nSupervision edges per split:")
+    print(f"  Train: {train_data[edge_type].edge_label_index.shape[1]} supervision edges "
+          f"({train_data[edge_type].edge_label.sum().int().item()} pos, "
+          f"{(~train_data[edge_type].edge_label.bool()).sum().int().item()} neg)")
+    print(f"  Val: {val_data[edge_type].edge_label_index.shape[1]} supervision edges "
+          f"({val_data[edge_type].edge_label.sum().int().item()} pos, "
+          f"{(~val_data[edge_type].edge_label.bool()).sum().int().item()} neg)")
+    print(f"  Test: {test_data[edge_type].edge_label_index.shape[1]} supervision edges "
+          f"({test_data[edge_type].edge_label.sum().int().item()} pos, "
+          f"{(~test_data[edge_type].edge_label.bool()).sum().int().item()} neg)")
+    
+    return train_data, val_data, test_data
+
+
+def split_edges_transductive(
+    data: HeteroData,
+    edge_type: tuple = ('datacenter', 'located_in', 'county'),
+    rev_edge_type: tuple = ('county', 'rev_located_in', 'datacenter'),
+    neg_sampling_ratio: float = 1.0,
+    train_ratio: float = 0.7,
+    val_ratio: float = 0.1,
+    test_ratio: float = 0.2,
+    seed: int = 42,
+):
+    """
+    Split edges randomly for transductive link prediction.
+    
+    This function randomly splits the target relation edges into train/val/test
+    while keeping ALL nodes visible in all splits. This is the correct approach
+    for transductive link prediction where we want to predict missing edges
+    between nodes that are already in the graph.
+    
+    Message Passing Graph (for RGCN encoder):
+        - Includes ALL nodes: counties, datacenters, powerplants
+        - Includes ALL relations EXCEPT the target relation:
+            * powerplant--located_in-->county: FULLY INTACT (all edges preserved)
+            * county--borders-->county: FULLY INTACT (all edges preserved)
+        - For target relation (datacenter--located_in-->county):
+            * ONLY train edges are included in edge_index for message passing
+            * Val and test edges are EXCLUDED from message passing to prevent leakage
+    
+    Supervision Edges:
+        - train_data: supervise on train edges (positives + negatives)
+        - val_data: supervise on val edges (positives + negatives) - these edges are NOT
+          in the message passing graph
+        - test_data: supervise on test edges (positives + negatives) - these edges are NOT
+          in the message passing graph
+    
+    Negative Sampling:
+        - For each positive edge, sample `neg_ratio` negative edges where:
+          - The datacenter is the same as the positive edge
+          - The county is randomly sampled from ALL counties (not split-specific)
+          - The (dc, county) pair doesn't exist in the original graph
+    
+    Args:
+        data: HeteroData object with the graph
+        edge_type: Edge type to split for link prediction. Default is ('datacenter', 'located_in', 'county')
+        rev_edge_type: Reverse edge type (if exists in data after ToUndirected transform)
+        neg_sampling_ratio: Number of negative samples per positive edge
+        train_ratio: Proportion of edges for training (default: 0.7)
+        val_ratio: Proportion of edges for validation (default: 0.1)
+        test_ratio: Proportion of edges for testing (default: 0.2)
+        seed: Random seed for reproducibility (default: 42)
+    
+    Returns:
+        train_data, val_data, test_data: Three HeteroData objects where:
+            - train_data: message pass on train edges, supervise on train edges
+            - val_data: message pass on train edges, supervise on val edges
+            - test_data: message pass on train edges, supervise on test edges
+            
+        Each split data has:
+            - edge_index: message passing edges (train edges only for val/test)
+            - edge_label_index: supervision edges (positives + negatives)
+            - edge_label: labels (1 for positive, 0 for negative)
+            - All other edge types preserved unchanged from original data
+    """
+    # Validate ratios sum to 1.0
+    if abs(train_ratio + val_ratio + test_ratio - 1.0) > 1e-6:
+        raise ValueError(f"Ratios must sum to 1.0, got {train_ratio + val_ratio + test_ratio}")
+    
+    # Validate edge types exist in data
+    if edge_type not in data.edge_types:
+        raise ValueError(f"Edge type {edge_type} not found in data. Available types: {data.edge_types}")
+    
+    print(f"Link prediction target: {edge_type}")
+    print(f"  Total edges: {data[edge_type].edge_index.shape[1]}")
+    
+    # Get DC -> county edges
+    edge_index = data[edge_type].edge_index
+    num_edges = edge_index.shape[1]
+    
+    # Set random seed for reproducibility
+    torch.manual_seed(seed)
+    np.random.seed(seed)
+    
+    # Randomly shuffle edge indices
+    perm = torch.randperm(num_edges)
+    shuffled_edges = edge_index[:, perm]
+    
+    # Split edges into train/val/test
+    num_train = int(num_edges * train_ratio)
+    num_val = int(num_edges * val_ratio)
+    num_test = num_edges - num_train - num_val  # Remaining edges go to test
+    
+    train_edges = shuffled_edges[:, :num_train]
+    val_edges = shuffled_edges[:, num_train:num_train + num_val]
+    test_edges = shuffled_edges[:, num_train + num_val:]
+    
+    print(f"Edge splits: train={num_train}, val={num_val}, test={num_test}")
+    print(f"  (Edges are randomly split for transductive link prediction)")
+    
+    # Build a set of all existing (dc, county) pairs to avoid sampling them as negatives
+    all_edges_set = set()
+    for i in range(edge_index.shape[1]):
+        dc_idx = edge_index[0, i].item()
+        co_idx = edge_index[1, i].item()
+        all_edges_set.add((dc_idx, co_idx))
+    
+    # Get all county indices in the graph (for negative sampling from ALL counties)
+    all_county_indices = set(range(data['county'].x.shape[0]))
+    num_counties = len(all_county_indices)
+    
+    # Negative sampling function
+    def sample_negatives(pos_edges, ratio, existing_edges_set, all_county_set):
+        num_pos = pos_edges.shape[1]
+        if num_pos == 0:
+            return torch.empty((2, 0), dtype=torch.long)
+        
+        num_neg = int(num_pos * ratio)
+        if num_neg == 0:
+            return torch.empty((2, 0), dtype=torch.long)
+        
+        # Reuse datacenter indices from positive edges
+        neg_dc = pos_edges[0].repeat((int(ratio) + 1))[:num_neg]
+        
+        neg_edges_list = []
+        skipped_count = 0
+        for dc_idx in neg_dc:
+            dc_idx_val = dc_idx.item()
+            # Get counties this datacenter is already connected to
+            dc_connected_counties = {co for (dc, co) in existing_edges_set if dc == dc_idx_val}
+            
+            # Get valid counties for negative sampling (all counties not already connected)
+            candidate_counties = [co for co in all_county_set if co not in dc_connected_counties]
+            
+            if len(candidate_counties) == 0:
+                # This datacenter is connected to ALL counties - skip it
+                skipped_count += 1
+                continue
+            
+            # Sample a random county from candidates
+            sampled_county = candidate_counties[torch.randint(len(candidate_counties), (1,)).item()]
+            neg_edges_list.append((dc_idx_val, sampled_county))
+        
+        if skipped_count > 0:
+            print(f"  Warning: Skipped {skipped_count} negative samples (datacenters connected to all counties)")
+        
+        # Convert to tensor
+        if len(neg_edges_list) == 0:
+            return torch.empty((2, 0), dtype=torch.long)
+        
+        neg_dc_tensor = torch.tensor([dc for dc, _ in neg_edges_list], dtype=torch.long)
+        neg_co_tensor = torch.tensor([co for _, co in neg_edges_list], dtype=torch.long)
+        
+        return torch.stack([neg_dc_tensor, neg_co_tensor])
+    
+    train_neg = sample_negatives(train_edges, neg_sampling_ratio, all_edges_set, all_county_indices)
+    val_neg = sample_negatives(val_edges, neg_sampling_ratio, all_edges_set, all_county_indices)
+    test_neg = sample_negatives(test_edges, neg_sampling_ratio, all_edges_set, all_county_indices)
+    
+    # Validate that negative samples don't overlap with positive edges
+    def validate_negatives(neg_edges, pos_edges, split_name):
+        if neg_edges.shape[1] == 0:
+            return
+        neg_set = set()
+        for i in range(neg_edges.shape[1]):
+            neg_set.add((neg_edges[0, i].item(), neg_edges[1, i].item()))
+        
+        pos_set = set()
+        for i in range(pos_edges.shape[1]):
+            pos_set.add((pos_edges[0, i].item(), pos_edges[1, i].item()))
+        
+        overlap = neg_set & pos_set
+        if overlap:
+            raise ValueError(f"Negative samples in {split_name} overlap with positive edges: {len(overlap)} edges")
+        # Also check against all edges
+        overlap_all = neg_set & all_edges_set
+        if overlap_all:
+            raise ValueError(f"Negative samples in {split_name} overlap with existing edges: {len(overlap_all)} edges")
+    
+    validate_negatives(train_neg, train_edges, "train")
+    validate_negatives(val_neg, val_edges, "val")
+    validate_negatives(test_neg, test_edges, "test")
+    
+    print(f"Negative samples validated: train={train_neg.shape[1]}, val={val_neg.shape[1]}, test={test_neg.shape[1]}")
+    
+    # Build split data objects
+    def create_split_data(msg_edges, pos_sup_edges, neg_sup_edges):
+        # Clone the full graph - this preserves ALL nodes and ALL other edge types unchanged:
+        #   - powerplant--located_in-->county: FULLY INTACT (all edges preserved)
+        #   - county--borders-->county: FULLY INTACT (all edges preserved)
+        #   - All node features: preserved
+        split_data = data.clone()
+        
+        # Message passing edges: Only modify the target relation
+        # For datacenter--located_in-->county, only train edges are included in message passing
+        # Val/test edges are excluded to prevent leakage during evaluation
+        split_data[edge_type].edge_index = msg_edges
+        
+        # Add reverse edges if reverse edge type exists (e.g., from ToUndirected transform)
+        if rev_edge_type in data.edge_types:
+            split_data[rev_edge_type].edge_index = msg_edges.flip(0)
+        
+        # Supervision edges: These are the edges we predict (positives + negatives)
+        # Note: For val/test splits, these edges are NOT in the message passing graph above
+        edge_label_index = torch.cat([pos_sup_edges, neg_sup_edges], dim=1)
+        edge_label = torch.cat([
+            torch.ones(pos_sup_edges.shape[1]),
+            torch.zeros(neg_sup_edges.shape[1])
+        ])
+        
+        split_data[edge_type].edge_label_index = edge_label_index
+        split_data[edge_type].edge_label = edge_label
+        
+        return split_data
+    
+    # Create split data objects for link prediction:
+    # - Train: message pass on train edges, supervise on train edges
+    # - Val: message pass on train edges, supervise on val edges
+    # - Test: message pass on train edges, supervise on test edges
+    print(f"\nCreating split data objects for link prediction...")
+    train_data = create_split_data(train_edges, train_edges, train_neg)
+    val_data = create_split_data(train_edges, val_edges, val_neg)
+    test_data = create_split_data(train_edges, test_edges, test_neg)
+    
+    # Verify that other relations are preserved in message passing graph
+    print(f"\nMessage passing graph structure:")
+    print(f"  Target relation {edge_type}: {train_data[edge_type].edge_index.shape[1]} edges (train only)")
+    for other_edge_type in data.edge_types:
+        if other_edge_type != edge_type and other_edge_type != rev_edge_type:
+            original_count = data[other_edge_type].edge_index.shape[1]
+            split_count = train_data[other_edge_type].edge_index.shape[1]
+            status = "✓" if original_count == split_count else "✗"
+            print(f"  {other_edge_type}: {split_count} edges {status} (preserved from original {original_count})")
+    
+    print(f"\nSupervision edges per split:")
+    print(f"  Train: {train_data[edge_type].edge_label_index.shape[1]} supervision edges "
+          f"({train_data[edge_type].edge_label.sum().int().item()} pos, "
+          f"{(~train_data[edge_type].edge_label.bool()).sum().int().item()} neg)")
+    print(f"  Val: {val_data[edge_type].edge_label_index.shape[1]} supervision edges "
+          f"({val_data[edge_type].edge_label.sum().int().item()} pos, "
+          f"{(~val_data[edge_type].edge_label.bool()).sum().int().item()} neg)")
+    print(f"  Test: {test_data[edge_type].edge_label_index.shape[1]} supervision edges "
+          f"({test_data[edge_type].edge_label.sum().int().item()} pos, "
+          f"{(~test_data[edge_type].edge_label.bool()).sum().int().item()} neg)")
+    
+    return train_data, val_data, test_data
+
+
+# ---------------------------------------------------------------------
+# Save and load splits
+# ---------------------------------------------------------------------
+def save_splits(
+    train_data: HeteroData,
+    val_data: HeteroData,
+    test_data: HeteroData,
+    save_path: Path = HETERO_SPLITS_PT,
+    neg_sampling_ratio: float = 1.0,
+):
+    """Save train/val/test splits to a single .pt file."""
+    save_path.parent.mkdir(parents=True, exist_ok=True)
+    
+    torch.save({
+        'train': train_data,
+        'val': val_data,
+        'test': test_data,
+        'metadata': {
+            'neg_sampling_ratio': neg_sampling_ratio,
+            'split_source': str(SPLIT_INDICES_PT),
+            'num_train_edges': train_data['datacenter', 'located_in', 'county'].edge_label.shape[0],
+            'num_val_edges': val_data['datacenter', 'located_in', 'county'].edge_label.shape[0],
+            'num_test_edges': test_data['datacenter', 'located_in', 'county'].edge_label.shape[0],
+        }
+    }, save_path)
+    
+    print(f"Saved splits to: {save_path}")
+
+
+def load_splits(
+    load_path: Path = HETERO_SPLITS_PT,
+) -> tuple[HeteroData, HeteroData, HeteroData]:
+    """Load train/val/test splits from .pt file."""
+    if not load_path.exists():
+        raise FileNotFoundError(f"Splits file not found: {load_path}")
+    
+    splits = torch.load(load_path, map_location="cpu")
+    print(f"Loaded splits from: {load_path}")
+    print(f"  Metadata: {splits['metadata']}")
+    
+    return splits['train'], splits['val'], splits['test']
 
 
 # ---------------------------------------------------------------------
@@ -389,6 +966,30 @@ if __name__ == "__main__":
     print(f"\n{data}")
     print(f"\n✅ Heterogeneous graph loaded and validated successfully!")
     print("=" * 80)
+    
+    # Split the graph for link prediction on Datacenter--locatedin->county edges
+    print("\n" + "=" * 80)
+    print("Splitting Graph for Link Prediction: Datacenter--locatedin->county")
+    print("=" * 80)
+    print("Edge type: ('datacenter', 'located_in', 'county')")
+    train_data, val_data, test_data = split_edges_by_county_idx(
+        data,
+        edge_type=('datacenter', 'located_in', 'county'),  # Explicitly specify for link prediction
+        neg_sampling_ratio=1.0
+    )
+    
+    # Save the splits
+    print("\n" + "=" * 80)
+    print("Saving Splits")
+    print("=" * 80)
+    save_splits(train_data, val_data, test_data, neg_sampling_ratio=1.0)
+    
+    # Optionally load the splits back to verify
+    print("\n" + "=" * 80)
+    print("Loading Splits (verification)")
+    print("=" * 80)
+    train_data_loaded, val_data_loaded, test_data_loaded = load_splits()
+    print("✅ Splits loaded successfully!")
     
     # Optional: Visualize a subgraph
     try:
