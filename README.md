@@ -10,6 +10,12 @@ This project models US county suitability for datacenter placement using Graph N
 
 **Note:** This repository contains the data pipeline, model implementations, and processed data for reproducing the project. Model training and experiments are conducted in Google Colab notebooks (links will be provided). This repo serves as the source for data reproduction and supplemental information.
 
+**Colabs**: 
+
+[GCN Training Pipeline](https://drive.google.com/file/d/1Sy8nw6dbg-tYUhGv2QIhSpXXmxQT9yRI/view?usp=drive_link)
+
+[RGCN Training Pipeline](https://drive.google.com/file/d/1Mh7D7kOizVrhyXtCz23Y4HOwrt1Mc7-1/view?usp=drive_link) 
+
 ## Repository Layout
 
 - `data/`
