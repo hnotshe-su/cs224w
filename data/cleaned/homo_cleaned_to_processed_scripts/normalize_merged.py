@@ -44,12 +44,12 @@ from sklearn.preprocessing import StandardScaler
 # ---------------------------------------------------------------------
 # Define paths
 BASE_DIR = Path(__file__).parent
-PROCESSED_DIR = BASE_DIR.parent.parent / "processed" / "homogeneous_data"
+PROCESSED_DIR = BASE_DIR.parent.parent.parent / "experiments" / "Homogenous_GCN_Training" / "processed_data"/"Data"
 PROCESSED_DIR.mkdir(parents=True, exist_ok=True)  # Ensure output directory exists
 
-INPUT_CSV = PROCESSED_DIR / "unaugmented_county_features.csv"  # Input from merge script
-OUTPUT_CSV = PROCESSED_DIR / "unaugmented_county_features_normalized.csv"
-METADATA_JSON = PROCESSED_DIR / "unaugmented_county_features_normalization_metadata.json"
+INPUT_CSV = PROCESSED_DIR / "county_features.csv"  # Input from merge script
+OUTPUT_CSV = PROCESSED_DIR / "county_features_normalized.csv"
+METADATA_JSON = PROCESSED_DIR / "county_features_normalization_metadata.json"
 
 ID_COLUMNS = ["GEOID", "county_name", "state_abbr"]
 TARGET_COLUMN = "label"

@@ -46,10 +46,10 @@ from pathlib import Path
 BASE_DIR = Path(__file__).parent
 CLEANED_DIR = BASE_DIR.parent  # data/cleaned
 
-# Output path
-PROCESSED_DIR = BASE_DIR.parent.parent / "processed" / "homogeneous_data"
+# Output path (route outputs to Homogenous_GCN_Training experiment folder)
+PROCESSED_DIR = BASE_DIR.parent.parent.parent / "experiments" / "Homogenous_GCN_Training" / "processed_data"/"Data"
 PROCESSED_DIR.mkdir(parents=True, exist_ok=True)  # Ensure output directory exists
-OUTPUT_PATH = PROCESSED_DIR / "unaugmented_county_features.csv"
+OUTPUT_PATH = PROCESSED_DIR / "county_features.csv"
 
 def load_datasets():
     """Load all cleaned datasets."""

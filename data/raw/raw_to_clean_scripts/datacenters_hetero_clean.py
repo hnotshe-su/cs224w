@@ -5,7 +5,7 @@ from pathlib import Path
 # ---------------- 1. Load raw datacenter dataset ----------------
 
 input_path = (Path(__file__).parent / "../datasets/datacenters.csv").resolve()
-out_path = (Path(__file__).parent / "../../processed/heterogeneous_data/unnormalized_features/datacenter_features_unnormalized.csv").resolve()
+out_path = (Path(__file__).parent / "../../../experiments/Heterogeneous_RGCN_Training/processed_data/Data/unnormalized_features/datacenter_features.csv").resolve()
 df = pd.read_csv(input_path)
 
 print(f"Loaded {len(df)} datacenter records from raw dataset")

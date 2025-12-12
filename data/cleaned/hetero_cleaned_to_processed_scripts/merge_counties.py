@@ -5,7 +5,8 @@ from pathlib import Path
 # ---------------- 1. Define paths ----------------
 
 base_path = Path(__file__).parent.parent
-out_path = (Path(__file__).parent.parent.parent / "processed" / "heterogeneous_data" / "unnormalized_features" / "county_features_unnormalized.csv").resolve()
+BASE_DIR = Path(__file__).parent
+out_path = BASE_DIR.parent.parent.parent / "experiments" / "Heterogeneous_RGCN_Training" / "processed_data"/"Data" / "unnormalized_features"/"county_features.csv"
 
 # Input files
 county_master_path = base_path / "county_master_clean.csv"

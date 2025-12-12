@@ -260,6 +260,7 @@ dependencies = [
     { name = "seaborn" },
     { name = "torch" },
     { name = "torch-geometric" },
+    { name = "torchinfo" },
     { name = "xgboost" },
 ]
 
@@ -270,7 +271,7 @@ requires-dist = [
     { name = "jupyter", specifier = ">=1.1.1" },
     { name = "matplotlib", specifier = "==3.8.3" },
     { name = "networkx", specifier = "==3.2.1" },
-    { name = "numpy", specifier = "==1.26.4" },
+    { name = "numpy" },
     { name = "osmnx", specifier = ">=1.6.0" },
     { name = "pandas", specifier = "==2.2.1" },
     { name = "pyarrow", specifier = ">=14.0.0" },
@@ -279,8 +280,9 @@ requires-dist = [
     { name = "scikit-learn", specifier = "==1.3.2" },
     { name = "scipy", specifier = "==1.11.4" },
     { name = "seaborn", specifier = ">=0.13.2" },
-    { name = "torch", specifier = "==2.1.0" },
-    { name = "torch-geometric", specifier = "==2.4.0" },
+    { name = "torch" },
+    { name = "torch-geometric" },
+    { name = "torchinfo", specifier = ">=1.8.0" },
     { name = "xgboost", specifier = ">=3.1.2" },
 ]
 
@@ -1855,6 +1857,15 @@ dependencies = [
 sdist = { url = "https://files.pythonhosted.org/packages/e6/6e/a596e2ddecc3b13a0d576495369a30309fb54c74fadf0bbca645bfbcaa2f/torch_geometric-2.4.0.tar.gz", hash = "sha256:343c6906d0678f16553c2d02b7267d0ec77eafb5b44324070ebcf7da8a934557", size = 689471, upload-time = "2023-10-12T08:27:13.335Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/65/4e/6f9a75548a93fedcd4514ae2de9bee1e91bade6b73252b4da32f0e42ac52/torch_geometric-2.4.0-py3-none-any.whl", hash = "sha256:9d8eb5eec44382f4072aa5e835450f144e9edb9d164627e532e311880b6bdad0", size = 1033784, upload-time = "2023-10-12T08:27:10.546Z" },
+]
+
+[[package]]
+name = "torchinfo"
+version = "1.8.0"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/53/d9/2b811d1c0812e9ef23e6cf2dbe022becbe6c5ab065e33fd80ee05c0cd996/torchinfo-1.8.0.tar.gz", hash = "sha256:72e94b0e9a3e64dc583a8e5b7940b8938a1ac0f033f795457f27e6f4e7afa2e9", size = 25880, upload-time = "2023-05-14T19:23:26.377Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/72/25/973bd6128381951b23cdcd8a9870c6dcfc5606cb864df8eabd82e529f9c1/torchinfo-1.8.0-py3-none-any.whl", hash = "sha256:2e911c2918603f945c26ff21a3a838d12709223dc4ccf243407bce8b6e897b46", size = 23377, upload-time = "2023-05-14T19:23:24.141Z" },
 ]
 
 [[package]]
